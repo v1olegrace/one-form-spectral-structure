@@ -3,7 +3,7 @@
 
 PY ?= python
 
-.PHONY: all test numerics bib audit pdf check clean
+.PHONY: all test numerics bib audit pdf check clean install lint typecheck format certified
 
 all: numerics audit test
 
@@ -33,3 +33,19 @@ check:
 
 clean:
 	cd paper && rm -f *.aux *.log *.out *.bbl *.blg *.fls *.fdb_latexmk paper.pdf
+
+install:
+	$(PY) make.py install
+
+lint:
+	$(PY) make.py lint
+
+typecheck:
+	$(PY) make.py typecheck
+
+# Formats only Python files that are new against origin/main (see make.py).
+format:
+	$(PY) make.py format
+
+certified:
+	$(PY) make.py certified

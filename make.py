@@ -13,6 +13,10 @@ no external dependency beyond Python:
     python make.py all       numerics + audit + test
     python make.py check     report which external tools are available
     python make.py certified generate the validated one-loop matched-data benchmark
+    python make.py install   install the pinned dependencies and development tools
+    python make.py lint      ruff (defect rules; configuration in pyproject.toml)
+    python make.py typecheck mypy over reproducibility/ and scripts/
+    python make.py format    ruff format, only on Python files that are new against origin/main
 
 ``pdf`` reports a clear, non-zero failure if no LaTeX engine is installed
 rather than pretending to succeed.
@@ -126,9 +130,49 @@ def target_certified():
     return run([sys.executable, "reproducibility/run_one_loop_certificates.py"])
 
 
+def target_install():
+    return run([sys.executable, "-m", "pip", "install", "-r", "requirements.txt",
+                "-r", "requirements-dev.txt", "-c", "constraints.txt"])
+
+
+def target_lint():
+    return run([sys.executable, "-m", "ruff", "check", "."])
+
+
+def target_typecheck():
+    return run([sys.executable, "-m", "mypy"])
+
+
+def _new_python_files():
+    """Python files added against origin/main, committed or not, and untracked ones."""
+    def git(*args):
+        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+        return out.stdout.split() if out.returncode == 0 else []
+    files = git("diff", "--name-only", "--diff-filter=A", "origin/main", "--", "*.py")
+    files += git("ls-files", "--others", "--exclude-standard", "--", "*.py")
+    return sorted(set(files))
+
+
+def target_format():
+    """Format new files only.
+
+    ruff format rewrites whole files. Applied to an existing source, it would
+    change bytes whose SHA-256 is recorded in provenance files and bury the
+    real change in a reformat, so files that exist on origin/main are never
+    passed to it, even when modified.
+    """
+    files = _new_python_files()
+    if not files:
+        print("no new Python files to format")
+        return 0
+    return run([sys.executable, "-m", "ruff", "format", *files])
+
+
 TARGETS = {"test": target_test, "numerics": target_numerics, "bib": target_bib,
            "audit": target_audit, "pdf": target_pdf, "all": target_all,
-           "check": target_check, "certified": target_certified}
+           "check": target_check, "certified": target_certified,
+           "install": target_install, "lint": target_lint,
+           "typecheck": target_typecheck, "format": target_format}
 
 
 def main(argv):
