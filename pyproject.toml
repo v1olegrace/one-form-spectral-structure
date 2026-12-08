@@ -45,6 +45,9 @@ py-modules = []
 # ---------------------------------------------------------------- ruff -----
 [tool.ruff]
 target-version = "py313"
+# Apply the excludes below even to paths passed explicitly on the command line
+# (make.py format passes file names).
+force-exclude = true
 extend-exclude = [
     "laplace", "base_cientifica", "study", "tmp",
     "physics of all - trabalho anterior*", "physics_of_all_bib_remediation_*",
@@ -120,7 +123,10 @@ disable_error_code = ["var-annotated"]
 source = ["reproducibility", "scripts"]
 
 [tool.coverage.report]
-# Reported in CI; the gate (fail_under) is calibrated from the first CI run of
-# the tests job, which runs without python-flint (REPO_AUDIT.md, section 1.4).
+# The first CI run of the tests job (2026-12-08, without python-flint, so the
+# certified tests are skipped) measured 47%; the gate sits 2 points below it.
+# A local run with python-flint measures more. Raise the gate as tests are
+# added; never lower it to make a change pass.
+fail_under = 45
 show_missing = false
 skip_empty = true

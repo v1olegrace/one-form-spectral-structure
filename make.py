@@ -143,14 +143,22 @@ def target_typecheck():
     return run([sys.executable, "-m", "mypy"])
 
 
+FORMAT_SCOPE = ("reproducibility/", "scripts/", "tests/")
+
+
 def _new_python_files():
-    """Python files added against origin/main, committed or not, and untracked ones."""
+    """New Python files under FORMAT_SCOPE: added against origin/main, or untracked.
+
+    The scope matters: a working copy can hold untracked backup trees and
+    agent work areas, which must never be reformatted.
+    """
     def git(*args):
         out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
-        return out.stdout.split() if out.returncode == 0 else []
-    files = git("diff", "--name-only", "--diff-filter=A", "origin/main", "--", "*.py")
-    files += git("ls-files", "--others", "--exclude-standard", "--", "*.py")
-    return sorted(set(files))
+        return out.stdout.splitlines() if out.returncode == 0 else []
+    scope = list(FORMAT_SCOPE)
+    files = git("diff", "--name-only", "--diff-filter=A", "origin/main", "--", *scope)
+    files += git("ls-files", "--others", "--exclude-standard", "--", *scope)
+    return sorted({f for f in files if f.endswith(".py")})
 
 
 def target_format():
