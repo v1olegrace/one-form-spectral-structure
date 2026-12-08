@@ -47,3 +47,53 @@ reports/review_*/
 .agent/continue_after_review.ps1
 .agent/run_step.py
 reports/memoria_viole_2026-09-14/
+# ---- Secrets and credentials: never tracked (security hardening, 2026-12-08) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.yaml
+secrets.yml
+# ---- Environments, tool caches, coverage ----
+.venv/
+venv/
+.cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+coverage.json
+htmlcov/
+# ---- Build and ML artifacts (none expected here; listed so they never slip in) ----
+dist/
+build/
+*.egg-info/
+outputs/
+checkpoints/
+*.ckpt
+*.pt
+*.h5
+wandb/
+mlruns/
+# ---- Editors (a shared .vscode/settings.json may be versioned) ----
+.idea/
+.vscode/*
+!.vscode/settings.json
+# ---- Local copies that must never reach this public repository ----
+# Publisher PDFs (copyright), backup copies of the working tree, disk-recovery
+# manifests, agent work areas and unsent correspondence drafts.
+Z. Phys. C */
+physics of all - trabalho anterior */
+physics_of_all_bib_remediation_*/
+output/RECUPERACAO_*/
+output/REVISAO_*/
+output/ASTRA_MAX_*/
+output/astra_work/
