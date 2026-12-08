@@ -56,7 +56,7 @@ These hold for every input the tests draw, not only for the model battery.
 - **Positivity, completeness of the gate.** It detects a Cauchy–Schwarz deficit (G2), mass below zero (G3) and a nonpositive moment (G1).
 - **Monotonicity.** Γ(r) lies between the lowest and highest point of the support and does not increase with r, because Γ′ = −Var ≤ 0. Φ is log-convex.
 - **Dimensional analysis.** For one species, Φ(r; m) = m²Φ(mr; 1) and Γ(r; m) = mΓ(mr; 1).
-- **Analytic limits.** Γ = e + p/(r + d) holds exactly for a gamma-distribution density. The Dirac edge law has the closed form Γ = 2m + 3/(2r) − 5/(16mr²) + O(r⁻³).
+- **Analytic limits.** Γ = e + p/(r + d) holds exactly for a gamma-distribution density. The Dirac edge law follows the two-term asymptotic expansion Γ = 2m + 3/(2r) − 5/(16mr²) + O(r⁻³).
 - **Observed convergence order.** r(Γ − 2m) → p at order 1.
 - **Gauge invariance.** Ward identities hold in the three-photon amplitude (E4 tests).
 
