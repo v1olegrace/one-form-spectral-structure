@@ -1,0 +1,8 @@
+# Test and development tools, pinned. They do not enter any numerical result.
+#   pip install -r requirements.txt -r requirements-dev.txt -c constraints.txt
+pytest-cov==7.0.0
+coverage==7.13.0
+hypothesis==6.151.6
+sortedcontainers==2.4.0
+ruff==0.15.4
+mypy==2.4.1

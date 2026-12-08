@@ -45,7 +45,6 @@ and would therefore be worthless.
 
 from __future__ import annotations
 
-import math
 
 import mpmath as mp
 import sympy as sy

@@ -111,7 +111,9 @@ def export_all(con):
                       "GROUP BY source ORDER BY n DESC").fetchall()
     prov = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "database": str(DB_REL := DATA / "literature.db"),
+        # Relative to the repository: an absolute path would record the local
+        # user name and folder layout in a committed file.
+        "database": (DATA / "literature.db").relative_to(ROOT).as_posix(),
         "api_calls_by_source": {r["source"]: r["n"] for r in log},
         "total_api_calls": sum(r["n"] for r in log),
         "works": con.execute("SELECT COUNT(*) FROM works").fetchone()[0],

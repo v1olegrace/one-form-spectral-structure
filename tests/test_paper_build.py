@@ -7,7 +7,6 @@ the PDF. Skipped on machines without pdflatex/bibtex or Tectonic.
 
 from __future__ import annotations
 
-import re
 import shutil
 import subprocess
 import sys

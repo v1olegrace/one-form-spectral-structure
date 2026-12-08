@@ -372,7 +372,7 @@ def upsert_work(con, **kw):
         keep, drop = (wid, dup) if _rank(wid) < _rank(dup) else (dup, wid)
         if keep != drop:
             con.execute("INSERT OR REPLACE INTO work_aliases VALUES (?,?,?)",
-                        (drop, keep, f"exact normalized title + year match"))
+                        (drop, keep, "exact normalized title + year match"))
             if drop == wid:
                 kw["id"] = wid = keep
             else:

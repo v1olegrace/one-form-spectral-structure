@@ -14,7 +14,7 @@ import mpmath as mp
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reproducibility"))
-from spectral_models import Model, build_models, dirac_density   # noqa: E402
+from spectral_models import Model, build_models   # noqa: E402
 from falsification_suite import positivity_gate, hankel_bound     # noqa: E402
 
 mp.mp.dps = 50
