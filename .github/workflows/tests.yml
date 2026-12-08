@@ -43,10 +43,18 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install -c constraints.txt pip
-          pip install -r requirements.txt -c constraints.txt
+          pip install -r requirements.txt -r requirements-dev.txt -c constraints.txt
 
-      - name: Test suite
-        run: python -m pytest tests -q -rs
+      - name: Test suite, with statement coverage of reproducibility/ and scripts/
+        # Coverage configuration is in pyproject.toml. The scripts that
+        # `make.py numerics` runs below are guarded byte for byte rather than
+        # through pytest, so this number understates what CI verifies.
+        run: python -m pytest tests -q -rs --cov --cov-report=term --cov-report=xml
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: coverage
+          path: coverage.xml
 
       - name: Numerical reproducibility (no network)
         # Byte-level guard on deterministic outputs only. Rendered figures depend
@@ -85,6 +93,28 @@ jobs:
           if git ls-files | grep -E '(^tmp/|chrome_profile|__pycache__|\.pytest_cache|^output/html/|^output/pdf/|^output/certified_one_loop/)'; then
             echo "Generated/cache artifacts are tracked in version control"; exit 1
           fi
+
+  lint:
+    # Defect-oriented lint and type checks (configuration in pyproject.toml).
+    # Existing violations are frozen per file; new code gets the full rules.
+    # Formatting is not enforced: a repository-wide reformat would change bytes
+    # recorded in provenance files.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install dependencies and tools
+        run: |
+          python -m pip install -c constraints.txt pip
+          pip install -r requirements.txt -r requirements-dev.txt -c constraints.txt
+      - name: ruff
+        run: ruff check --output-format github .
+      - name: mypy
+        run: mypy
 
   certified:
     # Validated-continuum backend (Arb via python-flint). Without it,
