@@ -7,7 +7,6 @@ Floating-point agreement is not a rigorous interval quadrature certificate.
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import math
 import platform
