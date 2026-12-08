@@ -6,12 +6,16 @@
 # (.agent/reports/R10.md). requirements*.txt keep the minimum versions; this
 # file fixes the environment the numerical guards were checked against.
 # Use:  pip install -r requirements.txt -c constraints.txt
+# hypothesis and its one dependency, sortedcontainers, were added on
+# 8 December 2026 for the property-based tests; they are test-only and
+# enter no numerical result.
 pip==26.2.2
 colorama==0.4.6
 contourpy==1.4.0
 cycler==0.12.1
 flatbuffers==25.12.19
 fonttools==4.67.0
+hypothesis==6.151.6
 iniconfig==2.3.1
 kiwisolver==1.5.1
 matplotlib==3.11.2
@@ -35,6 +39,7 @@ python-flint==0.9.0
 pyyaml==6.0.3
 scipy==1.18.1
 six==1.17.0
+sortedcontainers==2.4.0
 sympy==1.14.0
 tabulate==0.10.0
 tzdata==2026.5
