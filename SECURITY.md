@@ -51,6 +51,11 @@ gitleaks git . --config .gitleaks.toml --redact --log-opts=--all
 detect-secrets scan --baseline .secrets.baseline   # then review any new entry
 ```
 
+On Windows, run detect-secrets with `PYTHONUTF8=1`. Without it, Python
+reads files in the ANSI code page, and detect-secrets silently skips every
+file that is not plain ASCII. The local scan then reports fewer findings than
+the Linux CI job.
+
 Configuration that needs a private value goes in an untracked `.env` file. The
 variables are listed in `.env.example`. `.gitignore` excludes `.env*` (except
 `.env.example`), key files and local copies of the working tree.
