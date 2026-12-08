@@ -8,6 +8,11 @@ of exactly where the argument holds and where it stops.
 Manuscript: [`paper/paper.tex`](paper/paper.tex) — draft **v0.5.8** ·
 Research plan: [`ROADMAP_CIENTIFICO.md`](ROADMAP_CIENTIFICO.md) (pt-BR)
 
+[![tests](https://github.com/v1olegrace/one-form-spectral-structure/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/v1olegrace/one-form-spectral-structure/actions/workflows/tests.yml)
+[![security](https://github.com/v1olegrace/one-form-spectral-structure/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/v1olegrace/one-form-spectral-structure/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)
+
 ---
 
 ## What this is, in one paragraph
@@ -307,6 +312,14 @@ python reports/h3_ghost_2026-09-29/ghost_analysis.py   # tests, table, four figu
 python reports/h3_ghost_2026-09-29/reference_mp.py     # multiprecision reference
 ```
 
+Development tools (ruff, mypy, pytest-cov, hypothesis), pinned:
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt -c constraints.txt   # or: python make.py install
+python make.py lint        # ruff, defect rules only
+python make.py typecheck   # mypy over reproducibility/ and scripts/
+```
+
 **Known environment condition.** Run the suite as `python make.py test` or
 `python -m pytest tests -q`. A bare `pytest` at the root is scoped by
 `pytest.ini`; without it, an untracked historical copy under `laplace/` collides
@@ -462,10 +475,33 @@ evidence of anything.
   `ubuntu:24.04` container with the workflow's own `apt` line: the build fails
   with exactly the CI error without `lmodern` and passes with it.
 
+## Contributing, conduct and security
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): workflow, and the rules that protect recorded bytes and claim statuses.
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): Contributor Covenant 2.1.
+- [`SECURITY.md`](SECURITY.md): private reporting and the scans CI runs.
+- [`docs/PHYSICS.md`](docs/PHYSICS.md): conventions, hypotheses, and where each result is derived and tested.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): data flow and CI guards.
+- [`CHANGELOG.md`](CHANGELOG.md): repository changes. The manuscript history is in [`CHANGELOG_PAPER.md`](CHANGELOG_PAPER.md).
+- [`REPO_AUDIT.md`](REPO_AUDIT.md): the audit of 2026-12-07, in Portuguese.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Please cite the paper, not this repository,
 once it is public.
+
+Until then:
+
+```bibtex
+@software{de_oliveira_cardoso_one_form_2026,
+  author  = {de Oliveira Cardoso, Mauro},
+  title   = {Spectral structure of approximate one-form symmetry breaking},
+  year    = {2026},
+  version = {0.5.8},
+  url     = {https://github.com/v1olegrace/one-form-spectral-structure},
+  note    = {Draft manuscript and reproducibility code}
+}
+```
 
 ## License
 
