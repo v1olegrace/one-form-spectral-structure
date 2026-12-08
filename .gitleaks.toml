@@ -1,0 +1,36 @@
+# gitleaks configuration (gitleaks >= 8.25).
+#
+# The default rule set stays on. The allowlists below remove only the false
+# positives found in the audit of 2026-12-07 (REPO_AUDIT.md, section 2): every
+# one of the 360 history findings was a bibliographic key or a published hash.
+# Each allowlist is narrow on purpose; a broad one would hide a real token.
+#
+# Check that a change here still detects secrets:
+#   gitleaks git . --config .gitleaks.toml --redact --log-opts=--all   -> 0 leaks
+#   (and a planted fake key in a scratch repository must still be reported)
+
+title = "one-form-spectral-structure"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Cached responses of public bibliographic APIs (Crossref, OpenAlex, INSPIRE, arXiv, Zenodo). Public metadata, read offline and checked byte for byte by `make.py bib`; their reference keys and pagination cursors look like tokens."
+paths = ['''^data/api_responses/[a-z]+_[0-9a-f]{24}\.(json|xml)$''']
+
+[[allowlists]]
+description = "Bibliographic citation keys: author names joined by underscores around a four-digit year, e.g. \"key\": \"luscher_wolff_1990\" or key=\"akhiezer1965moment\"."
+regexTarget = "match"
+regexes = ['''^key["']?\s*[:=]\s*["'][a-z][a-z_]*(19|20)[0-9]{2}[a-z_]*["']$''']
+
+[[allowlists]]
+description = "Crossref reference keys inside harvested records, e.g. \"key\": \"PhysRevD.20.3239Cc1R1\" or \"key\": \"10.1007/JHEP02(2015)172_CR1\"."
+regexTarget = "match"
+regexes = ['''^key["']?\s*[:=]\s*["'][A-Za-z0-9.()/_-]*(Cc[0-9]+R[0-9]+|_CR[0-9]+|_BIB[0-9]+|ref[0-9]+)["']$''']
+
+[[allowlists]]
+description = "The published SHA-256 digest of a third-party release archive, quoted in the 2026-09-23 remediation report."
+condition = "AND"
+paths = ['''^reports/AUDIT_REMEDIATION_2026-09-23\.md$''']
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{64}$''']
