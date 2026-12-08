@@ -1,0 +1,126 @@
+# Project metadata and tool configuration.
+#
+# This is a research repository, not an installable library: the numerical
+# code is run as scripts (`python make.py numerics`) and imported by the tests
+# from its directories. `pip install -e ".[test,dev]"` installs the
+# dependencies and the tools; it installs no package. The exact environment of
+# the verified clean rooms is constraints.txt. pytest is configured in
+# pytest.ini, which takes precedence and is left as it is.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "one-form-spectral-structure"
+version = "0.5.8"
+description = "Spectral structure of approximate one-form symmetry breaking: a conditional positivity hypothesis, the RPA kernel's spectral representation, and an explicit account of what is proved, what is checked and what is open."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mauro de Oliveira Cardoso" }]
+requires-python = ">=3.13"
+dependencies = [
+    "mpmath>=1.3",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "sympy>=1.13",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "pytest-cov>=7.0", "hypothesis>=6.150"]
+certified = ["python-flint==0.9.0"]
+pdf = ["PyMuPDF>=1.26"]
+dev = ["ruff>=0.15", "mypy>=2.4"]
+
+[project.urls]
+Repository = "https://github.com/v1olegrace/one-form-spectral-structure"
+Issues = "https://github.com/v1olegrace/one-form-spectral-structure/issues"
+
+[tool.setuptools]
+packages = []
+py-modules = []
+
+# ---------------------------------------------------------------- ruff -----
+[tool.ruff]
+target-version = "py313"
+extend-exclude = [
+    "laplace", "base_cientifica", "study", "tmp",
+    "physics of all - trabalho anterior*", "physics_of_all_bib_remediation_*",
+    "output/astra_work",
+]
+
+[tool.ruff.lint]
+# Rules that catch defects rather than style: pyflakes and the pycodestyle
+# error classes (E4, E7, E9, F), bugbear (B), blind except (BLE), debugger
+# calls (T10), and the bandit checks for exec, eval, pickle and shell
+# injection. Formatting is deliberately not enforced repository-wide: a
+# reformat would change bytes recorded in provenance files.
+select = ["E4", "E7", "E9", "F", "B", "BLE", "T10", "S102", "S301", "S307", "S602", "S605"]
+
+[tool.ruff.lint.per-file-ignores]
+# Baseline of 2026-12-08: the codes each existing file already violates.
+# Fixing them would change the bytes of sources whose SHA-256 is recorded
+# in provenance files, so they are frozen here instead; new files get the
+# full rule set. Remove an entry when its file is next edited for real.
+".agent/evidence/R8-windows.py" = ["B023"]
+".agent/evidence/R9-crude-envelope.py" = ["E743"]
+".agent/evidence/R9-products.py" = ["B905", "F401"]
+".agent/evidence/R9-window-bound.py" = ["E402"]
+"reports/h3_ghost_2026-09-29/ghost_analysis.py" = ["E702", "E731", "E741"]
+"reports/h3_ghost_2026-09-29/reference_mp.py" = ["E741"]
+"reports/professor_2026-09-28/check_numbers.py" = ["E731"]
+"reproducibility/extended_analysis.py" = ["B023", "E402", "E702"]
+"reproducibility/falsification_suite.py" = ["E731"]
+"reproducibility/interval_bounds.py" = ["B905"]
+"reproducibility/nonlinear_probe_eh.py" = ["B023", "B905", "E702", "E731"]
+"reproducibility/run_one_loop_certificates.py" = ["B905"]
+"reproducibility/spectral_weight_certificates.py" = ["B905"]
+"reproducibility/three_photon_amplitude.py" = ["B008", "B905", "E731", "E741"]
+"reproducibility/three_photon_window.py" = ["B905", "E731", "E741"]
+"reproducibility/transport_linear_probe.py" = ["B023", "B905", "E731"]
+"reproducibility/verify_one_loop_output.py" = ["B905"]
+"scripts/compare_numerical_outputs.py" = ["B905"]
+"scripts/literature_harvester.py" = ["BLE001"]
+"scripts/scilit/claims.py" = ["E702"]
+"scripts/scilit/sources.py" = ["F841"]
+"tests/test_e2_tensor_classification.py" = ["B023", "B905", "E731"]
+"tests/test_e2c_transport.py" = ["B023", "B905", "E731", "E741"]
+"tests/test_e3_nonlinear_probe.py" = ["B023", "B905", "E731"]
+"tests/test_h3_rpa_obstruction.py" = ["B905", "E402", "E731"]
+"tests/test_rpa_closed_form_and_contracts.py" = ["E731"]
+"tests/test_rpa_general_support.py" = ["B023", "B905", "E731"]
+"tests/test_scilit_integrity.py" = ["E731"]
+"tests/test_sign_convention.py" = ["B023"]
+"tests/test_three_photon_amplitude.py" = ["B008", "B905"]
+"tests/test_three_photon_envelope.py" = ["B007"]
+"tests/test_three_photon_window.py" = ["B905", "E731", "E741"]
+
+# ---------------------------------------------------------------- mypy -----
+[tool.mypy]
+python_version = "3.13"
+files = ["reproducibility", "scripts"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+# Two inference false positives, recorded rather than silenced in the source:
+# a heterogeneous results dict and an unannotated module-level list.
+[[tool.mypy.overrides]]
+module = "laplace_geometry"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "extended_analysis"
+disable_error_code = ["var-annotated"]
+
+# ------------------------------------------------------------ coverage -----
+[tool.coverage.run]
+source = ["reproducibility", "scripts"]
+
+[tool.coverage.report]
+# Reported in CI; the gate (fail_under) is calibrated from the first CI run of
+# the tests job, which runs without python-flint (REPO_AUDIT.md, section 1.4).
+show_missing = false
+skip_empty = true
