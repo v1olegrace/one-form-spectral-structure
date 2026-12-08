@@ -7,7 +7,7 @@ evidência atual nem que um teste aprovado demonstre um teorema físico.
 
 ## Fonte de verdade e preservação
 
-- Workspace: `C:\Users\meyy\Downloads\physics of all`.
+- Workspace: a raiz do repositório (o caminho local da máquina foi removido em 2026-12-08).
 - Artigo canônico: `paper/paper.tex` e `paper/appendix.tex`, draft v0.3.
 - PDF: `output/pdf/spectral_structure_v03.pdf`.
 - Relatório atual: `reports/AUDIT_REMEDIATION_2026-09-23.md`.
@@ -120,7 +120,7 @@ ID: `ad31838e-09a3-4f5f-a4b6-83d33c8fb7d7`.
 Retomar no PowerShell, a partir deste workspace:
 
 ```powershell
-& 'C:\Users\meyy\.local\bin\claude.exe' --resume ad31838e-09a3-4f5f-a4b6-83d33c8fb7d7
+claude --resume <id-da-sessão>   # id da sessão e caminho local do executável removidos em 2026-12-08
 ```
 
 Atualiza??o final de Codex: a compara??o de todas as c?pias foi estendida
