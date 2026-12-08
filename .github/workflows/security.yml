@@ -1,0 +1,104 @@
+name: security
+
+# Secret scanning, static analysis and dependency audit. Conventions follow
+# tests.yml: runners pinned to ubuntu-24.04, every action pinned to a commit
+# (the tag it pointed to on 2026-12-08 is in the trailing comment), read-only
+# token unless a job needs more, no credentials persisted in the checkout.
+#
+# The scanners' false positives were audited on 2026-12-07 (REPO_AUDIT.md,
+# section 2). .gitleaks.toml and .secrets.baseline record that audit; a new
+# finding fails the job until it is either removed or audited there.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays 06:17 UTC: new CVEs arrive without a push
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0            # the whole history, not only the tip
+          persist-credentials: false
+
+      - name: Install gitleaks 8.30.1 (checksum verified)
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks version
+
+      - name: Scan the full history
+        run: ./gitleaks git . --config .gitleaks.toml --redact --no-banner --log-opts=--all
+
+  detect-secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: pip install detect-secrets==1.5.0
+
+      - name: Every finding must already be audited in .secrets.baseline
+        # `scan --baseline` rescans the tree and keeps the audit labels of
+        # findings it already knows. A new finding arrives without a label.
+        run: |
+          detect-secrets scan --baseline .secrets.baseline
+          python - <<'EOF'
+          import json, sys
+          baseline = json.load(open(".secrets.baseline", encoding="utf-8"))
+          bad = [(name, r["line_number"], r["type"])
+                 for name, rows in baseline["results"].items()
+                 for r in rows if r.get("is_secret") is not False]
+          for name, line, kind in bad:
+              print(f"::error file={name},line={line}::unaudited {kind}")
+          sys.exit(1 if bad else 0)
+          EOF
+
+  pip-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: pip install pip-audit==2.10.1
+
+      - name: Audit the exact environment the numerical guards were checked in
+        # constraints.txt pins every package of the verified clean rooms, so it
+        # is audited as a fully pinned requirements file, without resolution.
+        run: pip-audit --strict --disable-pip --no-deps -r constraints.txt
+
+  codeql:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write   # upload of the analysis to code scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          languages: python
+          build-mode: none
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          category: /language:python
