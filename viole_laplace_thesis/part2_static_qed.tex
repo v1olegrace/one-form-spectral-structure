@@ -1,0 +1,2230 @@
+% ======================================================================
+%  Part II of thesis edition 0.17 (17 December 2026; first set in edition 0.6)
+%  Proofs, evidence, executable checks and remaining assumptions are indexed
+%  in research/REPRODUCING.md. Historical pilot data remain numerical evidence.
+% ======================================================================
+
+\vlpart{II}{第二部分}{Static QED beyond the linear window}
+  {静态量子电动力学：线性窗口之外}
+  {The research round of 3--15 December 2026: the fourth cumulant, the
+   static four-photon loop, and the three-photon channel at
+   $O(\alpha^{5})$}
+
+\section{What Part II adds}\label{sec:p2overview}
+
+Part~I closes with two open questions: the derivation of the Euclidean
+representation assumed in Proposition~\ref{prop:transport}, and the
+response beyond the quadratic cumulant in the probe. Its scope section
+also locates, in full QED, a window in which the logarithmic slope has
+already fallen below the pair threshold while the pair channel still
+dominates the profile. The three-photon cut starts at $s=0$, and it pulls
+$\Gamma$ below $2m$ at $r_\Gamma\approx20.64/m$ (\cref{sec:scope}); the
+budget of Part~II, with the radiative orders computed here, places the
+crossing near $20.63/m$. The higher orders in $\alpha$ that set its
+position were estimated in Part~I, not bounded.
+
+Part~II reports the work of 3--15 December 2026 on these three fronts.
+\Cref{sec:subtractions} replaces the integrability condition of
+Proposition~\ref{prop:transport} by polynomial growth, and shows that no
+two-point information fixes the fourth cumulant. \Cref{sec:fourphoton}
+projects the one-loop four-photon term onto the static geometry of two
+sources. \Cref{sec:slope,sec:coefficients,sec:budget} turn the window into
+a quantitative sign test at $O(\alpha^{5})$. They give exact coefficients
+of the three-photon spectral density, a sign budget at both ends of the
+window, rigorous bounds on parts of the remainder, and a majorant of the
+two-loop integrand at complex momentum with an estimate of what
+certifying the rest would cost.
+\Cref{sec:degree10} records a cross-check against a published two-loop
+expansion, which agrees where the budget uses it and, one order higher,
+isolates a non-local term in one printed amplitude; our own degree-ten
+amplitudes then give the coefficient of $s^{7}$. \Cref{sec:ledger}
+separates what is proved, what is computed and what is open.
+
+Every statement carries the evidence state of the project ledger,
+listed in \cref{tab:evidence}. A passing test is not a theorem, and a
+computed coefficient is not a bound; the tags keep these apart. Routes
+that were tried and failed are recorded as refuted, because they
+constrain the next attempt.
+
+\begin{table}[ht]
+\centering\small
+\caption{Evidence states used in Part~II.}\label{tab:evidence}
+\begin{tabular}{@{}l l p{0.58\linewidth}@{}}
+\toprule
+Tag & & Meaning \\
+\midrule
+\status{proved} & {\CJKfamily{zhsong}已证明} &
+  A proof is given, under the hypotheses stated with it. \\
+\status{proved (sketch)} & {\CJKfamily{zhsong}已证明（概要）} &
+  The steps of a proof are given; some constants or estimates are not
+  made explicit. \\
+\status{computed} & {\CJKfamily{zhsong}已计算} &
+  Exact rational or interval computation, reproduced by a script. \\
+\status{numerical evidence} & {\CJKfamily{zhsong}数值证据} &
+  Floating-point or partial-budget evaluation; not a bound. \\
+\status{heuristic} & {\CJKfamily{zhsong}启发式} &
+  A physical argument without a proof. \\
+\status{conjecture} & {\CJKfamily{zhsong}猜想} &
+  A definite claim that has not yet been tested. \\
+\status{unknown} & {\CJKfamily{zhsong}未知} &
+  Open. \\
+\status{refuted} & {\CJKfamily{zhsong}已否定} &
+  A route that was tried and shown to fail. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------
+\section{Exterior transport with subtractions, and the fourth cumulant}
+\label{sec:subtractions}
+
+Proposition~\ref{prop:transport} assumes $\int d\mu(s)/(1+s)<\infty$, which
+makes the Stieltjes integral converge without subtraction. A continuum of
+constant density, the simplest spectral function that does not fall off,
+violates this condition logarithmically. Remark~\ref{ex:subtracted} below shows
+that positivity, locality and a Coulomb weight do not exclude such a
+continuum. The first result replaces the condition by polynomial growth.
+
+\begin{proposition}[Subtracted exterior transport]\label{prop:subtracted}
+\status{proved (sketch)}
+Assume that the even sector of $\langle FF\rangle$ at separated Euclidean
+points has the form~\eqref{eq:SFF}, with $\mu$ a positive Radon measure on
+$[0,\infty)$, and that for some scale $\kappa>0$ and integer $N\ge1$
+\begin{equation}
+\int_{[0,\infty)}\Bigl(1+\frac{s}{\kappa^{2}}\Bigr)^{-N}d\mu(s)<\infty
+\end{equation}
+replaces $\int d\mu/(1+s)<\infty$. Assume extensions of the even sector that
+respect the Bianchi identity, with contact terms of the form
+$T^{E}P(p^{2})$, and keep the absence of a helicity term in the ordered
+correlator as a premise. For $z=p_E^{2}$, $z_0=\kappa^{2}$ and $n+1\ge N$,
+the subtracted function
+\begin{equation}
+a_{n}(z)=\int_{[0,\infty)}\Biggl[\frac{1}{s+z}
+-\sum_{j=0}^{n-1}\frac{(-1)^{j}(z-z_0)^{j}}{(s+z_0)^{j+1}}\Biggr]d\mu(s)
+\end{equation}
+defines a tempered distribution in three and in four dimensions, also when
+$Z=\mu(\{0\})>0$. Changing $n$ or $z_0$ adds a polynomial in $p^{2}$.
+Outside the origin,
+\begin{equation}
+a^{(3)}(r)=\frac{1}{4\pi r}\int_{[0,\infty)}e^{-\sqrt{s}\,r}\,d\mu(s),
+\end{equation}
+and the field of the smooth conserved probe of
+Proposition~\ref{prop:transport} is $-q_W\nabla a^{(3)}$. If $Z>0$, the
+Coulomb flux normalizes the profile and
+\begin{equation}
+\Phi(r)=\frac1Z\int_{(0,\infty)}s\,e^{-\sqrt{s}\,r}\,d\mu(s).
+\end{equation}
+Wherever $\mu$ has weight in $s>0$, $\Gamma$ is the mean of $\sqrt{s}$ under
+the tilted measure and $\Gamma'=-\Var_{r}(\sqrt{s})$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+The bracket equals $(-(z-z_0))^{n}/[(s+z)(s+z_0)^{n}]$. For $s\ge\kappa^{2}$
+it is bounded by a polynomial in $z$ times $(1+s/\kappa^{2})^{-n-1}$; on
+$0\le s\le\kappa^{2}$ the measure is finite and the only singular limit is
+$1/p^{2}$, locally integrable in three and four dimensions. Truncate the
+measure at $s\le L$: each subtraction is then a polynomial in $p^{2}$, whose
+inverse transform is supported at the origin. Against a test function
+supported away from the origin, the fixed-mass kernel
+$G_{d,s}(x)=\int_0^\infty(4\pi t)^{-d/2}e^{-|x|^{2}/(4t)-st}\,dt$ obeys
+$|\partial^{k}G_{d,s}(x)|\le C_{d,k}\,r^{2-d-k}e^{-c\sqrt{s}\,r}$ with $c>0$, by
+absorbing the polynomials into part of the Gaussian and using
+$u/t+st\ge2\sqrt{us}$. On $r\ge d_0>0$ the exponential dominates every
+power of $s$, so the limit $L\to\infty$ commutes with the inverse transform
+and with its derivatives. For the probe, the connectors contribute
+$O(T^{-3})$ at fixed distance and width, the time derivative is dominated by
+$C(1+|t|)^{-3}$ away from the sources, and the ordered limit of
+Proposition~\ref{prop:transport} goes through unchanged.
+\end{proof}
+
+The Laplace diagnostics of Part~I therefore survive subtraction in the
+static exterior field. A slope that rises in the linear exterior regime
+would falsify this description of the observable; a slope below a known,
+effectively coupled threshold would falsify the identification of that
+threshold as the edge of the support. The literal form of
+Hypothesis~\ref{hyp:stieltjes}, an unsubtracted Stieltjes function, remains
+stronger. Reconstructing the contact terms, treating the renormalized
+Wilson loop, and deriving the representation from the Wightman axioms
+without a continuation hypothesis are separate questions.
+
+\begin{remark}[An exact subtracted continuum]\label{ex:subtracted}
+\status{proved}
+For $M,c,Z>0$ take
+$d\mu=Z\,\delta_0+(c/M^{2})\,\mathbf{1}_{[M^{2},\infty)}(s)\,ds$. The
+unsubtracted integral of the continuum diverges logarithmically, while the
+subtraction at $z_0=M^{2}$ gives
+\begin{equation}
+a_{1,\mathrm{cont}}(z)=\frac{c}{M^{2}}\log\frac{2M^{2}}{z+M^{2}},\qquad
+a^{(3)}_{\mathrm{cont}}(r)=\frac{c\,e^{-Mr}}{2\pi M^{2}r^{3}}\,(1+Mr),
+\end{equation}
+to which $Z/z$ in momentum space, up to a contact constant, and
+$Z/(4\pi r)$ in the exterior are added. The continuum part of the profile is
+\begin{equation}
+\Phi(r)=\frac{2c\,e^{-Mr}}{ZM^{2}}
+\Bigl(\frac{M^{3}}{r}+\frac{3M^{2}}{r^{2}}+\frac{6M}{r^{3}}+\frac{6}{r^{4}}\Bigr),
+\end{equation}
+and the threshold $M$ is read off as the limit of $\Gamma$. The model is
+realized locally as a generalized free field: the physical polarizations of
+the Proca field strength at each mass, plus an independent Maxwell sector.
+Positivity holds mass by mass, the Bianchi identity holds as a linear
+identity, and locality follows from the causal support of the commutator,
+the tempered integral of derivatives of the Pauli--Jordan function.
+Positivity, locality and a Coulomb weight therefore do not impose the
+unsubtracted condition.
+\end{remark}
+
+The second result closes a door that Part~I left open. Its Discussion
+asks whether the quartic order in the probe, where the connected
+four-field cumulant enters, inherits a sign from spectral positivity. It
+does not.
+
+\begin{proposition}[The fourth cumulant is independent]\label{prop:fourth}
+\status{proved}
+There are two local field-strength models with a positive Hilbert space,
+the same two-point function and the same Coulomb weight, hence the same
+linear flux, whose connected four-point functions differ. In the first the
+connected function of $F_{12}$ at four distinct equal-time points on a line
+is strictly positive; in the second it vanishes identically.
+\end{proposition}
+
+\begin{proof}
+Take two independent free real scalars $\phi,\chi$ of mass $m>0$ in four
+dimensions, with the product vacuum, and set
+\begin{equation}
+F_{\mu\nu}={:}\partial_\mu\phi\,\partial_\nu\chi{:}
+-{:}\partial_\nu\phi\,\partial_\mu\chi{:}
+=d({:}\phi\,d\chi{:})_{\mu\nu}.
+\end{equation}
+It is a local, tempered, Hermitian closed two-form; an independent free
+Maxwell field adds a Coulomb atom. The second model is the Gaussian field
+built from the same two-point function, through the one-particle space of
+the positive form and its symmetric Fock space. It inherits covariance and
+the spectral condition. The Bianchi identity annihilates the norm of the
+corresponding one-particle vector and so holds as an identity, and the
+commutator is a c-number, causal because it is the expectation value of the
+commutator of the original local field.
+
+Place four distinct points at equal time on the $x^{3}$ axis. For each
+scalar the covariance between $\partial_1$ and $\partial_2$ vanishes there,
+and the diagonal covariances are
+$C_{ij}=-D'_m(r_{ij})/r_{ij}>0$, $r_{ij}=|x^{3}_i-x^{3}_j|$, with $D_m$ the
+equal-time scalar correlator; positivity follows from the heat kernel at
+spacelike separation. For the three pairings $P=\{ij,kl\}$ of four points
+write $B_P=C_{ij}C_{kl}$. The four-point function of one product is
+$(\sum_P B_P)^{2}$ and its disconnected part is $\sum_P B_P^{2}$, so
+\begin{equation}
+\langle F_{12}(x_1)F_{12}(x_2)F_{12}(x_3)F_{12}(x_4)\rangle_{c}
+=4\sum_{P<Q}B_PB_Q>0 .
+\end{equation}
+The independent Maxwell field and the Gaussian model both give zero.
+Smearing in small, mutually spacelike neighbourhoods preserves the
+difference by continuity away from the diagonals.
+\end{proof}
+
+The difference is visible in a static geometry. Test $F^{E}_{\tau1}$ at four
+distinct points $(0,0,z_i)$ with independent Euclidean times: in a
+representation $F=dA$ this is a smooth conserved current whose static part
+is a compact dipole source. With $\beta=\sqrt{m^{2}+\omega^{2}}$, the
+covariances of two time derivatives and of two transverse derivatives are
+\begin{equation}
+\widehat A_{ij}(\omega)=\omega^{2}\,\frac{e^{-\beta r_{ij}}}{4\pi r_{ij}},
+\qquad
+\widehat B_{ij}(\omega)=\frac{(1+\beta r_{ij})\,e^{-\beta r_{ij}}}{4\pi r_{ij}^{3}} .
+\end{equation}
+For a window $\chi(t/T)$, after division by $T\int\chi^{4}$ and $T\to\infty$,
+each ordered pair of distinct pairings closes into a single cycle that
+conserves $|\omega|$ along its edges, and the static projection of the
+connected cumulant is
+\begin{equation}
+2\sum_{P\ne Q}\int_{\mathbb R}\frac{d\omega}{2\pi}
+\prod_{ij\in P}\widehat A_{ij}(\omega)\prod_{kl\in Q}\widehat B_{kl}(\omega)>0,
+\end{equation}
+strictly, while the Gaussian model gives zero. Dominated convergence uses
+three $L^{1}$ norms of a spanning tree of each cycle and the $L^{\infty}$
+norm of the fourth edge. Lehmann positivity therefore cannot fix the sign of
+the beyond-linear response. For QED one must project its own connected
+four-field correlator; \cref{sec:fourphoton} does so at one loop.
+
+% ----------------------------------------------------------------------
+\section{The static four-photon loop}\label{sec:fourphoton}
+
+Two immobile external sources carry charges $Z_1e$ and $Z_2e$, with
+normalized spherical profiles and centres a distance $r$ apart. We use
+natural units, $e^{2}=4\pi\alpha$, and $m$ the mass of the electron in the
+loop. The order considered is the connected part with four
+electromagnetic legs and one fermion loop. In momentum space the static
+limit sets $\omega_j=0$ on every leg, and a smooth source inserts the
+Coulomb factor $Z_je\,\widehat\rho_j(\mathbf k)e^{-i\mathbf k\cdot\mathbf
+R_j}/\mathbf k^{2}$ on each electric leg. Return segments close the probe
+current, the Ward identity removes the longitudinal parts, and the
+self-energies of each centre are removed by subtracting the isolated
+sources.
+
+\status{computed} At large separation the point-source result is
+\begin{equation}
+\begin{aligned}
+V_{13}(r)+V_{31}(r)&\sim-\frac{2\alpha^{4}}{225\pi m^{4}r^{5}}\,
+Z_1Z_2\,(Z_1^{2}+Z_2^{2}),\\
+V_{22}(r)&\sim-\frac{59\,\alpha^{4}}{2304\,m^{3}r^{4}}\,Z_1^{2}Z_2^{2}.
+\end{aligned}
+\label{eq:fourphoton}
+\end{equation}
+The first line collects the two odd distributions of the four legs, three
+on one centre and one on the other; the second is the total mixed
+interaction with two legs on each centre. They are different orders of the
+same loop, told apart by their dependence on the charges. For an
+infinitesimal probe the derivative at $Z_2=0$ selects only the term cubic in
+$Z_1$. For two finite charges the $2{:}2$ term is attractive and decays more
+slowly.
+
+\paragraph{Three legs on one centre: Wichmann--Kroll.}
+For a probe of charge $-e$ and a point source $Ze$, take the exact
+position-space integral of Blomqvist~\cite{blomqvist_1972}, in the form of
+Eq.~(11) of Johnson and Soff~\cite{johnson_soff_1985}. With $R=mr$,
+\begin{equation}
+\frac{\pi V_{13}(r)}{m\alpha(Z\alpha)^{3}}
+=\frac1R\int_0^\infty\frac{e^{-2Rt}}{t^{4}}
+\Bigl[\mathrm{PV}\!\int_0^t\sqrt{t^{2}-x^{2}}\,f(x)\,dx
+-\frac{\pi^{2}}{12}\sqrt{t^{2}-1}\,\mathbf 1_{t>1}\Bigr]dt,
+\end{equation}
+where $f$ is the Wichmann--Kroll spectral function~\cite{wichmann_kroll_1956},
+with the principal part $\log2/(1-x)$ at $x=1$. Expanding its logarithms and
+dilogarithm gives $f(x)=\tfrac{14}{45}x^{5}+\tfrac{59}{126}x^{7}+O(x^{9})$;
+the terms in $x$ and $x^{3}$ cancel. A term $a_nx^{n}$ contributes
+$a_n\,\mathrm B\bigl(\tfrac{n+1}2,\tfrac32\bigr)\Gamma_{E}(n-1)/(2^{n}R^{n})$
+after the beta integral in $x/t$ and the Laplace integral in $t$, so
+\begin{equation}
+\frac{\pi V_{13}(r)}{m\alpha(Z\alpha)^{3}}
+=\frac{2}{225R^{5}}+\frac{59}{1323R^{7}}+O(R^{-9}).
+\end{equation}
+\status{computed} Evaluated at $mr=10$, $20$ and $40$, the integral gives
+\begin{equation}
+\frac{\pi(mr)^{5}V_{13}}{m\alpha(Z\alpha)^{3}}
+=0.0093860173,\quad 0.0090031030,\quad 0.0089169262,
+\end{equation}
+approaching $2/225=0.0088888889\ldots$. The positive sign
+for the probe $-e$ is the repulsive Wichmann--Kroll potential. The local
+theory agrees: $\mathcal L=E^{2}/2+cE^{4}$ with $c=2\alpha^{2}/(45m^{4})$
+gives $D=E+4cE^{3}$, and outside the source $D=Ze/(4\pi r^{2})$, so
+$\Delta A_0=-4c(Ze/4\pi)^{3}/(5r^{5})$; multiplying by $-e$ returns the same
+$2/(225\pi)$. In momentum space the normalized moment at zero is
+$0.0566813185331$, and at the four external points $P=0.001$, $0.5$, $1$
+and $2$ published by Volkov, Yerokhin, Harman and
+Keitel~\cite{volkov_et_al_2025} each value lies within $0.80$ of the
+reported standard deviation.
+
+\paragraph{Two legs on each centre: virtual Delbr\"uck scattering.}
+In the $00$ projection at zero frequency, the lowest order in
+$\mathbf k,\mathbf q$ is proportional to $-(C_1+C_2)\,\mathbf k\cdot\mathbf
+q$. The two structures of Kirilin and Lee at order
+$(Z\alpha)^{2}$~\cite{kirilin_lee_2009} give $C_1=7/1152$ and
+$C_2=-73/2304$, hence $-(C_1+C_2)=59/2304$. One centre then has the
+polarizability $\alpha_E(Z)=4\pi\,\tfrac{59}{2304}\,\alpha(Z\alpha)^{2}/m^{3}$
+and the energy $-\alpha_E(Z)|\mathbf E_{\text{other}}|^{2}/2$; adding the
+image under exchange of the centres gives the second line
+of~\eqref{eq:fourphoton}. The published potential of two static
+sources~\cite{korzinin_et_al_2018} and its one-centre
+counterpart~\cite{szafron_et_al_2019} confirm the normalization and the
+sign. The passage to position space is explicit. With
+$\mathbf p=\mathbf k-\mathbf q$,
+\begin{equation}
+\int\frac{d^{3}q}{(2\pi)^{3}}\frac{1}{q^{2}|\mathbf q+\mathbf p|^{2}}
+=\frac{1}{8|\mathbf p|},
+\end{equation}
+the numerator projects to $-|\mathbf p|/16$ modulo contact terms, and the
+inverse transform of $|\mathbf p|$ at $r>0$ is $-1/(\pi^{2}r^{4})$. The soft
+mixed region proportional to $|\mathbf p|$ contributes only contact terms
+at this order, which reproduces the absence of a mixed $r^{-5}$ term in
+the local calculation. \status{computed} The Pad\'e form of the fit of
+Korzinin et al.\ gives $-(mr)^{4}V_{22}/[m\alpha^{2}(Z\alpha)^{2}]=0.0040796070$,
+$0.0252084998$ and $0.0256328994$ at $mr=1$, $10$ and $80$; the rounded
+limit of the fit, $0.02561$, is compatible with $59/2304$.
+
+\paragraph{Source width, and the reading for the profile.}
+The width divergence of the local Euler--Heisenberg estimate sits in the
+$2{:}2$ polarizability. For a uniform nucleus of radius $a$ the local
+value is $\alpha_E^{\mathrm{EH}}=(20c/3)\int E_{\text{nucleus}}^{2}\,d^{3}x
+=2c(Ze)^{2}/(\pi a)$, which loses validity for $ma\ll1$; the microscopic
+matching above gives a finite point polarizability at this order. For a
+probe of finite width, the angular average of the $r^{-5}$ kernel over a
+sphere of radius $s$ inside the probe is
+$[(r-s)^{-3}-(r+s)^{-3}]/(6rs)$; for a uniform ball of radius $b<r$ it is
+exactly $1/[r(r^{2}-b^{2})^{2}]$, and for smooth compact radial families it
+tends to $r^{-5}$ uniformly on compact sets of $r>0$ as the width shrinks.
+
+From the field of a single source, $q(r)/q_\infty=1-5(C/A)r^{-4}+\cdots$
+with $A=Ze/(4\pi)$ and $\Delta A_0=-C/r^{5}$. The convention
+$\delta(r)=-rq'(r)/q_\infty$ of \cref{eq:delta} gives for the cubic
+contribution
+\begin{equation}
+\Delta\Phi_{\mathrm{WK}}(r)\sim-\frac{8\alpha^{3}Z^{2}}{45\pi m^{4}r^{6}} .
+\end{equation}
+This term of the profile is negative. It belongs to the four-photon
+sector, and the testable statement is the sign of the flux derivative in
+the cubic sector, separated by varying $Z$. \status{computed} A synthetic
+test recovered the linear response from data contaminated by the
+Wichmann--Kroll term: for $z=0.01$, the raw noise gain of the projection on
+$\pm z,\pm2z,\pm4z$, independent of the data, is $101.79$. That figure sets
+the precision a finite-charge solver would need. The spectral positivity
+of \cref{sec:subtractions} remains a statement about linear order.
+\status{unknown} The full $2{:}2$ integral for the smooth probe profiles
+outside the large-distance regime, and the renormalized line beyond this
+order, remain open.
+
+% ----------------------------------------------------------------------
+\section{The slope diagnostic and the three-photon channel}\label{sec:slope}
+
+Write $x=\mu/m$ for the spectral mass in units of the electron mass,
+$s=x^{2}$, $u=mr$ and $a=\alpha/\pi$. With $d\nu=2x\,\rho(x^{2})\,dx$ for a
+density $\rho$,
+\begin{equation}
+\phi(u)=\frac{\Phi(r)}{m^{2}}=\int_0^\infty e^{-ux}\,d\nu(x),\qquad
+d(u)=\frac{D(r)}{m^{3}}=-\partial_u\phi-2\phi
+=\int_0^\infty(x-2)\,e^{-ux}\,d\nu(x),
+\label{eq:slopediag}
+\end{equation}
+where $D(r)=\Phi(r)\,[\Gamma(r)-2m]$. Where $\phi>0$, the sign of $d$ is the
+sign of $\Gamma-2m$.
+
+\begin{lemma}\label{lem:uniqueroot}
+\status{proved}
+For a positive measure with finite moments, $\partial_u(\Gamma/m)=-\Var_u(x)$
+under the tilted measure $e^{-ux}d\nu/\phi$. If the support has more than one
+point, $\Gamma$ is strictly decreasing, $d$ has at most one zero, and a sign
+change $d(u_-)>0>d(u_+)$ locates the unique crossing $\Gamma=2m$ in
+$(u_-,u_+)$.
+\end{lemma}
+
+\begin{proof}
+$\Gamma/m=\int xe^{-ux}d\nu/\int e^{-ux}d\nu$; differentiating under the
+integral gives minus the variance, which vanishes only for a point mass.
+\end{proof}
+
+The pair channel has support from $x=2$; the three-photon channel from
+$x=0$. Near the crossing the two contributions to $d$ have opposite signs
+and cancel, while the pair channel still dominates $\phi$. The kernel $x-2$
+suppresses the region near threshold, so the diagnostic is insensitive to
+the detail of the pair edge and sensitive to the low-mass three-photon
+weight.
+
+\paragraph{Existence of the crossing.}
+\status{proved} Let $\nu$ be the measure of the linear response under
+Hypothesis~\ref{hyp:stieltjes}, finite on bounded sets, with weight in
+$0<x<2$ and with $\nu((K,\infty))=\infty$ for every $K$. Then $d$ has exactly
+one zero. As $u\to\infty$, $\Gamma/m$ tends to $\inf\operatorname{supp}\nu<2$.
+For any $K$, $\Gamma/m\ge K\int_{x>K}e^{-ux}d\nu/\phi$, and the fraction tends
+to $1$ as $u\to0$, because the integral over $x\le K$ stays below
+$\nu([0,K])$ while the one over $x>K$ diverges; so $\Gamma\to\infty$. By
+continuity $\Gamma-2m$ changes sign, and Lemma~\ref{lem:uniqueroot} makes
+the zero unique. The model with one loop in each channel, used for the
+weak-coupling sweep below, meets the conditions at every coupling
+$\alpha>0$: its three-photon density is positive on $0<x<2$, and its pair
+density tends to a positive constant in $s$, so that $d\nu\sim x\,dx$. For
+the measure of the budget of \cref{sec:budget}, whose truncated reducible
+corrections are not positive at every $s$, the conditions are assumptions.
+The statement concerns the coefficient of $Z$ in the profile; the term of
+order $Z^{2}$ discussed below lies outside it.
+
+\paragraph{Weak-coupling law.}
+In the weak-coupling model,
+$d_{e^+e^-}\sim C_{\mathrm p}\,\alpha\,e^{-2u}u^{-5/2}$ from the
+square-root edge and $d_{3\gamma}\sim-C_\gamma\,\alpha^{4}u^{-10}$ from the
+$s^{4}$ onset, with $C_{\mathrm p},C_\gamma>0$. Equating the moduli gives
+\begin{equation}
+u_\Gamma=\tfrac32\log(1/\alpha)+\tfrac{15}{4}\log\log(1/\alpha)+O(1).
+\end{equation}
+\status{computed} With one loop in each channel, the root moves from
+$20.62947$ at the physical coupling to $35.07873$ at
+$\alpha_{\text{phys}}/4096$.
+\status{numerical evidence} For the midpoint of the partial budget
+through $C_7$ the corresponding values are $20.63251671$ and $35.07873341$.
+The sweep uses $\alpha_{\text{phys}}/4^j$, $0\le j\le6$. Doubling the
+quadrature orders from 24 to 48 changes the roots by less than
+$5\times10^{-9}$. Adding the exact $C_8$ term as a sensitivity
+test shifts the first root by $-4.88\times10^{-6}$. We retain the original
+window. \status{conjecture} In the full response the
+position follows the weak-coupling law with a uniformly subordinate
+remainder, and the crossing persists beyond linear order in the source
+charge.
+
+\paragraph{The sign test.}
+The window is centred by a rule. Let $u_c$ be the zero of the midpoint of
+the partial budget of \cref{sec:budget}, found by bisection and rounded to
+eight decimals, and put the ends at $u_c\mp0.01$:
+\begin{equation}
+u_c=20.63251671,\qquad u_-=20.62251671,\qquad u_+=20.64251671 .
+\end{equation}
+The rule has no tuned parameter, and its half-width is that of edition~0.7,
+which centred the window at $20.63638512$, the nominal crossing of an
+earlier and less complete model ($u_\mp=20.62638512$ and $20.64638512$).
+By Lemma~\ref{lem:uniqueroot}, opposite
+signs of $d$ at $u_\pm$, with every omitted contribution bounded, place the
+crossing in a window of width $0.02/m$.
+
+The window, the budget and its margin concern the linear response, the
+coefficient of $Z$ in the profile. The Wichmann--Kroll term
+$\Delta\Phi_{\mathrm{WK}}$ of \cref{sec:fourphoton} is of order $Z^{2}$, and
+its asymptotic form contributes
+$8\alpha^{3}Z^{2}(2u^{-6}-6u^{-7})/(45\pi)$ to $d$, positive and decreasing
+in $u$: $4.89\times10^{-16}Z^{2}$ at $u_-$.
+It threatens the negative sign at $u_+$, so evaluating it at $u_-$
+overstates it. \status{computed} It fits the margin of \cref{sec:budget}
+only for $|Z|<1.1\times10^{-5}$; for a physical source it must be separated
+by varying $Z$, as in \cref{sec:fourphoton}, before the test applies. The
+sections that follow supply
+the radiative coefficients that enter $d$, the budget at both ends, and
+the bounds on what the budget leaves out.
+
+% ----------------------------------------------------------------------
+\section{Radiative coefficients through \texorpdfstring{$s^{8}$}{s8}}\label{sec:coefficients}
+
+With on-shell mass and Thomson charge, the irreducible three-photon
+density has the low-energy expansion
+\begin{equation}
+\begin{split}
+\rho_{3\gamma}^{\mathrm{1PI}}(s)
+&=a^{4}\bigl[c_0s^{4}+c_1s^{5}+O(s^{6})\bigr]\\
+&\quad+a^{5}\Bigl[c_0k_0s^{4}+\sum_{p=5}^8 C_p^{\mathrm{1PI}}s^p
++O(s^{9})\Bigr]+O(a^{6}),
+\end{split}
+\label{eq:rho3g}
+\end{equation}
+with $c_0=17/11\,664\,000$, $c_1=67/97\,977\,600$, $c_1/c_0=335/714$ and
+$k_0=1555/153$ (Part~I and~\cite{dunne_2004}). The expansion is local in
+small $s$ and formal in $a$, and each coefficient is defined on the
+three-photon cut. Integrated up to $s=4$, a coefficient gives the
+contribution of its monomial; the rest of the series is treated as a
+remainder in \cref{sec:budget}.
+
+\status{computed} Let $c_k$ be the coefficient of $a^{4}s^{4+k}$. The exact
+one-loop width of a massive vector into three
+photons~\cite{mcdermott_patel_ramani_2018} is expanded as
+$\Gamma/\Gamma_{\mathrm{EH}}=1+\sum_k\gamma_k(m'^{2}/m_e^{2})^{k}$, so
+$\gamma_k=c_k/c_0$, and their Table~I gives $\gamma_k$ as fractions for
+$k\le6$. Our exact one-loop coefficients give the same fractions for
+$k=1,2,3$, and our quadrature table agrees to double precision for $k\le5$.
+
+\status{numerical evidence} At $k=6$ our ratio, $7.33989\times10^{-4}$, is
+$37\%$ above theirs, and their own exact width sides with ours. That width
+comes from an independent code and is published as a data file with the
+paper; the file tends to $0.99413$ instead of $1$ as $s\to0$. After that one
+factor it agrees with our series to $5\times10^{-5}$ for $s\le2$, where their
+$\gamma_6$ would leave $3.8\times10^{-3}$, and with our unexpanded density to
+$1.5\times10^{-4}$ for $s\le2.5$ and within the quadrature uncertainty of that
+density up to $s=3.8$. The unexpanded density, the same integrand as our
+series, sides with it too, by a criterion written before its values at
+$s=1.5$ and $2$ were read. One-loop terms beyond $s^{9}$ enter
+\cref{tab:budget} only through the subthreshold box interval, where the
+choice moves $d$ by at most $9.7\times10^{-30}$.
+
+\subsection{Decomposition, and why a virtual leg is needed}
+Let $J_j^{(L)}$ be the amputated $L$-loop amplitude, homogeneous of degree
+$j$ in the external momenta, with $\alpha/\pi$ removed from the two-loop
+term, and let
+\begin{equation}
+\langle A,B\rangle=\frac{1}{4608}\int_{\mathcal T}\sum_{\text{pol}}
+\operatorname{Re}(A^{*}B)\,da\,db
+\end{equation}
+be the interference integrated over the Dalitz triangle $\mathcal T$:
+$a,b\ge0$, $c=1-a-b\ge0$. The irreducible coefficient of $a^{5}s^{5}$ is
+\begin{equation}
+C_5^{\mathrm{1PI}}=c_1k_{\mathrm{1PI}}
+=2\langle J_6^{(1)},J_4^{(2)}\rangle+2\langle J_4^{(1)},J_6^{(2)}\rangle,
+\qquad k_{\mathrm{1PI}}=k_{\mathrm{EH}}+k_6 .
+\end{equation}
+The first term pairs the one-loop box at degree six with the two-loop
+Euler--Heisenberg vertex. The second needs the two-loop vertex at degree
+six with one virtual leg, and real-photon amplitudes alone cannot supply
+it. The structures
+$(\Box F_{\mu\nu})F^{\mu\nu}(F_{\rho\sigma}F^{\rho\sigma})$ and
+$(\Box F_{\mu\nu})\widetilde F^{\mu\nu}(F_{\rho\sigma}\widetilde F^{\rho\sigma})$
+are gauge invariant and vanish when all four legs are on shell; with one
+leg of virtuality $q^{2}\ne0$ only its insertion at $\Box F$ survives, with
+a factor $-q^{2}/4$ relative to the symmetrized quartic form. A change of
+basis by equations of motion must therefore preserve the coupling to the
+external source. The off-shell amplitude has a reference worldline
+formulation~\cite{ahmadiniaz_et_al_2023}.
+
+\subsection{Exact one-loop normalization}
+\status{computed} The one-loop box was integrated exactly at six rational
+Dalitz configurations, with a 35-node rational rule on the Feynman simplex
+that reproduces every barycentric monomial up to degree six. The four
+Ward substitutions vanish exactly at degrees four and six. Splitting
+$J_4^{(1)}=J_{4,X}+J_{4,Y}$ along $X=\mathbf E^{2}-\mathbf B^{2}$ and
+$Y=\mathbf E\cdot\mathbf B$,
+\begin{equation}
+2\langle J_6^{(1)},J_{4,X}\rangle=\frac{17}{122\,472\,000},\qquad
+2\langle J_6^{(1)},J_{4,Y}\rangle=\frac{89}{163\,296\,000},
+\end{equation}
+which reproduces $c_1=67/97\,977\,600$ exactly. The two-loop factors
+$40/9$ and $1315/252$ of the two Euler--Heisenberg
+structures~\cite{ritus_1975} then give
+\begin{equation}
+k_{\mathrm{EH}}=\frac{85453}{16884}.
+\end{equation}
+The reducible factor follows from the subtracted polarization
+$\Pi_1(s)=a\,(s/15+s^{2}/140+O(s^{3}))$ and
+$\rho^{\mathrm{dressed}}=\rho^{\mathrm{1PI}}/|1+\Pi_R|^{2}$ with
+$\Pi_R(0)=0$: at $s^{5}$ it is $-2c_0/15$, that is
+$k_{\mathrm{prop}}=-476/1675$.
+
+\status{refuted} The local expression of Dicus, Kao and
+Repko~\cite{dicus_kao_repko_1998} is written for real photons. Continued
+literally to a virtual leg, it differs from the box on 144 polarization
+states in six rational geometries by exactly
+$J_6^{(1)}-J_{6,\mathrm{DKR}}=s\,(J_{4,X}/3+5J_{4,Y}/21)$, with $s$ the
+virtuality in units of $m^{2}$. The literal continuation gives
+$c_1/c_0=-29/714$, whereas the box gives $+335/714$, the value of the exact
+one-loop width~\cite{mcdermott_patel_ramani_2018}. Real-photon amplitudes
+remain controls of normalization and helicity; they do not fix the virtual
+channel.
+
+\subsection{The spectral projector}
+\status{proved} For a local, parity-even amplitude that obeys the Ward
+identity, the degree-six sector uses four field strengths $F_i$ and two
+extra momenta. In the metric contractions each $F_i$ has two indices and
+each momentum is an endpoint, so the graph is one path between the two
+endpoints plus cycles on the remaining $F_i$. There are five non-vanishing
+types: no $F_i$ on the path with cycles of type $4$ or $2+2$, and paths
+through $1$, $2$ or $4$ tensors. Each type has $16$ ways to assign the two
+derivatives to legs, $80$ contractions in all, and pairs of Levi-Civita
+tensors reduce to metrics.
+
+\status{computed} Let $H_1,H_2,H_3$ be the degree-six terms of the
+helicity amplitudes \hel{++++}, \hel{−+++}, \hel{−−++} at $90^{\circ}$ and $s=1$, from
+Eq.~23 of Abdul Hameed, Chaubey and Shao~\cite{abdulhameed_chaubey_shao_2026},
+in the convention $A=-i\mathcal M$ with couplings removed, so that $J=-A$.
+Let $B$ be the same-order amplitude for the incoming momenta
+$\bigl[(4,0,0,0),(-2,0,0,-2),(-1,0,0,1),(-1,0,0,1)\bigr]/4$ and
+polarizations $x,x,x+y,3x+8y$ along two transverse axes; only the first leg
+is off shell. The rational projector, verified on all 80 columns, gives
+\begin{equation}
+2\langle J_4^{(1)},J_6^{(2)}\rangle
+=\frac{H_1}{2\,177\,280}-\frac{H_2}{155\,520}
+-\frac{11H_3}{14\,515\,200}-\frac{B}{259\,200}.
+\end{equation}
+Five rational Dalitz values fix the symmetric integrand of degree five in
+the basis $1,e_2,e_3,e_2^{2},e_2e_3$, with $e_2=ab+bc+ca$ and $e_3=abc$, and
+two further configurations check the fit. The same rule recovers $c_1$
+exactly at one loop and gives at two loops
+\begin{equation}
+\frac{2\langle J_4^{(1)},J_6^{(2)}\rangle}{c_1}
+=-\frac{20269}{160800}-\frac{378}{67}\,B .
+\end{equation}
+
+\subsection{Integration and on-shell renormalization}
+\status{proved} In the single fermion loop with one internal photon, the
+massless line carries $k-\ell$ with no external shift. The inequality
+\begin{equation}
+\frac{|2\xi P\cdot r+\xi^{2}r^{2}|}{m^{2}+P^{2}}
+\le\frac{|\xi|\,\|r\|}{m}+\frac{|\xi|^{2}\,\|r\|^{2}}{m^{2}}
+\end{equation}
+controls the expansion of the shifted fermion denominators uniformly in
+the Euclidean loop momentum $P$. With analytic regulators on the massive
+denominators the expansion can be taken first in convergent integrals and
+continued dimensionally, and after expanding the massive lines the soft
+region of the internal photon is scaleless. The low-energy expansion of
+the published real amplitudes uses the same hard region.
+
+Fixing one external leg in the trace, permuting the other three and
+placing the two ends of the internal photon gives 60 orderings; exchanging
+the ends absorbs the factor $1/2$. In $d$ dimensions the internal
+contraction acts on an antisymmetrized Clifford product of grade $r$ as
+$(-1)^{r}(d-2r)$, and each Gaussian contraction raises the dimension by two
+and shifts the propagator indices. With $d=4-2\epsilon$, $m=\mu=1$ and a
+factor $e^{\gamma_E\epsilon}$ per loop, the on-shell mass counterterm
+is~\cite{djouadi_gambino_1994}
+\begin{equation}
+\frac{\delta m}{m}=-\frac a4\,e^{\gamma_E\epsilon}\,\Gamma_E(\epsilon)\,
+\frac{3-2\epsilon}{1-2\epsilon}.
+\end{equation}
+The one-loop vertex of degree $n$ scales as $m^{-n-2\epsilon}$, so the
+correction is $\delta m\,\partial_m$, and $Z_1=Z_2$ groups vertex and line
+renormalization. If $R_1,R_2$ are the bare results divided by
+$\Gamma_E(\epsilon-1)$ and by its square, the renormalized combination is
+\begin{equation}
+\frac{e^{2\gamma_E\epsilon}\,\Gamma_E(\epsilon-1)^{2}}{4}
+\Bigl[-R_2+(n+2\epsilon)(\epsilon-1)\frac{3-2\epsilon}{1-2\epsilon}\,R_1\Bigr].
+\end{equation}
+\status{computed} For the combined virtual configuration at degree six the
+sum of the 60 traces has $60\,018$ monomials. Before the momenta are
+rescaled by $4^{6}$, the terms linear in $\epsilon$ inside the bracket have
+equal magnitudes $462848/35$, so the poles cancel exactly, and the exact
+difference of the $\epsilon^{2}$ terms is $7930112/405$. Hence
+\begin{equation}
+J_6^{(2)}=\frac{30977}{25920},\qquad B=-\frac{30977}{25920}.
+\end{equation}
+
+\subsection{Controls}
+\status{computed} The same engine recovers the Euler--Heisenberg value
+$J_4^{(2)}=311/81$ for the combined virtual configuration and
+$J_6^{(2)}=1/15$ for real scattering at $90^{\circ}$, in the normalization of
+the script. A separate script, which imports nothing from the engine, derives
+$|J_4^{(1)}|=34/45$ and $|J_4^{(2)}|=311/81$ at that configuration from the
+weak-field Lagrangian with the factors of~\cite{ritus_1975} and the loop
+measure $d^{4}k/\pi^{2}$. The four substitutions of a polarization by its momentum give
+zero at degree six. The internal longitudinal part, integrated with
+$q_\mu q_\nu/(q^{2})^{2}$, vanishes through the finite part. Two hash seeds,
+17 and 93, give identical output. A second extraction, with pure and mixed
+polarizations on the boundary treated separately, gives $b_6=-121/300$ and
+$b_7=5081/32400$ and the same projection. Direct integration at an interior
+Dalitz point reproduces the predicted $4679/58320$ exactly, and a further
+audit with mixed transverse polarizations reproduces $4391/97200$.
+
+\status{refuted} The first routine for the one-loop tadpole moment raised a
+Schwinger index twice, through a duplicated Pochhammer factor. The residual
+pole violated the renormalization control and the collinear check caught the
+normalization; removing the factor restored the pole cancellation and the
+Euler--Heisenberg value.
+
+\Needspace{10\baselineskip}
+\subsection{The \texorpdfstring{$s^{5}$}{s5} coefficient}
+\status{computed} Combining the pieces,
+\begin{equation}
+\begin{aligned}
+k_6&=\frac{177321}{26800},\\
+k_{\mathrm{1PI}}&=k_6+k_{\mathrm{EH}}=\frac{19716523}{1688400},\\
+C_5^{\mathrm{1PI}}&=c_1k_{\mathrm{1PI}}=\frac{19716523}{2\,469\,035\,520\,000},\\
+C_5^{\mathrm{dressed}}&=C_5^{\mathrm{1PI}}-\frac{2c_0}{15}
+=\frac{3847343}{493\,807\,104\,000}.
+\end{aligned}
+\end{equation}
+At this order the connected single loop contributes to the 1PI amplitude.
+The $3{+}1$ distribution of the legs over two loops joined by a photon is
+reducible, and the on-shell subtraction leaves a dressing contribution on
+the virtual leg.
+
+\subsection{The \texorpdfstring{$s^{6}$}{s6} coefficient}
+\status{computed} Extended to degree eight, the engine gives for real
+scattering at $90^{\circ}$ $J_8^{(1)}=-68/175$ and
+$J_8^{(2)}=-478201/183750$, with exact pole cancellation and in agreement
+with the corresponding combinations of Eqs.~22 and~23
+of~\cite{abdulhameed_chaubey_shao_2026}.
+
+\status{proved} With four derivatives the metric contractions open two
+paths besides any cycles. With four field strengths there are eight graph
+types, each with $4^{4}$ assignments of the derivatives to legs, $2048$
+columns in all. The integrated interference now has the symmetric basis
+$1,e_2,e_3,e_2^{2},e_2e_3,e_2^{3},e_3^{2}$.
+
+\status{computed} A six-row rational projector, three rows from published
+real-photon amplitudes and three from vertices with one virtual leg,
+reproduces the spectral functional exactly on all 2048 columns. The Dalitz
+polynomial uses seven fit points and two check points. At one loop it
+recovers $2\langle J_4^{(1)},J_8^{(1)}\rangle=131/914\,457\,600$ both by
+rational cubature and by projection of the vacuum calculation. The three
+irreducible interferences are
+\begin{equation}
+\begin{aligned}
+2\langle J_4^{(1)},J_8^{(2)}\rangle&=\frac{1867001}{1\,646\,023\,680\,000},\\
+2\langle J_6^{(1)},J_6^{(2)}\rangle&=\frac{655913}{617\,258\,880\,000},\\
+2\langle J_8^{(1)},J_4^{(2)}\rangle&=\frac{71369}{98\,761\,420\,800},
+\end{aligned}
+\end{equation}
+the last confirmed by exact simplex integration of the one-loop box and by a
+second rational projection on field-strength structures. The reducible part
+is $-2(c_1/15+c_0/140)$, and
+\begin{equation}
+C_6^{\mathrm{1PI}}=\frac{14416757}{4\,938\,071\,040\,000},\qquad
+C_6^{\mathrm{dressed}}=\frac{13863701}{4\,938\,071\,040\,000}.
+\end{equation}
+
+\subsection{The \texorpdfstring{$s^{7}$}{s7} coefficient}\label{sec:s7}
+The coefficient of $a^{5}s^{7}$ has four irreducible interferences,
+$2\langle J_4^{(1)},J_{10}^{(2)}\rangle$, $2\langle J_6^{(1)},J_8^{(2)}\rangle$,
+$2\langle J_8^{(1)},J_6^{(2)}\rangle$ and $2\langle J_{10}^{(1)},J_4^{(2)}\rangle$,
+and a reducible part. It needs the two-loop amplitude with one virtual leg
+at degree ten, and the on-shell input at that degree is the local
+amplitude of \cref{sec:degree10}, not the printed one.
+
+\status{proved} With six derivatives the metric contractions open three
+paths. Cycles of length one vanish, which leaves nine graph types, with
+path lengths $(0,0,0)$ and a cycle of four or two of two; $(0,0,1)$ and a
+cycle of three; $(0,0,2)$ or $(0,1,1)$ and a cycle of two; and $(0,0,4)$,
+$(0,1,3)$, $(0,2,2)$, $(1,1,2)$ without cycles. Each type has $4^{6}$
+assignments of the derivatives to legs, $36\,864$ columns in all. The
+integrated interference has the symmetric basis of the previous degree and
+$e_2^{2}e_3$.
+
+\status{computed} We computed the one-loop amplitudes
+$J_4^{(1)},\dots,J_{10}^{(1)}$ exactly at twelve rational Dalitz points, for
+the 24 physical polarizations at each. Eight points fit the degree-seven integrand and four
+check it, with zero residual in every case. The same data reproduce $c_0$,
+$c_1$, $2\langle J_4^{(1)},J_8^{(1)}\rangle$ and the two Euler--Heisenberg
+interferences above, and give the next one-loop coefficients exactly:
+$c_2=128941/576\,108\,288\,000$ and $c_3=14929/234\,710\,784\,000$, equal to
+the floating-point series of the project, computed independently on
+23 October 2026, to $2\times10^{-16}$ and $1.3\times10^{-15}$. The two-loop
+pieces use the projector method of degree eight. A rank selection modulo a
+prime chooses on-shell rows, from the integrator values of
+\cref{sec:degree10}, and the fewest virtual fixtures whose span contains the
+target: four and thirteen at degree ten. The weights are exact over
+$\mathbb Q$ on all $36\,864$ columns. Applied to one-loop values at the
+same fixtures, the same weights reproduce the direct one-loop
+interferences, and at degree eight they reproduce
+$2\langle J_4^{(1)},J_8^{(2)}\rangle$ above. With one virtual leg at degree
+ten, the four Ward substitutions give zero at one and two loops, and no
+pole survives renormalization in any of the 26 integrations. The pieces are
+\begin{equation}
+\begin{aligned}
+2\langle J_4^{(1)},J_{10}^{(2)}\rangle&=\frac{3360527221}{12\,443\,939\,020\,800\,000},\\
+2\langle J_6^{(1)},J_8^{(2)}\rangle&=\frac{258698107}{967\,861\,923\,840\,000},\\
+2\langle J_8^{(1)},J_6^{(2)}\rangle&=\frac{9894053}{44\,442\,639\,360\,000},\\
+2\langle J_{10}^{(1)},J_4^{(2)}\rangle&=\frac{2927447}{19\,554\,761\,318\,400}.
+\end{aligned}
+\end{equation}
+From $\Pi_1(s)=2a\sum_{n\ge1}s^{n}B(n+2,n+2)/n=a\,(s/15+s^{2}/140+s^{3}/945+\cdots)$
+the reducible part is $-2(c_2/15+c_1/140+c_0/945)=-61493/1\,440\,270\,720\,000$,
+and
+\begin{equation}
+C_7^{\mathrm{1PI}}=\frac{871632407627}{958\,183\,304\,601\,600\,000},\qquad
+C_7^{\mathrm{dressed}}=\frac{830722344587}{958\,183\,304\,601\,600\,000}.
+\end{equation}
+The ratio $C_7^{\mathrm{1PI}}/C_6^{\mathrm{1PI}}$ is $0.3116$. A log entry
+written before the degree-ten integrations expected $C_7^{\mathrm{1PI}}>0$
+and a ratio in $[0.20,0.45]$, with $0.31$ as the central estimate, from the
+decline of the one-loop ratios. That entry was committed only together
+with the result (commit a00050d), so it cannot be checked as a
+registration, and it carries little information: the one-loop ratio
+$c_3/c_2=0.2842$, raised by the excess of $C_6^{\mathrm{1PI}}/C_5^{\mathrm{1PI}}$
+over $c_2/c_1$, already gives $0.3175$. The three predictions of
+\cref{sec:degree10}, by contrast, were committed before their results
+(commit 780a4ee).
+
+\begin{table}[ht]
+\centering\small
+\caption{Coefficients of the three-photon density~\eqref{eq:rho3g}, with
+$a=\alpha/\pi$ and $s=x^{2}$. The first four lines are one-loop
+coefficients; the rest are radiative.}\label{tab:coefficients}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Quantity & Exact value & State \\
+\midrule
+$c_0$, coefficient of $a^{4}s^{4}$ & $17/11\,664\,000$ & Part~I \\
+$c_1$, coefficient of $a^{4}s^{5}$ & $67/97\,977\,600$ & \status{computed} \\
+$c_2$, coefficient of $a^{4}s^{6}$ & $128941/576\,108\,288\,000$ & \status{computed} \\
+$c_3$, coefficient of $a^{4}s^{7}$ & $14929/234\,710\,784\,000$ & \status{computed} \\
+\midrule
+$k_{\mathrm{EH}}$ & $85453/16884$ & \status{computed} \\
+$k_6$ & $177321/26800$ & \status{computed} \\
+$C_5^{\mathrm{1PI}}$, coefficient of $a^{5}s^{5}$ &
+  $19716523/2\,469\,035\,520\,000$ & \status{computed} \\
+$C_5^{\mathrm{dressed}}$ & $3847343/493\,807\,104\,000$ & \status{computed} \\
+$C_6^{\mathrm{1PI}}$, coefficient of $a^{5}s^{6}$ &
+  $14416757/4\,938\,071\,040\,000$ & \status{computed} \\
+$C_6^{\mathrm{dressed}}$ & $13863701/4\,938\,071\,040\,000$ & \status{computed} \\
+$C_7^{\mathrm{1PI}}$, coefficient of $a^{5}s^{7}$ &
+  $871632407627/958\,183\,304\,601\,600\,000$ & \status{computed} \\
+$C_7^{\mathrm{dressed}}$ & $830722344587/958\,183\,304\,601\,600\,000$ & \status{computed} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An independent numerical evaluation}\label{sec:numeric}
+\status{numerical evidence} A second implementation evaluates the
+renormalized two-loop amplitude itself, as a function of complex $\xi$ with
+$s=\xi^{2}$, and imports nothing from the exact engine. It shares with the
+first only the Feynman rules, the one-loop normalization and the
+renormalization conditions. It follows Proposition~\ref{prop:holomorphy}:
+the time components of the propagator shifts are centred, the loop momenta
+are Wick rotated, and the inner loop is done first. The 24 orderings with a
+self-energy arc use the zero-momentum-subtracted self-energy in closed form;
+the 24 with a vertex arc use the subtracted vertex, with one Feynman
+parameter integrated in closed form and one by Gauss--Legendre; the 12
+without a proper subdivergence use the unsubtracted three-point function,
+with a collapsed Gauss rule on its triangle of Feynman parameters. The
+overall subtraction is pointwise in the outer momentum, the on-shell mass
+scheme enters through $(5/8)\,\xi\,\partial_\xi J^{(1)}$, and the outer
+integral over four Euclidean dimensions uses product rules in the radius
+and on the three-sphere. The inner functions obey the Ward identities
+$\Lambda_R(p_1,p_2;p_1-p_2)=\Sigma_R(p_2)-\Sigma_R(p_1)$, and the
+corresponding one for the three-point function, to $10^{-13}$.
+
+At the
+configuration of $B$, 32 values on $|\xi|=0.8$ give $J_4^{(1)}=34/45$ and
+$J_6^{(1)}=113/630$ to $5\times10^{-14}$, $J_4^{(2)}=311/81$ to
+$4\times10^{-10}$ and $J_6^{(2)}=30977/25920$ to $1.8\times10^{-9}$, so $B$
+is reproduced by a route independent of the trace algebra, the dimensional
+regularization and the projectors of the exact engine. Integrated over the
+Dalitz triangle with 16 Fourier samples and a rule exact for symmetric integrands of degree six,
+the coefficients $c_0k_0$, $C_5^{\mathrm{1PI}}$, $C_6^{\mathrm{1PI}}$ and
+$C_7^{\mathrm{1PI}}$ of \cref{tab:coefficients} come out to
+$3\times10^{-7}$; until now the last of them rested on the degree-ten
+projector alone. The same engine evaluates the density on the circle of the
+Cauchy bound in \cref{sec:budget}.
+
+\paragraph{The next coefficient and the Fourier bias.}
+For a series $J=\sum_{k\ge0}J_k\xi^k$, a discrete Cauchy extraction at
+radius $r$ with $L$ samples returns
+$J_k+\sum_{j\ge1}r^{jL}J_{k+jL}$ for $0\le k<L$.
+The on-shell conversion multiplies the extracted one-loop coefficient by
+$5k/8$ at the requested degree. \status{numerical evidence} At the third
+Dalitz point of the earlier rule, halving a 32-point sample to 16 points
+reproduces the old four integrands within $1.4\times10^{-9}$ relatively.
+The change from 16 to 32 samples accounts for a common relative shift of
+about $2.2\times10^{-7}$. The degree-six Dalitz rule also leaves a
+separate integration error at $s^7$.
+
+\status{computed} At $s^8$ the polarization sum, using Ward identities,
+has eight scalar products. The symmetric polynomial basis is
+$e_2^i e_3^j$, $2i+3j\le8$, with $e_2=\sum_{i<j}y_i y_j$,
+$e_3=y_1y_2y_3$. It has ten terms including $e_2^4$.
+Ten interior orbits with positive rational weights integrate all 165
+barycentric monomials through degree eight after symmetrization.
+For each orbit the two-loop calculation uses
+\begin{equation}
+ C_8^{\mathrm{1PI}}=\frac{2}{4608}\sum_y w_y
+ \sum_{k=4,6,\ldots,12}\sum_\lambda
+ \operatorname{Re}\!\left[\overline{J^{(1)}_{k,\lambda}(y)}
+                 J^{(2)}_{16-k,\lambda}(y)\right].
+\end{equation}
+\paragraph{A rational calculation at degree twelve.}
+\status{computed} The pairs $(12,4)$, $(10,6)$, $(8,8)$ and $(6,10)$
+use the one-loop box, Euler--Heisenberg and the existing two-loop
+projectors with new weights. Their sum is
+$61507003247317/311409573995520000000$. For $(4,12)$ we contract the
+unexpanded numerators of each routing with the one-loop degree-four
+polarization weights. The denominators are polarization independent.
+We expand once per routing and discard terms odd under a simultaneous
+reflection of both loop momenta in any coordinate. Vacuum reduction and
+the on-shell counterterm then give
+\[
+ 2\langle J_4^{(1)},J_{12}^{(2)}\rangle
+    =\frac{357299375371}{5646437330688000000}.
+\]
+The poles cancel at all twelve configurations. At $(1/2,1/3,1/6)$
+all four Ward substitutions give zero at degree twelve for an in-plane
+configuration with nonzero transverse amplitude. Ten points fix the symmetric
+polynomial and two check it exactly. Repeating the contraction at
+degrees eight and ten gives the earlier projected interferences exactly.
+The resulting coefficients are
+\begin{align*}
+ C_8^{\mathrm{1PI}}&=\frac{2680015970336681}{10276515941852160000000},
+ & C_8^{\mathrm{dressed}}&=\frac{2539729441382681}{10276515941852160000000}.
+\end{align*}
+The second includes $-2\sum_{j=1}^4 c_{4-j}\,2\mathrm B(j+2,j+2)/j$
+from the one-loop polarization, in the indexing of \cref{tab:coefficients}.
+The ratio $C_8^{\mathrm{1PI}}/C_7^{\mathrm{1PI}}=0.28668614977\ldots$
+lies within the internal forecast $[0.282,0.291]$ dated 11~December.
+The comparison was unblinded.
+
+\status{numerical evidence} Two 32-point Fourier extractions at radii
+$0.8$ and $0.75$ give ratios $0.28668062$ and $0.28668615$.
+The relative errors against the rational result are
+$-1.93\times10^{-5}$ and $-9.12\times10^{-9}$.
+Changing to 48 samples at radius $0.7$, refining the quadratures and
+permuting the photons at one nonsymmetric point changes the first
+degree-eight integrand there by $1.42\times10^{-5}$ relatively.
+
+\paragraph{A threshold interpretation.}
+\status{heuristic} If one short-distance factor multiplies both
+singular terms of the contact Coulomb Green function
+\cite[Eq.~6]{beneke_ruizfemenia_2016}, a term $B\sqrt{4-s}$ at one loop
+gives $\pi B\log(4-s)$ in the coefficient of $a$ at two loops,
+since $\sqrt s-2=(s-4)/4+O((s-4)^2)$. If the interference with the
+regular threshold amplitude survives integration, the soft limits are
+uniform and these singularities dominate, their Taylor coefficients give
+$C_p/c_{p-4}\sim\pi^{3/2}\Gamma(p)/\Gamma(p-1/2)$, where $c_{p-4}$ is the
+one-loop density coefficient at $s^p$. An analytic addition $\epsilon s^8$ leaves
+the threshold terms and $P_7$ intact while changing the ratio at $p=8$.
+The finite-order test therefore probes the extrapolation alone.
+
+% ----------------------------------------------------------------------
+\Needspace{10\baselineskip}
+\section{The sign budget and the spectral remainder}\label{sec:budget}
+
+\subsection{The partial budget}
+The budget for $d(u_\pm)$ contains the pair channel through the two-loop
+vacuum polarization~\cite{laporta_jentschura_2024} with its reducible
+propagator corrections at $O(\alpha^{2})$ and $O(\alpha^{3})$; the massive
+irreducible three-loop two-body density for $2\le x\le3.9$, from the
+published threshold series~\cite{onishchenko_2024}; and, for the
+three-photon channel on $0\le x\le2$, the one-loop box with an analytic
+bound on its truncation, the two-loop Euler--Heisenberg factor $k_0$, the
+reducible propagator factor, and the coefficients of $a^{5}s^{5}$,
+$a^{5}s^{6}$ and $a^{5}s^{7}$. All three-photon integrals run over
+$0\le x\le2$. The reducible factor is applied over that range to the
+one-loop density, so the radiative coefficients enter through their 1PI
+parts. Every component is evaluated afresh at any radius by one script,
+which also reproduces the intervals logged by the earlier editions within
+their rounding. \status{numerical evidence} At $u_c$, the part of the
+$s^{5}$ coefficient computed in this round shifts $d$ by
+$-4.6717757\times10^{-27}$, the 1PI term in $s^{6}$ adds
+$-1.282392\times10^{-27}$, and the 1PI term in $s^{7}$ adds
+$-1.8265186\times10^{-28}$ ($-1.8401761\times10^{-28}$ at $u_-$ and
+$-1.8129686\times10^{-28}$ at $u_+$). The result is \cref{tab:budget}. The
+$s^{7}$ term moves $d$ by $0.142$ of the $s^{6}$ term, as the heuristic of
+\cref{sec:ledger} expected.
+
+\begin{table}[ht]
+\centering\small
+\caption{The slope diagnostic $d=D/m^{3}$ at the two ends of the window,
+in the partial perturbative budget. The same budget is evaluated at the
+ends of this edition, centred by the rule of \cref{sec:slope}, and at
+those of edition~0.7. Intervals are rounded outwards.}
+\label{tab:budget}
+\begin{tabular}{@{}l l c@{}}
+\toprule
+$u=mr$ & $d(u)$, in units of $10^{-26}$ & Sign \\
+\midrule
+\multicolumn{3}{@{}l}{\itshape Centred at $u_c=20.63251671$}\\
+$20.62251671$ & $[\,6.309,\ 6.489\,]$ & $+$ \\
+$20.64251671$ & $[\,-6.323,\ -6.148\,]$ & $-$ \\
+\midrule
+\multicolumn{3}{@{}l}{\itshape Edition 0.7, centred at $20.63638512$}\\
+$20.62638512$ & $[\,3.813,\ 3.994\,]$ & $+$ \\
+$20.64638512$ & $[\,-8.692,\ -8.518\,]$ & $-$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The smaller modulus at the two ends, rounded down, gives the margin
+$6.1\times10^{-26}$: a bound of that size on the combined omitted
+contribution at each end would preserve both signs and, by
+Lemma~\ref{lem:uniqueroot}, place the crossing in $(u_-,u_+)$. The
+recentring alone raises the margin from the $3.8\times10^{-26}$ of
+edition~0.7; no physics changed. The intervals are numerical evidence for
+the stated perturbative budget, not a bound on the full response, and
+such a bound is not the aim: the perturbative series is at best
+asymptotic, and four-dimensional QED has no rigorous nonperturbative
+construction. The attainable statement is one at fixed order: for the
+spectral measure truncated at a stated order in $\alpha$, a bound on every
+omitted piece of that order, with the higher orders entering through an
+explicit hypothesis on their size. The rest of this section bounds parts
+of that remainder.
+
+\Needspace{8\baselineskip}
+\subsection{Holomorphy of the subtracted vertex}
+\status{proved (sketch)} For every two-loop routing on the physical cut, the Schwinger
+form of the denominator is $W-sR$, in units of the electron mass, with
+$W=\sum_i\alpha_i$ over the fermion lines and $|R|\le W/4$. The temporal
+part of $R$ is the minimum of a non-negative quadratic form, at most $W/4$
+because the time shifts lie in $[0,1]$; the spatial minima lie between $0$
+and $W/4$ because each spatial shift is a sum of a subset of the three real
+photons, of modulus at most $1/2$. The denominator therefore stays away from
+zero for $|s|<4$. In fact each spanning two-forest contributes the
+invariant mass squared of a subset of the outgoing photons, with a
+nonnegative parameter weight \cite[Eq.~27]{bogner_weinzierl_2010}.
+Thus $0\le R/W\le1/4$ in the interior. This excludes interior
+denominator zeros off $[4,\infty)$. Extending the integrated function
+to that slit plane requires control of the boundary faces. The next
+statement integrates it.
+
+\begin{proposition}[Subtracted two-loop vertex]\label{prop:holomorphy}
+\status{proved (sketch)}
+In units $m=1$, write the external momenta as $\xi p_i$ with $s=\xi^{2}$.
+After a common translation of the two loop momenta that centres the time
+shifts, each external shift is $\xi(iT,\mathbf X)$ with
+$|T|,\|\mathbf X\|\le1/2$, and for $|\xi|\le\varrho<2$ and real Euclidean
+$P$
+\begin{equation}
+\operatorname{Re}\bigl[1+(P+\xi(iT,\mathbf X))^{2}\bigr]
+\ge1-\frac{\varrho^{2}}{4}+\bigl|P+\operatorname{Re}\bigl(\xi(iT,\mathbf X)\bigr)\bigr|^{2}.
+\end{equation}
+Of the 60 orderings, 24 have a short self-energy arc, 24 a short vertex arc,
+and 12 no proper subdivergence. Apply the zero-momentum subtraction
+$(1-t^{0}_{\Gamma})(1-t^{\delta}_{\gamma})$ of the forest
+formula~\cite{zimmermann_1969}, with $\delta=1$ for the self-energy and
+$\delta=0$ for the vertex, and only the overall subtraction in the third
+class. Then the subtracted two-loop vertex has the integrable majorant
+$C_{\varrho,A}\langle P\rangle^{-5}(1+\log\langle P\rangle)$,
+$\langle P\rangle=(1+|P|^{2})^{1/2}$, uniformly on each compact disc; it is
+holomorphic in $|\xi|<2$, and by parity in $|s|<4$. The conversion to the
+on-shell mass scheme adds $-5m(a/8)\,\partial_mJ^{(1)}$, that is
+$J^{(2)}_{n,\mathrm{OS}}-J^{(2)}_{n,0}=(5n/8)\,J^{(1)}_n$, with the same
+domain of holomorphy.
+\end{proposition}
+
+\begin{proof}[Sketch]
+The bound on the real part uses $\|\operatorname{Im}(\xi(iT,\mathbf
+X))\|\le\varrho/2$. For the self-energy one subtracts $S(q)+DS(q)[P+\xi b]$,
+and for the vertex $S(q)\gamma(e)S(q)$, with $q$ on the photon line; the
+identity $\partial_PS=-S(i\gamma)S$ relates the two subtractions through the
+Ward identity. Write the overall difference at zero as the integral of the
+external derivative along $t\xi$, $0\le t\le1$. For $|q|\ge A\langle
+P\rangle$, with $A$ fixed and large, the Taylor remainders of the short
+arcs gain powers of $|q|^{-1}$; with the long arc and the photon line
+$q^{-2}$, the derivative is bounded by $C\langle P\rangle^{-4}|q|^{-5}$. In the
+complement, integrals of $q^{-2}\langle P+q\rangle^{-j}$, $1\le j\le4$, are at
+most $C\langle P\rangle^{2-j}(1+\log\langle P\rangle)$. The remaining factors
+leave $C\langle P\rangle^{-5}(1+\log\langle P\rangle)$, integrable in four
+dimensions; the third class obeys the same estimates with the overall
+difference alone. The finite mass shift between the zero-momentum and
+on-shell schemes is $\delta m/m=-(5/8)\,a$, from the one-loop self-energy at
+zero and at the pole~\cite{djouadi_gambino_1994}.
+\end{proof}
+
+\subsection{A Cauchy bound below threshold}
+\status{proved} Let $F_5^{\mathrm{1PI}}(s)$ be the coefficient of $a^{5}$ in
+the one-particle-irreducible three-photon density, including its leading
+factor $s^{4}$, continued with $J^{\#}(s)=\overline{J(\bar s)}$ in the
+conjugate factor, and let $M_R=\max_{|s|=R}|F_5^{\mathrm{1PI}}(s)|$ for
+$0<R<4$. The irreducible density is the right one: the budget already
+carries the reducible part through the exact one-loop polarization, so the
+Taylor remainder it omits at $O(a^{5})$ is that of $F_5^{\mathrm{1PI}}$,
+apart from the reducible factor times the truncation of the one-loop
+density: since $0\le\Pi_1\le8\alpha/(9\pi)$ on $0\le x\le2$, that piece is
+at most $16\alpha/(9\pi)$ times the bound on the box truncation, below
+$7\times10^{-30}$. Edition~0.7 stated the bound for the dressed density,
+whose reducible part the budget had already counted. When the Taylor coefficients are known
+through $s^{N-1}$, Cauchy's formula bounds the remainder by
+$M_R(s/R)^{N}/(1-s/R)$ on $0\le s<R$, and for a cut-off $x_c<\sqrt R$ its
+contribution to $|d|$ is at most
+\begin{equation}
+\frac{a^{5}M_R}{R^{N}}\int_0^{x_c}\frac{2x^{2N+1}(2-x)\,e^{-ux}}{1-x^{2}/R}\,dx .
+\end{equation}
+\status{computed} With the coefficients through $C_7^{\mathrm{1PI}}$, so
+$N=8$, and for $R=3.6$ and $x_c=1.75$, the multiplier of $M_R$ at $u_-$, from
+76 geometric terms integrated analytically and an explicit tail bound, is
+$5.401\times10^{-27}$. To spend at most half of the margin in this region it
+therefore suffices that $M_R\le5.64$.
+
+With the new $C_8^{\mathrm{1PI}}$ we retain the same window and charge
+the known $s^8$ term to the previous allocation. For $N=9$, using 160
+terms and the geometric tail, the multiplier at $u_-$ falls to
+$1.179\times10^{-27}$ or less. The known term costs less than
+$3.107\times10^{-29}$ on $[0,1.75]$ at either end. Thus
+$M_R\le25.85$ suffices at both ends using the unrounded multipliers.
+Integrated over $[0,2]$ the same monomial changes $d(u_\pm)$ by
+$-3.107\times10^{-29}$ and $-3.055\times10^{-29}$, respectively.
+The reference budget in \cref{tab:budget} still ends at $s^7$.
+
+\status{numerical evidence} The engine of \cref{sec:numeric} evaluates
+$F_5^{\mathrm{1PI}}$ on the circle itself. At twelve angles from $0$ to
+$180^{\circ}$, with nine Dalitz points, and by $F(\bar s)=\overline{F(s)}$ on
+the lower half, the modulus is largest at $s=+R$, where
+$F_5^{\mathrm{1PI}}(3.6)=0.104$, and falls monotonically to
+$5.6\times10^{-4}$ at $s=-R$ over the sampled angles. Sixteen Dalitz points change the value at
+$s=+R$ by $6\times10^{-4}$ of itself, and at an interior Dalitz point the
+outer grid used differs from the finest by $3\times10^{-3}$. Hence
+$M_R\approx0.104$ is the sampled estimate. At $s=+3.6$ the refined
+grid gives $0.10437191$ with nine Dalitz points and $0.10443486$ with
+sixteen. The latter differs from the extrapolation using the two coarse
+rules and the nine-point refined rule by $1.33\times10^{-6}$ relatively
+or less. The reference polynomial $P_7$ gives only $0.021$ at $s=R$, so the omitted tail is most
+of the norm, as the threshold at $s=4$ leads one to expect.
+\status{unknown} A certified upper bound below $25.85$ needs control of both
+integration errors and the variation between sampled angles.
+
+\subsection{Absolute coefficients and real-axis tests}\label{sec:five}
+Write $F=F_5^{\mathrm{1PI}}$, $P_7=\sum_{p=4}^7 C_p^{\mathrm{1PI}}s^p$
+and $G(x)=(F(x^2)-P_7(x^2))/x^{16}$, extended at zero.
+We use the subtracted Euclidean representation of
+Proposition~\ref{prop:holomorphy}, the Ward onset at degree four and
+the exact coefficients of \cref{tab:coefficients}.
+
+\Needspace{16\baselineskip}
+\begin{proposition}[Absolute coefficients under the forest representation]
+\status{proved} For $d$ even, $d\ge4$, put
+$I_q(b)=4[1+b/(q-2)+b/(q-4)]/[(q-2)(q-4)]$ and
+$A_d=24\binom{d+3}{3}I_{d+4}(0)$.
+For $n=1,2,3$ let $m=3-n$, $\ell=6-n$ and
+$(N_1,N_2,N_3)=(24,24,12)$. Define
+\[
+ T_{nkd}=
+ \begin{cases}
+ 4\binom{2}{m}\binom{m}{k}(m-k)I_{d+4}(1),& k<m,\\
+ 4\binom{2}{m}I_{d+4}(0),& k=m,\\
+ \binom{3}{k}I_{d+4}(2),& k=m+1,\\
+ \binom{n+k-1}{k}\dfrac{2 I_{\ell+d-k+2}(0)}{n+k-4},& k>m+1.
+ \end{cases}
+\]
+Then $|C_p^{\mathrm{1PI}}|\le H_p$ for $p\ge4$, where
+\begin{align*}
+ B_d&=\tfrac{5d}{8}A_d+4\sum_{n=1}^3 N_n
+                 \sum_{k=0}^{d}\binom{d-k+\ell-1}{\ell-1}T_{nkd},\\
+ H_p&=\frac{1}{192\,4^p}\sum_{j=4,6,\ldots,2p-4}A_j B_{2p-j}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Set $r=|P|$ and $h(r)=\sqrt{1+r^2}$. Each centred shift satisfies
+$|T|+\|\mathbf X\|=1/2$. A singleton of energy $E$ has spatial norm
+$E\le1/2$ and $|T|=1/2-E$. Complements give the same sum.
+In Euclidean Clifford norm the unshifted propagator costs $1/h$ and
+each external insertion costs at most $1/2$ times a further propagator.
+The integral of $h^{-q}(1+b\log h)$ in $\mathrm d^4P/\pi^2$ equals
+$I_q(b)$. Distributing $d$ insertions over four lines with six orderings
+and trace dimension four gives $2^{-d}A_d$.
+
+For the photon loop integrate $h(|q+P|)^{-j}$ against
+$\mathrm d^4q/(\pi^2 |q|^2)$, calling the result $K_j(r)$.
+The spherical mean of the massless kernel is $1/\max(v,r)^2$ at
+$v=|q+P|$, by harmonicity. Radial integration gives
+\[
+ K_3=\frac4{h+1},\qquad K_4=\frac{2\log h}{r^2}
+ \le\frac{1+2\log h}{h^2},\qquad
+ K_j\le\frac{2}{(j-4)h^2}\quad(j>4).
+\]
+The last inequality follows by adding $K_j\le 2/(j-2)$ and
+$r^2 K_j\le4/[(j-2)(j-4)]$.
+For $k\ge m$, distribute $k$ insertions over the $n$ short lines.
+The short factor is bounded by $\binom{n+k-1}{k}K_{n+k}$ after
+extracting $2^{-k}$. The long lines give $h^{-\ell-d+k}$ and their
+own multiplicity. This gives the last three cases of $T$.
+
+For $k<m$ the forest subtracts the Taylor polynomial in the common
+momentum $P$ through degree $m-k-1$. The integral remainder has
+$m-k$ insertions of norm $r$ and three short propagators at $q+tP$.
+Its multiplicity is $\binom2m\binom mk$ and its kernel is
+$(m-k)(1-t)^{m-k-1}$. Use $r\le h$ and
+\[
+ \int_0^1 K_3(tr)\,\mathrm dt\le 4\,\frac{\operatorname{arsinh}r}{r}
+ \le 4\,\frac{1+\log h}{h}.
+\]
+The last inequality follows by differentiating
+$1+\log\cosh v-v\coth v$ at $r=\sinh v$. This yields the first case.
+The overall subtraction is constant in $\xi$. The factor four in $B_d$
+is the trace dimension times the photon index sum divided by four.
+The remaining term is the on-shell mass shift. The interference carries
+$2\cdot24\cdot(1/2)/4608=1/192$ including the Dalitz area.
+Finally $A_d\le4\binom{d+3}{3}$ and
+$B_d\le760\binom{d+5}{5}$ by $T_{nkd}\le3\binom{n+k-1}{k}$
+and binomial convolution. These summable bounds on compact subdiscs
+also justify the coefficient operations for the subtracted series.
+\end{proof}
+
+\status{computed} Under these hypotheses the bound on $M_{3.6}$ is
+$8.37\times10^7$, far above the updated threshold $25.85$. The same coefficients
+give a useful integral bound. On $0\le x\le0.20$ the absolute contribution
+of the remainder is below $4.16\times10^{-28}$ at both ends.
+For the entire low region let
+\[
+ \mu_j(u)=\int_0^{7/4}2x^{17+2j}(2-x)e^{-ux}\,\mathrm dx,\qquad
+ \mu_*=\mu_0(u_-).
+\]
+Approximate its signed contribution by
+$-a^5\mu_*\sum_i w_i(u)G(x_i)$. The five abscissas are common to
+both ends. We chose them with a least-squares search and then verified
+the resulting decimals as exact rationals. For any such rule the error
+is bounded by
+\[
+ a^5\sum_{j\ge0} H_{8+j}
+ \left|\mu_j(u)-\mu_*\sum_i w_i(u)x_i^{2j}\right|.
+\]
+We enclose the first 216 defects using incomplete gamma integrals.
+For $p\ge224$ the convolution gives
+$H_p\le(4\cdot760/192)\binom{2p+9}{9}4^{-p}$.
+Replacing $x$ by $7/4$ in the power, adding both positive masses and
+bounding the remaining binomial series geometrically costs less than
+$1.06\times10^{-31}$ at either end.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+End & Rule error & Total if $|G(x_i)|\le2\times10^{-4}$ & Allocation\\
+\midrule
+$u_-$ & $4.524\times10^{-27}$ & $2.835\times10^{-26}$ & $3.05\times10^{-26}$\\
+$u_+$ & $4.463\times10^{-27}$ & $2.790\times10^{-26}$ & $3.05\times10^{-26}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Four values using the constant term.}
+\status{computed} Since $G(0)=C_8^{\mathrm{1PI}}$, we can integrate
+the constant exactly. With a new four-point rule the approximation is
+\[
+ -a^5\left[C_8^{\mathrm{1PI}}\left(\mu_0(u)-\mu_*\sum_i w_i\right)
+              +\mu_*\sum_i w_i G(x_i)\right].
+\]
+The error sum now starts at $j=1$. The same tail estimate applies.
+With the decimal rationals in \path{four_points.py}, the errors are
+below $2.095\times10^{-26}$ and $2.036\times10^{-26}$.
+If $|G(x_i)|\le7\times10^{-5}$ at the four abscissas, the respective
+totals, including the constant correction, are below
+$2.912\times10^{-26}$ and $2.839\times10^{-26}$.
+
+\status{numerical evidence} At $x_i\simeq0.7210,1.0438,1.3794,1.6644$
+a floating-point grid gives $10^7G(x_i)\simeq3.01,3.69,5.29,9.46$.
+The first value changes by about five percent on a coarser grid.
+\status{unknown} Rigorous physical intervals at these four points
+remain open. The earlier 100-point rule illustrates the difficulty.
+At its pilot $x\simeq0.35188346$ the absolute coefficient bound gives
+$|F-P_7|\le3.23\times10^{-7}$ against a target of
+$2.11\times10^{-11}$. Each new rule covers the complete
+interval $[0,7/4]$. The smaller interval bound above is a separate
+diagnostic.
+
+\paragraph{What the four intervals must achieve.}
+\status{computed} The validator of \path{four_points.py} accepts four
+intervals when a weighted sum of their effects fits the allocation, and the
+widths enter that sum linearly. Centred on the floating-point values,
+a single interval may carry a relative half-width of $0.471$, $11.7$,
+$795$ and $6.17\times10^{4}$ at the four abscissas in turn, the others
+being points. Joint acceptance obeys $\sum_ih_i/H_i\le1$ for chosen
+half-widths $h_i$ against these solitary ones $H_i$. The allocation
+$20\%$, $3$, $50$ and $5000$ times the density leaves $18\%$ in reserve.
+\status{numerical evidence} At the first abscissa, rules of $9$, $16$
+and $25$ Dalitz points change $F$ by $1.2\times10^{-6}$ and
+$2.0\times10^{-7}$ in relative terms. After the sum over orderings the
+outer integrand falls pointwise as $r^{-6}$. Subtracting its Taylor
+polynomial through $\xi^{3}$ yields $r^{-8}$ at one loop but leaves
+$r^{-6}$ at two loops. Translated into the amplitudes, the allocation
+allows about $13\%$ per polarization component at the first abscissa.
+With the explicit majorant, which decays as $(1+\log H)/H^{5}$, that
+fixes a momentum cutoff near $1.3\times10^{14}$, affordable on panels in
+$\log r$. Quadrature bounds of Bernstein type also need the integrand at
+complex external momenta, where that majorant does not apply.
+\Cref{sec:complexP} supplies it. The cross coefficient of the amplitude
+tolerances is exactly $1/384$; Research update No.~1 printed it rounded
+to $0.0026$, and the corrected fractions $90.19$, $96.34$, $95.00$ and
+$68.80$ percent of the allocation stay below one \status{computed}.
+
+\subsection{Complex external momenta}\label{sec:complexP}
+Each certified interval is an integral over the outer Euclidean loop
+momentum $P$ of traces whose inner loop is already integrated in Feynman
+parameters. A Gauss rule on a panel of $\log r$, or a rule in a polar
+angle, converges at a rate fixed by the largest ellipse on which the
+integrand is holomorphic and bounded. Two regions serve: the rotated rays
+$P=\rho\,e^{i\alpha'}\omega$, with $\omega$ a real unit vector and
+$|\alpha'|\le\alpha<\pi/4$, and the angular strips $P=\rho\,\omega_c$, with
+$\omega_c\cdot\omega_c=1$ and $|\operatorname{Im}\omega_c|\le\sinh\beta$,
+one angle complex at a time. Write $h=\sqrt{1+\rho^{2}}$. Every centred
+shift $K$ of the engine has $|K_0|+|\mathbf K|=\tfrac12$ exactly.
+
+\status{proved} The free propagator $S(P)=-(1-i\gamma\cdot P)^{-1}$, with
+Hermitian Euclidean Dirac matrices, obeys $\|S(P)\|\le D/h$ on the rays,
+with $D=(1-\sin\alpha)^{-1/2}$, and $\|S(P)\|\le e^{\beta}/h$ on the strips.
+A shift by $xK$ costs a Neumann series, $\|S(P+xK)\|\le D/(h-Dx/2)$.
+Both factors are sharp to within $2.4\times10^{-4}$ on sampled points
+\status{numerical evidence}.
+
+\begin{proposition}[Holomorphy floors]\label{prop:floors}
+\status{proved} Every Feynman-parameter denominator of the two-loop
+engine, and every propagator denominator, has the form
+$\mathcal D=1+\tau(P+x\bar K)^{2}+x^{2}V$ with $\tau\in[0,1]$,
+$\bar K=\sum_iu_iK_i$ a convex combination of the shifts of the insertion,
+and $V=-\sum_{i<j}u_iu_jm_{ij}^{2}\le0$, where
+$m_{ij}^{2}=\Delta_0^{2}-|\boldsymbol\Delta|^{2}\ge0$ for $\Delta=K_i-K_j$. On the
+rotated rays and on the angular strips,
+\[
+ \operatorname{Re}\mathcal D\ \ge\ 1-\frac{x^{2}\cos^{2}\alpha}{4\cos2\alpha}
+ \qquad\text{and}\qquad
+ \operatorname{Re}\mathcal D\ \ge\ 1-\frac{x^{2}\cosh2\beta}{4}
+\]
+respectively, for every Dalitz point and every Feynman parameter.
+\end{proposition}
+
+\begin{proof}
+On a ray the minimum of $\operatorname{Re}(P+x\bar K)^{2}$ over $\rho$ and
+$\omega$ is exact, and gives
+$\operatorname{Re}\mathcal D\ge1-x^{2}\bigl(Q(\bar K)-V\bigr)$ with the
+positive form
+$Q(k)=(|\mathbf k|^{2}\sin^{2}\alpha+k_0^{2}\cos^{2}\alpha)/\cos2\alpha$.
+The variance identity
+$\sum_iu_iQ(K_i)-Q(\bar K)=\sum_{i<j}u_iu_jQ(K_i-K_j)$, together with
+$Q(\Delta)-m_{ij}^{2}=(|\boldsymbol\Delta|^{2}\cos^{2}\alpha
++\Delta_0^{2}\sin^{2}\alpha)/\cos2\alpha\ge0$, bounds $Q(\bar K)-V$ by
+$\max_iQ(K_i)=\cos^{2}\alpha/(4\cos2\alpha)$. On a strip the same steps
+run with the form $\cosh2\beta\,(|\mathbf k|^{2}+k_0^{2})$.
+\end{proof}
+
+At the design angles of Research update No.~2, $\alpha=0.7$, $0.6$,
+$0.4$, $0.25$, the floors are
+$0.5527$, $0.4880$, $0.4208$, $0.2592$, and the smallest real part met by
+the engine on $1560$ sampled points is $0.5563$, $0.4929$, $0.4260$,
+$0.2630$ \status{numerical evidence}. The floor is sharp to one percent.
+With $\operatorname{Re}\mathcal D>0$ the closed forms of the inner moments
+stay on the principal branch, and the integrand is holomorphic on both
+regions.
+
+\status{proved} Expanding each propagator around $S(P)$ and pairing $P$
+with $-P$, which is legitimate at complex momentum because $T(-P,x)=T(P,-x)$
+once the orderings are summed, the paired one-loop trace per polarization
+obeys
+\[
+ |f_1|\le24\,D^{4}\Bigl[\tfrac12\bigl((1-q)^{-4}+(1+q)^{-4}\bigr)-1\Bigr]h^{-6},
+ \qquad q=\tfrac12xD<1 .
+\]
+\status{proved} At two loops the engine's formulas regroup into
+shifted numerators, and each insertion keeps its true power in $\rho$:
+the self-energy grows as $\rho\log\rho$, the vertex as $\log\rho$, and the
+triangle falls as $\rho^{-1}$. The result is $|f_2|\le B_2\sim
+C\,h^{-4}(1+\log h)$, evaluated in Arb with $\rho$ as a ball. The statement
+holds for exact inner integrals on finite panels of $\log r$, at real
+Dalitz points and unit polarizations. Two readings check the derivation.
+Research update No.~4 comes from a second model. It rederives the bound
+in an open reading, with the derivation in view, and was fixed before it
+saw the blind one. The blind reading comes from a fresh instance of the
+model that wrote the derivation, so it is not a second model. It builds
+its own bound first and never finds this one below its own. Both readings
+confirm the multiplicities, the norm of the momentum map and the on-shell
+mass term, five eighths of the one-loop derivative. Tested diagram
+by diagram over the four abscissas, radii from $0.05$ to $10^{4}$, rays,
+strips and the real axis, the largest ratio of a two-loop diagram to its
+own bound is $0.850$, reached on the real axis at the largest radius,
+while the one-loop bound at $\xi=0$ is attained to within $10^{-10}$
+\status{numerical evidence}. In the sampling of the blind reading the
+largest ratio is $0.887$.
+
+Research update No.~2 reaches the one-loop bound independently, through a
+joint complex rotation of both loop momenta. That substitution is the
+analytic continuation \status{proved}. Edition~0.12 reported that two of
+its constants needed correction upward on an exceptional short arc. That
+report was wrong and is withdrawn. With $A_i=S(P)$ and $B_i=-S(-P)$ on the
+three long lines, the telescoping sum
+\[
+ 2L_e=T(A_1-B_1,A_2,A_3)+T(B_1,A_2-B_2,A_3)+T(B_1,B_2,A_3-B_3)
+\]
+keeps the cancellation that a termwise expansion loses. Each difference
+costs $2D^{2}/h^{2}$, so $\|L_e\|\le3D^{4}/h^{4}$ and
+$\|L_o\|\le D^{3}/h^{3}$, as printed. On the real axis Research update
+No.~4 derives from it the paired tail
+\[
+ |f_2^{+}|\le C_2\,\frac{1+\log h}{h^{6}},\qquad
+ C_2=2400\,S_6(q)+15\,q\,S_4'(q),\qquad
+ S_b(q)=\tfrac12\bigl[(1-q)^{-b}+(1+q)^{-b}\bigr]-1,
+\]
+for the half-sum $f_2^{+}$ of the two-loop integrand at $P$ and $-P$,
+with $q=x/2$ \status{proved (sketch)}. One reading has checked it. Above
+$r=e^{U}$ its integral is at most $C_2(U+\tfrac32)e^{-2U}$. In $259\,584$
+paired evaluations no ratio to this bound exceeds $0.002$
+\status{numerical evidence}.
+
+\paragraph{The price of certification.}
+With these bounds an outer design that keeps twice the outer error below
+the amplitude tolerance \status{computed} needs two to eight times fewer
+nodes than the conditional design of Research update No.~2. Route~A
+charges the momentum tail with the paired bound at $\log r\le10$; route~B
+uses the real-axis $H^{-5}$ majorant and needs $\log r$ up to $34$--$39$.
+Research update No.~4 encloses the finite panels of route~A in Arb cells:
+at all four abscissas twice the outer total stays below the amplitude
+tolerance \status{computed}. It also sizes the inner orders panel by panel
+from the floor $\operatorname{Re}\mathcal D\ge c\,(1+\tau r^{2})$. At the
+first two abscissas the vertex and triangle orders fall from $(35,60)$ and
+$(34,60)$ to at most $(12,15)$ and $(22,27)$ \status{computed}. Sampled
+on the Bernstein ellipses, the floor holds with five to fourteen times
+its margin \status{numerical evidence}. Edition~0.16 proved it in
+sketch and reread its other constants; edition~0.17 completes the proof
+(\cref{prop:innerfloor}).
+
+Edition~0.12 printed costs of $3.8$ and $12$ days for the first two
+abscissas as certified. They were timed in double precision and certify
+nothing. On the outermost panel the recurrences for the inner moments
+subtract quantities of order $r^{2}$, and the weighted two-loop amplitude
+carries an error of up to $3.9\times10^{-11}$. Rewritten from the endpoint
+in variance form, the error falls to $3\times10^{-19}$
+\status{numerical evidence}.
+That is still not a bound on the rounding error. Until one exists, a
+certificate needs ball arithmetic, and the Python ball tensor of Research
+update No.~4 takes $0.31$ to $0.99$\,s per evaluation, some $100$ to
+$250$ times the double-precision engine. A reflection of the Euclidean time and of
+the normal to the photon plane cuts the count of evaluations by a factor
+of three to four \status{proved}. On ten processes the cost is as
+follows \status{heuristic}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$x_i$ & Inner orders & Per outer node & Double precision & Ball arithmetic\\
+\midrule
+$0.7210$ & $(12,15)$ & $2.5$\,ms & $2$ hours  & $22$ days ($11$--$34$) \\
+$1.0438$ & $(22,27)$ & $6.2$\,ms & $22$ hours & $95$ days ($45$--$144$) \\
+$1.3794$ & $(54,94)$ & $54$\,ms  & $231$ days$^{*}$  & out of reach \\
+$1.6644$ & $(131,228)$ & $398$\,ms & $121$ years$^{*}$ & out of reach \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent $^{*}$At the orders and Dalitz counts of Research update No.~2,
+without the reflection. With the measured amplitude scales of Research
+update No.~1, the joint test of Research update No.~4 leaves about five
+times its margin at the first abscissa and nineteen at the second
+\status{numerical evidence}. Arithmetic, not the lemma, now limits the
+first two abscissas. An a priori bound per point does not help: the
+absolute coefficient bound gives $|F-P_7|\le0.037$ at the first abscissa
+against a target of $2.9\times10^{-7}$.
+
+\paragraph{The circle route.}
+The last two abscissas could instead be passed through a bound
+$M_R\le25.85$ on the circle $|s|=3.6$. A single study, not yet reviewed,
+finds that route costlier at every layer. At $s=|s|e^{i\varphi}$ the
+denominators keep
+$\operatorname{Re}\mathcal D\ge1-\tfrac{|s|}{8}(1+|\cos\varphi|)$, which
+falls to $0.1$ at $s=\pm3.6$. The circle then needs $4.5$ times the outer
+nodes of the last abscissa, $21$ times its Dalitz points and $60$ to
+$108$ times its inner time per node. In double precision on ten
+processes, one point of the circle would take about $3\times10^{5}$ years
+and the $213$ points the circle needs about $10^{8}$ years, against about
+$121$ years for the whole four-point route \status{computed}.
+Neither route reaches the last two abscissas. The next paragraphs show
+that no other rule can, and how sharper information avoids them.
+
+\paragraph{Information, not quadrature.}
+A rule on given abscissas can be judged against every rule at once. Write
+$G(x)=\sum_{j\ge0}c_{8+j}x^{2j}$ with $c_p=C_p^{\mathrm{1PI}}$ and
+$\mu_j(u)=\int_0^{7/4}2x^{17+2j}(2-x)e^{-ux}\,dx$, so that the low-energy
+remainder is $-a^5\sum_jc_{8+j}\mu_j(u)$. For a set $X$ of abscissas and
+caps $|c_p|\le H_p$, the radius of information is
+\[
+ r_u(X)=\sup\{\sum_{j\ge1}g_j\mu_j(u)\;:\;|g_j|\le H_{8+j},\
+ \sum_{j\ge1}g_jx^{2j}=0\ \text{for } x\in X\}.
+\]
+\status{proved} If $g$ is admissible, then $G_0\pm g$ with
+$G_0\equiv C_8^{\mathrm{1PI}}$ both lie in the class and agree at every
+abscissa. Every algorithm that uses only these values, linear or not,
+therefore errs by at least $\sum_jg_j\mu_j$ on one of them. Conversely,
+for any weights $w$ the validator's error bound
+$\sum_jH_{8+j}\bigl|\mu_j-\sum_iw_ix_i^{2j}\bigr|$ is at least $r_u$ by
+weak duality, and its minimum over $w$ equals $r_u$.
+
+\status{computed} Take the absolute coefficient bound as the caps.
+Exact rational fooling vectors and rational dual rules, with an explicit
+tail, enclose $a^5r_u$ for the four abscissas in
+$[2.094404,2.094412]\times10^{-26}$ at $u_-$. The four-point rule is
+therefore optimal for its abscissas, to seven digits. For the first two
+abscissas alone $a^5r_u$ is $1.0457\times10^{-23}$ at $u_-$ and
+$1.0159\times10^{-23}$ at $u_+$, which is $343$ and $333$ times the
+allocation. No rule on those two abscissas can certify the remainder in
+this class. Neither can any of the following, each short by the factor
+shown:
+\begin{itemize}
+\item the exact values of $C_9$ to $C_{16}$: $23$;
+\item eight abscissas below $1.0438$: $27$;
+\item one more abscissa anywhere: at least $21$;
+\item positivity of the coefficients, with floating values at the
+      abscissas: $4.7$.
+\end{itemize}
+If the data are to keep room for their widths, the largest abscissa
+cannot fall below about $1.66$ with two or three added abscissas
+\status{computed}. A floating optimum with four added abscissas reaches
+$1.56$, but only by letting three of them coalesce
+\status{numerical evidence}. A second implementation by the same model
+checks the two-abscissa vectors exactly. The rest is a single study, not
+yet reviewed.
+
+\paragraph{Sharper coefficients.}
+The obstruction is the class, not the rule. The absolute bound exceeds
+the exact $C_4,\dots,C_8$ by $6.7\times10^{6}$ to $2.1\times10^{7}$.
+A study of 16 December replaces the triangle inequality in the one-loop
+factor of that bound by the exact norm of the homogeneous one-loop
+amplitude. By Cauchy--Schwarz over the polarizations and the Dalitz
+measure,
+\[
+ |C_p^{\mathrm{1PI}}|\le2\sum_j\|J^{(1)}_{2j}\|\,
+ \|J^{(2)}_{2p-2j}\|,
+\]
+with exact rational squared norms for the one-loop components,
+$2\le j\le60$. Up to degree $22$ they agree with the project's earlier
+product code to $6\times10^{-15}$ \status{computed}. The two-loop norms are bounded by the existing majorant,
+$\|J^{(2)}_{2k}\|\le B_{2k}/(4^{k}\sqrt{768})$ \status{proved}. The proof
+needs only two facts.
+\begin{itemize}
+\item \emph{The parity count.} The decay lies in a plane, and each
+      polarization lies either in that plane or along its normal. A
+      reflection through the plane therefore forces every amplitude with
+      an odd number of normal polarizations to vanish, at one and two
+      loops alike. Of the $24$ polarization tuples counted in the
+      constant $1/192$, only $12$ remain.
+\item \emph{The absolute bound.} The proposition above bounds each
+      remaining component uniformly on the real Dalitz triangle.
+\end{itemize}
+Cauchy--Schwarz over those $12$ tuples and the area $\tfrac12$ then
+gives the bound. Only the one-loop half of the count is needed. The
+reflection acts on the tuples diagonally, by $\pm1$. With $P_+$ the
+projection onto the even tuples,
+$\langle J^{(1)},J^{(2)}\rangle=\langle J^{(1)},P_+J^{(2)}\rangle$ as
+soon as $J^{(1)}$ is even, and the count of $12$ bounds
+$\|P_+J^{(2)}_{2k}\|$ with no assumption on the two-loop reflection
+\status{proved}. Without the parity count every cap grows by
+$\sqrt2$. The radius at $x=1$ is then $0.69$ of the allocation, which
+still passes \status{computed}.
+At $p=9$ the cap falls by a factor of $852$. Under these caps the radius
+of information changes completely. A second model reproduces the
+study's one-abscissa value to eight digits \status{computed}:
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Abscissas & $a^5r_u$ at $u_-$ & Share of the allocation\\
+\midrule
+$x=1$ & $1.4846\times10^{-26}$ & $0.49$\\
+$x_2=1.0438$ & $2.3465\times10^{-26}$ & $0.77$\\
+$x_1,x_2$ & $8.833\times10^{-27}$ & $0.29$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A single real density then suffices. At $u_-$ the condition is
+$-1.52\times10^{-4}\le F_5^{\mathrm{1PI}}(1)\le2.05\times10^{-4}$, and
+it is slightly wider at $u_+$. That leaves about seven times $P_7(1)$
+of room on each side.
+\begin{itemize}
+\item A floating evaluation gives
+      $F_5^{\mathrm{1PI}}(1)\simeq2.698\times10^{-5}$
+      \status{numerical evidence}.
+\item A short timing sample put a certified evaluation at $x=1$ at
+      $37$ to $41$ hours on ten processes. Two symmetries of the outer
+      integrand, below, cut that to $15$ to $18$ hours
+      \status{heuristic}.
+\end{itemize}
+That is far below the cost table above, because the schedule is sized
+for this crude target and not the four-point one. It uses a ten-orbit
+rational Dalitz rule and panels up to $\log r=8$ with a tail bound
+beyond. In all it needs about $1.4\times10^{6}$ ball evaluations at
+$144$ bits.
+The last two abscissas are then not needed. The new caps now rest on
+the absolute bound, the parity count and the exact one-loop norms. A
+second model read the reduction and passed it, conditional on the
+proposition. The reading was not strictly blind, because the result
+had been disclosed. The one-loop norms above degree $22$ are unchecked, but the result
+survives caps four times larger from $p=14$ on, at $0.84$ of the
+allocation \status{computed}. The acceptable centre of the certified
+value at $x=1$ is $[-8.6\times10^{-5},1.39\times10^{-4}]$ at the
+schedule's density error of $6.6\times10^{-5}$. Without the parity
+count it is $[-1.5\times10^{-5},6.9\times10^{-5}]$. The floating value
+lies inside both \status{numerical evidence}.
+
+\paragraph{The schedule reviewed.}
+The error budget of the certified value recomposes term by term
+\status{checked}.
+\begin{itemize}
+\item The two-loop amplitude error is $0.606$ against a target of
+      $1.20$.
+\item The density error is $6.64\times10^{-5}$. The one-loop mass times
+      the amplitude error makes $88$ per cent of it, and the Dalitz
+      degrees $p\ge15$ make $12$ per cent.
+\item Its gates lie inside the interval above.
+\item At $144$ bits every sampled term clears the rounding gate by a
+      factor of $10^{11}$.
+\end{itemize}
+The degree-$14$ Dalitz rule needs the summed coefficient of $s^p$ to
+have degree at most $p$ in the Dalitz variables. That follows from the
+transversality of the summed tensors. On the one-loop square, the
+$(p+1)$-th finite difference vanishes for $4\le p\le17$ and the $p$-th
+does not \status{computed}. The schedule's inner factors follow from
+the earlier inner bounds once the common $\tau P$ term is kept. The
+older inner factors also pass, at up to $2.7$ times the cost. Both rest
+on one floor of the inner denominator.
+
+\begin{proposition}[Inner floor]\label{prop:innerfloor}
+Let $0<x<2$ and $\lambda=x/2$. Let the outer node $P$ be real, with
+$r=|P|$, and let one inner barycentric coordinate be complex on the
+ellipse with foci $0$ and $1$ and semi-minor axis $d$. Put
+$z=\sqrt{1+4d^{2}}$. If $\lambda z<1$, then for every $t\in[0,1]$, with
+$\tau=1-t$,
+\[
+  \operatorname{Re}\mathcal D\ \ge\ (1-\lambda z)\,(1+\tau r^{2})
+  \qquad\text{\status{proved}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $u_i=\alpha_i+\mathrm i\beta_i$ for the barycentric weights and
+$b_i=xK_i=(\mathbf s_i,\mathrm i\,t_i)$ for the centred shifts, so that
+$p_i=P+b_i$. Squares are Euclidean and complex bilinear.
+\begin{enumerate}
+\item \emph{Weights and shifts.} $\sum_iu_i=1$ holds identically. The
+      focal property $|w|+|1-w|\le z$ on the ellipse gives
+      $\sum_i|u_i|\le z$, for the vertex and for either complex
+      coordinate of the triangle. Every centred shift has
+      $|\mathbf s_i|+|t_i|=\lambda$. Put $a_i=|t_i|/\lambda\in[0,1]$;
+      then $|\mathbf s_i|=\lambda(1-a_i)$ and $b_i^{2}=\lambda^{2}(1-2a_i)$.
+\item \emph{Affine in $\tau$.} Because $\sum_iu_i=1$,
+      $\sum_iu_ip_i^{2}-\bar p^{\,2}=V=-\sum_{i<j}u_iu_jm_{ij}^{2}$,
+      where $m_{ij}^{2}\in[0,4\lambda^{2}]$ is the invariant mass of the
+      photons between two masks. So $\mathcal D=1+V+\tau\bar p^{\,2}$
+      is affine in $\tau$, and the two endpoints suffice.
+\item \emph{At $\tau=0$.} For the vertex,
+      $|V|\le4\lambda^{2}|u_1||u_2|\le\lambda^{2}z^{2}$. In a triangle on
+      three consecutive masks one gap is a single photon, hence null, so
+      $V=-u_v(u_am_a^{2}+u_bm_b^{2})$ with $v$ the shared mask, and
+      $|V|\le4\lambda^{2}|u_v|(|u_a|+|u_b|)\le\lambda^{2}z^{2}$. Hence
+      $\operatorname{Re}\mathcal D\ge1-\lambda^{2}z^{2}=(1-\lambda z)(1+\lambda z)$.
+\item \emph{At $\tau=1$.} Here
+      $\operatorname{Re}\mathcal D=1+r^{2}+2\operatorname{Re}\sum_iu_i\,P\cdot b_i
+      +\operatorname{Re}\sum_iu_ib_i^{2}$. The cross term is
+      $2\lambda\,P\cdot\mathbf V$ with the real vector
+      $\mathbf V=\lambda^{-1}\sum_i(\alpha_i\mathbf s_i,-\beta_it_i)$, and
+      the last term is $\lambda^{2}(1-2W)$ with $W=\sum_i\alpha_ia_i$.
+      The vectors
+      $J_i=\bigl(\lambda^{-1}\alpha_i\mathbf s_i,\,-\lambda^{-1}\beta_it_i,\,\alpha_ia_i\bigr)\in\mathbb R^{5}$
+      satisfy
+      \[
+       |J_i|^{2}=\alpha_i^{2}\bigl[(1-a_i)^{2}+a_i^{2}\bigr]+\beta_i^{2}a_i^{2}
+       \le|u_i|^{2},
+      \]
+      since $0\le a_i\le1$, so $|\mathbf V|^{2}+W^{2}=|\sum_iJ_i|^{2}\le z^{2}$.
+      With $S=\sqrt{z^{2}-W^{2}}\ge|\mathbf V|$, the Cauchy--Schwarz
+      inequality and the identity
+      \[
+       \lambda z(1+r^{2})-2\lambda rS+\lambda^{2}-2\lambda^{2}W
+       =\lambda z\Bigl(r-\frac{S}{z}\Bigr)^{2}
+       +\frac{\lambda}{z}\,(W-\lambda z)^{2}+\lambda^{2}(1-\lambda z)
+      \]
+      give $\operatorname{Re}\mathcal D\ge(1-\lambda z)(1+r^{2}+\lambda^{2})$.
+\item \emph{Interpolation.} Combining the two endpoints linearly in
+      $\tau$,
+      \begin{equation}\label{eq:innerfloor}
+       \operatorname{Re}\mathcal D\ \ge\ (1-\lambda z)
+       \bigl[1+\tau r^{2}+(1-\tau)\lambda z+\tau\lambda^{2}\bigr],
+      \end{equation}
+      which is at least $(1-\lambda z)(1+\tau r^{2})$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}\label{rem:innerfloor}
+The threshold $\lambda z<1$ is sharp, and \eqref{eq:innerfloor} is
+attained at $\tau=0$. The vertex across the massive leg depends on four
+reals. At $\tau=0$ its minimum is $1-\lambda^{2}z^{2}$, the right side of
+\eqref{eq:innerfloor}. At $\tau=1$ the minimum of
+$\operatorname{Re}\mathcal D/(1+r^{2})$ is the smaller eigenvalue of
+$\bigl(\begin{smallmatrix}1-\lambda^{2}&-2\lambda d\\-2\lambda d&1\end{smallmatrix}\bigr)$,
+namely $1-\tfrac12\bigl(\lambda^{2}+\lambda\sqrt{\lambda^{2}+16d^{2}}\bigr)$.
+Both vanish at $\lambda z=1$, and beyond it the first is negative.
+Inside the domain the bound is conservative at $\tau=1$: at the
+schedule's ellipse that minimum is $0.548$, against $1-\lambda z=0.416$.
+\end{remark}
+
+\noindent
+The second model sketched this argument and the first completed it.
+The second then read the completion and passed it, adding the explicit
+identity of step~4 and the form \eqref{eq:innerfloor}
+\status{checked}. That reading was not independent of the sketch, so
+the first model checked both additions symbolically and against the
+engine.
+\begin{itemize}
+\item \emph{The schedule.} At the schedule's ellipse the bound is $0.41$,
+      eight times the floor the schedule used, so its inner charges hold
+      as written.
+\item \emph{A falsifier.} It minimizes
+      $\operatorname{Re}\mathcal D/(1+\tau r^{2})$ over every vertex and
+      triangle of the engine. It finds $0.548$ at the schedule's
+      ellipse, and stays above the bound at all four abscissas of the
+      outer route \status{numerical evidence}.
+\item \emph{Smaller inner orders.} With the bound, the second model's
+      orders $(5\text{--}9,\,7\text{--}10)$ replace $(11\text{--}18,\,15\text{--}22)$
+      and lower the density error to $5.77\times10^{-5}$
+      \status{checked}. They have been neither timed nor run through
+      the driver, and this edition does not adopt them.
+\end{itemize}
+
+Two further symmetries of the outer integrand fold its angular rule.
+\begin{itemize}
+\item \emph{The antipode.} Reversing the fermion loop and complementing
+      the momentum routings maps $P$ to $-P$. With exact inner
+      integrals the integrand is unchanged. The finite inner rule breaks
+      the symmetry by $10^{-26}$ at the working orders, and the
+      difference vanishes as the orders rise \status{computed}. The fold
+      is therefore taken before the inner quadrature, and the inner
+      error bound carries over unchanged.
+\item \emph{The mirror.} At isosceles Dalitz points whose two equal
+      photons straddle the third, a reflection exchanges them, with
+      signed polarizations. It holds to working precision
+      \status{computed}.
+\end{itemize}
+Together they cut the ball evaluations from $1{,}411{,}720$ to
+$571{,}452$. A new driver reproduces all three counts.
+\begin{itemize}
+\item It folds each term and quantizes each component once.
+\item It raises the precision when a term fails the rounding gate.
+\item It resumes a stopped run from its log.
+\item It computes the one-loop amplitude on its own rule, radial tails
+      included, and checks it component by component against the stored
+      values.
+\end{itemize}
+On a small rule its three folds agree within the rounding allowance
+\status{computed}.
+
+The first one-loop cross-check failed. No sign was changed, but the rule
+and the stored values differed by up to $4\times10^{-3}$ of a row's
+largest component. The difference is the range outside
+$\mathrm e^{-3}<r<\mathrm e^{8}$, which the outer rule omits. With that
+range added the two agree to $3\times10^{-7}$ on rows of all three
+orbit types \status{computed}, and the driver now checks this on every
+row. The same range carries a two-loop part $2000$ times below its
+charge in the budget \status{numerical evidence}. The certified run itself, about $15$ to $18$ hours on
+ten processes \status{heuristic}, awaits the author's decision.
+
+\paragraph{A circle lemma as fallback.}
+Without the new caps, two abscissas still suffice under a bound on a
+circle. $F_5^{\mathrm{1PI}}$ is holomorphic for $|s|<4$
+\status{proved (sketch)}, so a bound $\max_{|s|=R}|F|\le M$ gives
+$|c_p|\le MR^{-p}$. The largest $M$ that certifies the allocation with
+the first two abscissas is $453$ at $R=3.3$ and $1471$ at $R=3.6$
+\status{computed}. Take half of it, $|F|\le735$ on $|s|=3.6$. The two
+abscissas then need $|F-P_7|$ only within about $97\%$ of $F$ at the
+first and fourteen times $F$ at the second, jointly. On $|s|=3.3$ the
+absolute bound gives $4.9\times10^{6}$, about $2\times10^{4}$ times too
+much, while the values sampled on $|s|=3.6$ are near $0.1$
+\status{numerical evidence}.
+
+\subsection{The Coulomb sector and positive tails}
+\status{proved} In the leading non-relativistic continuum, write $y=x-2>0$
+and $t=\pi\alpha/\sqrt y$. The Sommerfeld factor gives
+$\rho_{\mathrm C}=\alpha^{2}/[2(1-e^{-t})]$, and the partial-fraction
+expansion of the hyperbolic cotangent gives
+\begin{equation}
+0\le\frac1t+\frac12+\frac{t}{12}-\frac{1}{1-e^{-t}}\le\frac{t^{3}}{720}.
+\end{equation}
+The continuum remainder after $\alpha^{3}$ is therefore negative, and its
+modulus in $d$ is at most
+\begin{equation}
+\frac{\pi^{3}\alpha^{5}e^{-2u}}{720}
+\Bigl[\frac{2\Gamma_E(1/2)}{\sqrt u}+\frac{\Gamma_E(3/2)}{u^{3/2}}\Bigr].
+\end{equation}
+The Coulomb poles sit at
+$x_n=2-\alpha^{2}/(4n^{2})$ with weights $\alpha^{4}/(4n^{3})$; the kernel
+$x-2$ suppresses each by a further $n^{-2}$ and annihilates an atom at
+exactly $x=2$~\cite{beneke_ruizfemenia_2016}, which bounds their sum by
+$\alpha^{6}\zeta(5)\,e^{-2u+u\alpha^{2}/4}/4$. \status{computed} Evaluated in
+Arb, the two bounds sum to at most $9.092\times10^{-31}$ at $u_-$ and
+$8.731\times10^{-31}$ at $u_+$, below $9.1\times10^{-31}$, within this
+Coulomb model. Relativistic corrections and the hard matching lie outside
+it.
+
+\status{proved} Two conditional allocations use positive data. A positive
+tail omitted from $x=2.65$ upwards, removed from the baseline, is
+controlled by $M=\int x^{-4}d\nu$ over the tail, since $(x-2)x^{4}e^{-ux}$
+decreases there; $M\le2.57\times10^{-4}$ keeps it within a quarter of the
+margin. The band $2\pm\alpha^{2}$, also removed from the baseline, fits in a
+tenth of the margin if the positive moment
+$B_{23}=\int[5/(x^{2}+1)]^{23}d\nu$, which covers the band, obeys
+$B_{23}\le9.36\times10^{-5}$. Both conditions require independent data on the
+spectrum.
+
+\subsection{A moment certificate}
+\begin{lemma}[Polynomial witness]\label{lem:witness}
+\status{proved (sketch)}
+For a positive measure $\nu$ let $z=2/(x+2)$, $d\lambda=z^{4}d\nu$,
+$M_j=\int z^{j}d\lambda$ and $H_u(z)=(x-2)e^{-ux}/z^{4}$, with $H_u(0)=0$. If a
+polynomial $P(z)=\sum_jp_jz^{j}$ satisfies $|H_u-P|\le\epsilon$ on $[0,1]$, then
+\begin{equation}
+\sum_jp_jM_j-\epsilon M_0\le d(u)\le\sum_jp_jM_j+\epsilon M_0 .
+\end{equation}
+With $d\nu=s\,d\sigma(s)$, $F_E(t)=\int(s+t)^{-1}d\sigma(s)$ the Euclidean
+continuum without the Coulomb pole, and, for $n\ge4$,
+$w_n(t)=-\pi^{-1}\operatorname{Im}(2+i\sqrt t)^{-n}$,
+\begin{equation}
+M_j=2^{j+4}\int_0^\infty w_{j+4}(t)\,\bigl[F_E(1)-tF_E(t)\bigr]\,dt,
+\end{equation}
+provided $\int(1+s)^{-2}d\nu<\infty$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Integrate the inequality against $\lambda$. The Stieltjes transform of
+$w_n$ is $(\sqrt s+2)^{-n}$, from the discontinuity of the principal branch
+and its decay at infinity, and $\int w_n\,dt=0$ follows from the limit
+$s\to\infty$, the transform being $o(s^{-1})$. The subtraction comes from
+$\int[(s+t)^{-1}-(s+1)^{-1}]d\nu$. The weight is $O(\sqrt t)$ at zero and
+$O(t^{-5/2})$ at infinity, and the difference of resolvents is bounded by
+$t^{-1}(s+1)^{-2}$ for $t<1$ and by $t(s+1)^{-2}$ for $t\ge1$, which justifies
+the exchange of integrals. Twelve independent integrations check the
+identities.
+\end{proof}
+
+\status{computed} The control model combines the one-loop pair channel with
+the terms in $s^{4}$, $s^{5}$ and $s^{6}$ of the three-photon channel on
+$0\le x\le2$, using the dressed coefficients of \cref{tab:coefficients}. Its
+moments are rational expressions in $\pi$ and $\log2$. A degree-63
+interpolant of $H_u$ was verified in Arb on 128 subintervals, combining the
+first 36 powers of a local expansion, a Cauchy bound for the tail and the
+exponential decay near $z=0$; the uniform error is below
+$3.08\times10^{-23}$ at both radii. The certificate gives the intervals of
+\cref{tab:witness}, at radii that belong to the control model.
+
+\begin{table}[ht]
+\centering\small
+\caption{Interval certificate of the sign of $d$ in the positive control
+model, from 64 moments. Ends rounded outwards.}\label{tab:witness}
+\begin{tabular}{@{}l l c@{}}
+\toprule
+$u=mr$ & $d(u)$, in units of $10^{-26}$ & Sign \\
+\midrule
+$20.61$ & $[\,2.483,\ 5.324\,]$ & $+$ \\
+$20.63$ & $[\,-10.116,\ -7.261\,]$ & $-$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\status{computed} The basis matters. The sum of the absolute values of the
+coefficients is about $1.7\times10^{24}$ in monomials and $2.000004$ in shifted
+Chebyshev polynomials. With the approximation error already allocated, the
+margin of $6.1\times10^{-26}$ tolerates a uniform absolute input error of
+order $2.7\times10^{-50}$ on monomial moments, or $2.33\times10^{-26}$ if the
+Chebyshev moments are supplied directly; converting imprecise monomial data
+keeps its error propagation. Stated directly on the Euclidean input, with 67
+terms and refinement depth 18, the tolerances of the two data channels of
+the audit are $\eta_F=7.884\times10^{-27}$ and $\eta_G=2.226\times10^{-26}$ at
+$u_-$, and $7.898\times10^{-27}$ and $2.227\times10^{-26}$ at $u_+$, with an
+approximation budget of at most $1.26\times10^{-27}$ and 46 ambiguous leaves
+at each end.
+That is the precision the physical data must reach. \status{unknown}
+Whether interval-bounded Euclidean data of full QED reach it is open.
+
+% ----------------------------------------------------------------------
+\section{A degree-ten cross-check}\label{sec:degree10}
+
+The coefficient of $s^{7}$ (\cref{sec:s7}) needs the two-loop amplitude at
+degree ten in the external momenta. Before computing it, we compared the local two-loop reduction with the published
+low-energy expansion~\cite{abdulhameed_chaubey_shao_2026}. In this section
+$\mathsf s,\mathsf t,\mathsf u$ are Mandelstam variables, $x_{\mathsf s},
+x_{\mathsf t},x_{\mathsf u}$ their values in units of $m^{2}$, and
+$s_2=\mathsf{st}+\mathsf{tu}+\mathsf{us}$, $s_3=\mathsf{stu}$.
+
+\status{computed} With one pipeline and one set of conventions, Eq.~23 of
+that work gives $1/15$ at degree six and $-478201/183750$ at degree eight in
+the projection on four normal polarizations, identical to the local
+reduction. The transcription of Eq.~23 was checked coefficient by
+coefficient against the arXiv text and the ancillary file
+\texttt{Amp2L\_LE.wl}.
+
+\status{computed} At degree ten the four Ward identities give exactly zero at
+one and at two loops, and the local reduction scales as
+$\mathsf{stu}(\mathsf s^{2}+\mathsf t^{2}+\mathsf u^{2})$, confirmed in oblique
+kinematics. At one loop it reproduces Eq.~22, $-192/1925$. At two loops the
+poles cancel and the finite part is $-1275742/1488375$, while Eq.~23 gives
+$-150667717/180093375$, a difference of $2.4\%$ at that point. The
+projection of Eq.~23 is exactly
+\begin{equation}
+C\,s_2s_3+D\,\frac{s_2^{4}}{s_3},\qquad
+C=\frac{94572209}{17\,288\,964\,000},\qquad
+D=\frac{475021}{2\,881\,494\,000},
+\end{equation}
+confirmed at four points outside the fit; $D$ is the coefficient of the
+term $(x_{\mathsf t}^{6}+x_{\mathsf u}^{6})/x_{\mathsf s}$. Since
+$s_2^{4}/s_3$ is not polynomial, $C$ is the unique pole-free part of this one
+projection, not a Wilson coefficient. The local reduction gives
+$637871/142\,884\,000$ for the same projection, $18.4\%$ below $C$; because
+$C$ is not a coefficient, that gap does not by itself locate the defect, and
+the helicity decomposition below does. The one-loop Eq.~22, by contrast,
+gives the constant ratio $-1/3850$ at every point.
+
+\status{computed} A locality test needs no new calculation. In the
+conventions of that work, $M_{--++}$ is $x_{\mathsf s}^{2}$ times a polynomial
+at every printed order of Eq.~22, up to $x^{7}$, and of Eq.~23, up to
+$x^{4}$, because of the little-group factor
+$\langle12\rangle^{2}[34]^{2}$. At $x^{5}$ the local form can only be
+$x_{\mathsf s}^{2}(a\,x_{\mathsf s}^{3}+b\,x_{\mathsf s}p)$ with
+$p=x_{\mathsf t}x_{\mathsf u}$ and $x_{\mathsf t}+x_{\mathsf u}=-x_{\mathsf s}$.
+Rewritten in $x_{\mathsf s}$ and $p$, the printed $x^{5}$ term has the
+coefficients $-16733/72037350$ of $x_{\mathsf s}p^{2}$ and
+$-475021/1440747000$ of $p^{3}/x_{\mathsf s}$. Without the printed pole term
+the coefficient of $x_{\mathsf s}p^{2}$ is still $-4944509/2881494000\ne0$.
+Subtracting the poles, as that work prescribes, does not restore locality,
+and no misprint in a single coefficient explains the pattern. Truncating
+Eq.~23 to the local form does not reproduce the local normal projection
+either: the difference is $-4.9\%$ when the pole is rewritten and $-15.3\%$
+when it is dropped. The normal projection imposes only the linear relation
+$-480a-192b=(\text{local value})-389108/165375$.
+
+\status{heuristic} At $O(\alpha^{3})$ the amplitude should be analytic in
+$|\mathsf s|<4m^{2}$. No massless one-particle state couples to $\gamma\gamma$
+in the $\mathsf s$ channel: for the photon, Furry's theorem removes the
+fermion loop with three photons, off shell as well; for a gluon, the colour
+trace vanishes. The first massless $\gamma\gamma$ cut appears at
+$O(\alpha^{4})$. In the large-mass expansion only massive lines carry
+external momentum, so the soft region of the internal boson is scaleless
+and the expansion should be pure Taylor. A term in $1/\mathsf s$ is
+therefore suspect. That work attributes its poles to massless propagation
+and prescribes subtracting them, which does not account for the difference
+in the local coefficients found below.
+
+\status{conjecture} The last printed order carries a truncation artifact
+of the reduction: reduction coefficients with $1/\mathsf s$, multiplying
+master integrals expanded only to the previous order, would leave a
+spurious pole and contaminate the polynomial term only at $O(m^{-10})$,
+the pattern observed. The ancillary master-integral file
+\texttt{TwoLoopMI\_LE.wl} has no truncation marker and no negative powers,
+so any $1/x_{\mathsf s}$ comes from the unpublished reduction coefficients.
+Most masters reach total degree six to eight, but \texttt{fE25[\{4\}]} and
+\texttt{fE27[\{4\}]}, with square-root prefactors, appear only to degree
+five, exactly the order in question. This is a conjecture about the cause
+of the defect in published work, compatible with its ancillary files and
+not tested; without the reduction coefficients and the assembly code it
+cannot be decided.
+
+\paragraph{Pre-registered predictions, and the outcome.}
+Before running the decomposition on linear polarizations (eight
+parity-even configurations and one parity-odd configuration at
+$(\mathsf s,\mathsf t,\mathsf u)=(100,-20,-80)$), we committed three
+predictions to the project log (commit 780a4ee, eighteen minutes before the
+commit of the results).
+\begin{enumerate}
+\item The local degree-ten coefficients of \hel{++++} and \hel{−+++} coincide with
+      those of Eq.~23, $1949/170100$ and $18971/95256000$ in the $i\mathcal
+      M$ convention.
+\item The local $M_{--++}$ has the form
+      $x_{\mathsf s}^{2}(a\,x_{\mathsf s}^{3}+b\,x_{\mathsf s}p)$; the eight
+      equations for four unknowns are consistent, and the parity-odd
+      configuration gives zero.
+\item The phase convention fixed by Eq.~22 at degrees four to ten and by
+      Eq.~23 at degrees six and eight is unique and holds in all eight
+      configurations, with exact rational equality.
+\end{enumerate}
+Had the first prediction failed, the defect would not have been confined to
+$M_{--++}$, and the local calculation would have become as suspect as the
+published one at that degree.
+
+\status{computed} All three predictions held. The calibration also used the
+two-loop order at degree four, which the third prediction had not listed.
+The polarization map, with entries $0$, $\pm1/2$ and $\pm2$, is exact and the
+same at the oblique and the Pythagorean points. At degree ten the local
+\hel{++++} and \hel{−+++} equal those of Eq.~23 exactly, and the local amplitude is
+\begin{equation}
+M_{--++}=x_{\mathsf s}^{2}\bigl(a\,x_{\mathsf s}^{3}+b\,x_{\mathsf s}p\bigr),
+\qquad a=\frac{389503}{71\,442\,000},\qquad b=\frac{8173}{2\,646\,000},
+\end{equation}
+consistent in the three crossings; independent fits at the two generic
+points give the same $a$ and $b$. Outside the fit the model reproduces
+exactly the degree-ten amplitudes at right angle, four distinct two-loop
+values, and at the generic point left out of the fit, five distinct values.
+The defect is therefore confined to the printed $M_{--++}$. Besides the
+forbidden terms $x_{\mathsf s}p^{2}$ and $p^{3}/x_{\mathsf s}$, its allowed
+coefficients also differ from ours, by $-1.2\%$ in $x^{5}$ and by $+12.8\%$ in
+$x^{3}p$, and subtracting the pole does not recover them.
+\status{heuristic} Our $a$ and $b$, and the \hel{++++} and \hel{−+++} coefficients on
+which the two calculations agree, have no prime $11$ in their denominators,
+while every coefficient of the printed $M_{--++}$ carries $11^{2}$.
+
+This settles, at the internal level, which side is right at degree ten.
+The present budget uses degrees six and eight, which feed $s^{5}$ and
+$s^{6}$ and agree exactly, so it is unaffected. Degree ten feeds $s^{7}$,
+computed in \cref{sec:s7} with the integrator values behind the local
+\hel{++++}, \hel{−+++} and $(a,b)$ as on-shell input, never the printed
+$M_{--++}$ of Eq.~23. \status{unknown} An external reproduction of the
+degree-ten result.
+
+% ----------------------------------------------------------------------
+\section{Status and next steps}\label{sec:ledger}
+
+\Cref{tab:ledger} condenses the ledger of this round. Its order is the
+order of the argument, not of importance.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Ledger of Part~II on 17 December 2026.}\label{tab:ledger}
+\begin{tabular}{@{}p{0.70\linewidth} l@{}}
+\toprule
+Statement & State \\
+\midrule
+Laplace form of the exterior profile with subtractions
+  (Proposition~\ref{prop:subtracted}) & \status{proved (sketch)} \\
+Fourth cumulant not fixed by the two-point function
+  (Proposition~\ref{prop:fourth}) & \status{proved} \\
+Static one-loop four-photon tails~\eqref{eq:fourphoton} and
+  $\Delta\Phi_{\mathrm{WK}}$ & \status{computed} \\
+Unique crossing of $\Gamma$ and $2m$ for a positive measure
+  (Lemma~\ref{lem:uniqueroot}) & \status{proved} \\
+Existence of the crossing in the linear response, with weight below
+  $x=2$ and an unbounded continuum & \status{proved} \\
+Weak-coupling law for its position; persistence beyond linear order in
+  $Z$ & \status{conjecture} \\
+Wichmann--Kroll term within the margin only for $|Z|<1.1\times10^{-5}$ &
+  \status{computed} \\
+One-loop ratios $c_k/c_0$ as in Table~I of~\cite{mcdermott_patel_ramani_2018}:
+  exact for $k\le3$, to double precision for $k=4,5$ & \status{computed} \\
+Our $\gamma_6$ is $37\%$ above theirs; their own exact width sides with
+  ours & \status{numerical evidence} \\
+$J_4^{(1)}$ and $J_4^{(2)}$ at the virtual boundary from the Lagrangian,
+  without the engine & \status{computed} \\
+Coefficients of $a^{5}s^{5}$, $a^{5}s^{6}$ and $a^{5}s^{7}$
+  (\cref{tab:coefficients}) & \status{computed} \\
+$B$ to $1.8\times10^{-9}$ and those coefficients to $3\times10^{-7}$ by an
+  independent numerical evaluation (\cref{sec:numeric}) &
+  \status{numerical evidence} \\
+Opposite signs of $d$ at $u_\pm$ in the partial budget (\cref{tab:budget}) &
+  \status{numerical evidence} \\
+Holomorphy of the subtracted vertex in $|s|<4$ (Proposition~\ref{prop:holomorphy}) &
+  \status{proved (sketch)} \\
+Sampled $M_R\approx0.104$ on $|s|=3.6$ &
+  \status{numerical evidence} \\
+Leading Coulomb remainder below $9.1\times10^{-31}$ at both ends &
+  \status{computed} \\
+Sign certificate in the positive control model (\cref{tab:witness}) &
+  \status{computed} \\
+At $s^{7}$ the next radiative power weighs less: $0.142$ of the $s^{6}$
+  shift of $d$ & \status{computed} \\
+$C_8^{\mathrm{1PI}}/C_7^{\mathrm{1PI}}\simeq0.28668615$ & \status{computed} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\footnotesize
+\addtocounter{table}{-1}
+\caption{Ledger of Part~II on 17 December 2026, continued.}
+\begin{tabular}{@{}p{0.70\linewidth} l@{}}
+\toprule
+Statement & State \\
+\midrule
+Four- and five-point errors under the forest assumptions (\cref{sec:five}) & \status{computed} \\
+Linear joint test of the four intervals; solitary widths $0.471$, $11.7$,
+  $795$, $6.17\times10^{4}$ & \status{computed} \\
+Two-loop outer integrand $\propto r^{-6}$, also after Taylor subtraction &
+  \status{numerical evidence} \\
+Holomorphy floors on rotated rays and angular strips
+  (Proposition~\ref{prop:floors}); one-loop majorant $\propto h^{-6}$ &
+  \status{proved} \\
+Two-loop majorant $\propto h^{-4}(1+\log h)$ at complex momentum, exact
+  inner integrals on finite panels, real Dalitz points and unit
+  polarizations; one blind reading and one by a second model &
+  \status{proved} \\
+Each two-loop diagram below its own bound, largest ratio $0.850$ &
+  \status{numerical evidence} \\
+Paired two-loop tail $C_2(1+\log h)h^{-6}$ on the real axis with the
+  constants $3$, $1$ and $2400$; the correction of edition~0.12 withdrawn &
+  \status{proved (sketch)} \\
+Inner orders $(12,15)$ and $(22,27)$ per panel at the first two
+  abscissas, partly reviewed & \status{computed} \\
+Cost on ten processes: $2$ and $22$ hours in double precision, $22$ and
+  $95$ days in Python ball arithmetic, out of reach at the last two;
+  the $3.8$ and $12$ days of edition~0.12 were not certified &
+  \status{heuristic} \\
+Circle route costlier than the last abscissa at every layer, about
+  $10^{8}$ years (single study, unreviewed) & \status{computed} \\
+Radius of information: the four-point rule optimal for its abscissas; the
+  first two alone short by $343$ under the absolute bound & \status{proved},
+  \status{computed} \\
+Largest abscissa at least about $1.66$ with two or three added abscissas
+  under that bound (single study) & \status{computed} \\
+Coefficient caps from exact one-loop norms, a factor $852$ at $p=9$;
+  the two-loop step reduced to the absolute bound and parity (read by a
+  second model) &
+  \status{proved} \\
+Without parity the caps grow by $\sqrt2$; one density at $x=1$ still
+  suffices & \status{computed} \\
+Under those caps one density at $x=1$ suffices, radius read by a second
+  model & \status{computed} \\
+$F_5^{\mathrm{1PI}}(1)\simeq2.698\times10^{-5}$ & \status{numerical evidence} \\
+Budget of the certified value at $x=1$ recomposed; gates conservative;
+  inner factors reread & \status{checked} \\
+Dalitz degree premise on the one-loop square, $4\le p\le17$ &
+  \status{computed} \\
+Antipodal and mirror folds of the outer rule; driver validated on a
+  small rule & \status{computed} \\
+Inner denominator floor $\operatorname{Re}\mathcal D\ge(1-\lambda z)(1+\tau r^{2})$
+  for $\lambda z<1$, in the sharper form \eqref{eq:innerfloor}; read by
+  a second model & \status{proved} \\
+Stored one-loop values against the driver's rule with its radial
+  tails, to $3\times10^{-7}$ & \status{computed} \\
+Second model's smaller inner orders; density error
+  $5.77\times10^{-5}$ & \status{checked} \\
+Certified evaluation at $x=1$ in $15$--$18$ hours on ten processes &
+  \status{heuristic} \\
+Agreement with Eq.~23 at degrees six and eight & \status{computed} \\
+Degree ten: agreement in \hel{++++} and \hel{−+++}; the printed $M_{--++}$ is
+  not local, and the local one is $x_{\mathsf s}^{2}(a\,x_{\mathsf s}^{3}
+  +b\,x_{\mathsf s}p)$ & \status{computed} \\
+A truncation artifact of the reduction as the cause of that defect &
+  \status{conjecture} \\
+A rounding bound for the double-precision engine; a certified density
+  at $x=1$; the fallback bound
+  $|F|\le226$ on $|s|=3.3$; tail above $2m$; certified Euclidean data;
+  reproduction outside this project; priority & \status{unknown} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The next steps follow from the unknowns, in order of dependence.
+\begin{enumerate}
+\item Run the certified density at $x=1$ with the reviewed schedule
+      and the validated driver, and test its enclosure against the
+      interval above. Check the one-loop norms above degree $22$, and give
+      the paired tail of \cref{sec:complexP} a second reading.
+      If the new caps fail, the fallback is the bound $|F|\le226$ on
+      $|s|=3.3$, or certified values near $x=1.66$, which are out of
+      reach.
+\item At fixed order, bound the omitted pieces of that order, the
+      relativistic corrections near $x=2$ and the tail above it, within
+      $6.1\times10^{-26}$ at each end, and state the size of the higher
+      orders as an explicit hypothesis.
+\item Enclose the physical Euclidean data in intervals at the tolerances
+      $\eta_F$ and $\eta_G$ above, and replace the control model of
+      \cref{tab:witness} by full QED.
+\item Reproduce the degree-ten helicity amplitudes in an independent
+      code, as \cref{sec:numeric} now does for $B$ and for
+      $C_5^{\mathrm{1PI}}$ to $C_8^{\mathrm{1PI}}$; obtain a reproduction
+      outside this project; and survey prior results for this channel
+      before any claim of priority.
+\item Bound the remainder uniformly in the weak-coupling window used
+      for the numerical sweep.
+\end{enumerate}
+
+\paragraph{Data and code availability.}
+Run the scripts from the root of the source package. The algebraic
+audits use integers and fractions, and the interval audits use Arb
+through python-flint~0.9.0. The stored integrations for $C_7$ can be
+repeated with \texttt{--recompute}. Two hash seeds gave identical results.
+The \texttt{bconfig}, \texttt{coefficients} and \texttt{circle} commands
+of \texttt{o4\_gates.py} record the numerical checks of \cref{sec:numeric}
+in \texttt{output/data/o4\_two\_loop\_numeric.json}.
+
+The scripts for this edition are in
+\path{research/o4_handoff_2026-12-11/}.
+Run \path{exact_c8_parts.py}, \path{contracted_projection.py} and
+\path{budget_c8.py} for the rational result and the revised bound.
+Use \path{ward_degree12.py} for the four Ward substitutions,
+\path{measure_c8.py} for Fourier extraction and
+\path{real_axis_checks.py} for the direct endpoint, pilot and Fourier
+checks. The sweep uses \path{coupling_sweep.py --exact}.
+The bounds in \cref{sec:five} use \path{forest_coefficients.py},
+\path{five_points.py} and \path{four_points.py}. The last two files
+specify the rational nodes and weights. They check the rule errors
+independently of the floating-point density. The widths, the Dalitz
+check, the radial decay and the amplitude scales of the last paragraph of
+\cref{sec:five} come from the scripts in
+\path{research/o4_handoff_2026-12-11/opus/}. In that folder
+\path{rot_lemma.py} evaluates the floors and the majorants of
+\cref{sec:complexP} in Arb, \path{rot_falsify.py} samples the engine
+against them at $1560$ points, \path{rot_pieces_check.py} runs the test
+diagram by diagram, \path{rot_design.py} computes both outer designs,
+and \path{engine_timing.py} and \path{engine_timing_2.py} time an outer
+node at the old and the panel-sized orders. \path{review_p1inner_floor.py}
+samples the inner floor on the Bernstein ellipses. The paired tail, the
+second reading of the majorant, the inner orders and the ball arithmetic
+of Research update No.~4 are in \path{research/astra_audit_2026_12_15/},
+whose \path{P0b/enclose.py} encloses the finite panels in Arb. The
+public evidence index is \path{research/REPRODUCING.md}. The
+review of the schedule at $x=1$, the fold and floor tests, the one-loop
+cross-check and the production driver \path{x1_driver.py} are in
+\path{output/astra_work/N14-OPUS-20261217T0535-bfb1/}, listed in its
+\path{REPORT.md}; the second model's schedule is in
+\path{research/astra_audit_2026_12_16/}.
+
+\begin{sloppypar}
+The script \texttt{e4\_budget\_window.py} computes the window of
+\cref{sec:slope}, the budget of \cref{tab:budget} and the margin used
+in \cref{sec:budget}. It writes the file
+\texttt{e4\_budget\_window.json} in \texttt{output/data/}, and a test checks
+that the numbers printed here are the strings of that file. At their defaults, the
+threshold, witness and Euclidean audits listed below print the values at
+the window of edition~0.7, which the tests pin. The three-loop
+pair density is read from the supplement of~\cite{onishchenko_2024}, which
+the journal publishes at \url{https://nsr.jinr.int/en/article/9/22}. It is
+not redistributed: the script expects it in \texttt{data/external/} and
+checks its SHA-256 before reading it,
+\end{sloppypar}
+\begin{center}\small\ttfamily
+bb0f513a33d031fc37396bd4802f11ea\\
+008d7cc44e1292043b01d2161573573d
+\end{center}
+\noindent and without it the budget tests are skipped. In the same way, the
+comparison with the exact width of~\cite{mcdermott_patel_ramani_2018} reads
+their arXiv ancillary file \texttt{enhancement.txt} from
+\texttt{data/external/mpr\_2017/}, with SHA-256
+\begin{center}\small\ttfamily
+883a02811f5b436d6bfb3ebcc2da1ad5\\
+344f4b1842806ff5559beb9875f4557c
+\end{center}
+\noindent and without it that test is skipped.
+
+\Needspace{12\baselineskip}
+\noindent Each script below runs as
+\texttt{python reproducibility/}\textit{name}; the tests run as
+\texttt{python -m pytest -q tests/test\_e4\_audits.py tests/test\_o4\_engine.py}.
+\begingroup
+\par\smallskip\centering\footnotesize\ttfamily
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+check\_e2c\_subtractions.py & audit\_spectral\_sign\_witness.py\\
+check\_e3\_static\_qed.py & audit\_euclidean\_conditioning.py\\
+audit\_exact\_virtual\_projection.py & audit\_on\_shell\_degree10.py\\
+audit\_completed\_s5.py & audit\_degree10\_locality.py\\
+audit\_j4\_from\_ritus.py & run\_linear\_polarizations.py\\
+audit\_mpr\_table.py & audit\_degree10\_helicity.py\\
+audit\_order8\_known\_interferences.py --full & audit\_s7\_coefficient.py\\
+audit\_threshold\_remainder.py & e4\_budget\_window.py\\
+o4\_gates.py bconfig & o4\_gates.py circle\\
+\end{tabular}
+\par\smallskip\endgroup
