@@ -1,0 +1,159 @@
+{
+ "scope": "Floating-point falsification of Re D >= (1 - z/2)(1 + tau r^2) at x = 1, all ten Dalitz rows, every vertex pair and triangle triple of the engine's six loop orderings.",
+ "random_samples_per_set": 20000,
+ "local_starts_per_set": 24,
+ "designs": [
+  {
+   "label": "schedule, step 151 (old floor)",
+   "d": "151/500",
+   "z": 1.1682533971703228,
+   "proved_floor": 0.4158733014148386,
+   "schedule_floor": 0.04700000000000004,
+   "random": {
+    "ratio": 0.5486072193546768,
+    "row": 8,
+    "masks": [
+     0,
+     7
+    ],
+    "complex_slot": 0
+   },
+   "local": {
+    "ratio": 0.5481529409647381,
+    "row": 2,
+    "masks": [
+     2,
+     0,
+     7
+    ],
+    "complex_slot": 1,
+    "r": 0.6683677330871458,
+    "tau": 1.0,
+    "cos_psi": 1.0,
+    "ellipse_angle": 4.7123889829171395
+   },
+   "pair_0_7": {
+    "exact_minimum": 0.5481529409647381,
+    "r_at_minimum": 0.6683677451498738,
+    "grid_minimum": 0.5481535459983491
+   },
+   "lowest_found": 0.5481529409647381,
+   "holds": true,
+   "margin": 0.13227963954989952
+  },
+  {
+   "label": "schedule, step 156 (old floor)",
+   "d": "39/125",
+   "z": 1.178717947602394,
+   "proved_floor": 0.41064102619880305,
+   "schedule_floor": 0.03200000000000003,
+   "random": {
+    "ratio": 0.5390129917949101,
+    "row": 7,
+    "masks": [
+     0,
+     7
+    ],
+    "complex_slot": 0
+   },
+   "local": {
+    "ratio": 0.5388913866024853,
+    "row": 1,
+    "masks": [
+     0,
+     7,
+     5
+    ],
+    "complex_slot": 0,
+    "r": 0.676630181744593,
+    "tau": 1.0,
+    "cos_psi": -1.0,
+    "ellipse_angle": 1.5707963177108581
+   },
+   "pair_0_7": {
+    "exact_minimum": 0.5388913866024854,
+    "r_at_minimum": 0.6766301711458804,
+    "grid_minimum": 0.5388914441699229
+   },
+   "lowest_found": 0.5388913866024853,
+   "holds": true,
+   "margin": 0.1282503604036822
+  },
+  {
+   "label": "inner_review, step 375",
+   "d": "3/4",
+   "z": 1.8027756377319946,
+   "proved_floor": 0.09861218113400272,
+   "schedule_floor": -0.625,
+   "random": {
+    "ratio": 0.11767882591020458,
+    "row": 3,
+    "masks": [
+     0,
+     7
+    ],
+    "complex_slot": 0
+   },
+   "local": {
+    "ratio": 0.11465468371272246,
+    "row": 5,
+    "masks": [
+     4,
+     0,
+     7
+    ],
+    "complex_slot": 1,
+    "r": 0.8471270879240091,
+    "tau": 1.0,
+    "cos_psi": -1.0,
+    "ellipse_angle": 1.5707963253967927
+   },
+   "pair_0_7": {
+    "exact_minimum": 0.11465468371272247,
+    "r_at_minimum": 0.8471270883830365,
+    "grid_minimum": 0.1146549864120877
+   },
+   "lowest_found": 0.11465468371272246,
+   "holds": true,
+   "margin": 0.01604250257871974
+  },
+  {
+   "label": "limit check, step 430",
+   "d": "43/50",
+   "z": 1.989572818471342,
+   "proved_floor": 0.005213590764329035,
+   "schedule_floor": -0.8495999999999997,
+   "random": {
+    "ratio": 0.0063935885243940485,
+    "row": 3,
+    "masks": [
+     0,
+     7
+    ],
+    "complex_slot": 0
+   },
+   "local": {
+    "ratio": 0.005963176844617157,
+    "row": 7,
+    "masks": [
+     0,
+     7,
+     5
+    ],
+    "complex_slot": 0,
+    "r": 0.8651590992251071,
+    "tau": 1.0,
+    "cos_psi": -1.0,
+    "ellipse_angle": 1.5707963354380057
+   },
+   "pair_0_7": {
+    "exact_minimum": 0.005963176844617113,
+    "r_at_minimum": 0.8651590966923054,
+    "grid_minimum": 0.00596318748581464
+   },
+   "lowest_found": 0.005963176844617113,
+   "holds": true,
+   "margin": 0.0007495860802880783
+  }
+ ]
+}

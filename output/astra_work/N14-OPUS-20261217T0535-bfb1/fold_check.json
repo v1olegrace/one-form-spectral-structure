@@ -1,0 +1,418 @@
+{
+ "scope": "Short engine calls at x = 1, 144 bits, unit weight. Not a quadrature result.",
+ "symmetry": [
+  {
+   "case": "scalene|l=0|bump=0",
+   "claim": "conj",
+   "orders": [
+    17,
+    21
+   ],
+   "two": 4.0531288882650574e-42,
+   "two_radius": 4.020092860805566e-37,
+   "one": 3.4182783189708474e-42,
+   "one_radius": 1.4839414220423184e-39
+  },
+  {
+   "case": "scalene|l=0|bump=0",
+   "claim": "plane",
+   "orders": [
+    17,
+    21
+   ],
+   "two": 4.872945050231219e-61,
+   "two_radius": 2.997877944471605e-37,
+   "one": 5.629000305861741e-61,
+   "one_radius": 1.0283796475703877e-39
+  },
+  {
+   "case": "scalene|l=0|bump=0",
+   "claim": "antipode",
+   "orders": [
+    17,
+    21
+   ],
+   "two": 8.516160248842119e-27,
+   "two_radius": 4.029815793501026e-37,
+   "one": 3.852943768553786e-42,
+   "one_radius": 1.4944842297479787e-39
+  },
+  {
+   "case": "aligned|l=0|bump=0",
+   "claim": "antipode",
+   "orders": [
+    17,
+    21
+   ],
+   "two": 1.59442807623278e-31,
+   "two_radius": 4.9749019807961656e-37,
+   "one": 4.708267588235995e-42,
+   "one_radius": 1.925422512415908e-39
+  },
+  {
+   "case": "aligned|l=0|bump=0",
+   "claim": "mirror",
+   "orders": [
+    17,
+    21
+   ],
+   "two": 2.441088875120131e-42,
+   "two_radius": 3.807923159418239e-37,
+   "one": 1.1380878989498406e-42,
+   "one_radius": 1.4061556119106957e-39
+  },
+  {
+   "case": "scalene|l=0|bump=8",
+   "claim": "conj",
+   "orders": [
+    25,
+    29
+   ],
+   "two": 5.6815150991571647e-42,
+   "two_radius": 4.405511024076614e-37,
+   "one": 3.4182783189708474e-42,
+   "one_radius": 1.4839414220423184e-39
+  },
+  {
+   "case": "scalene|l=0|bump=8",
+   "claim": "plane",
+   "orders": [
+    25,
+    29
+   ],
+   "two": 4.423416184129164e-61,
+   "two_radius": 3.380012829972337e-37,
+   "one": 5.629000305861741e-61,
+   "one_radius": 1.0283796475703877e-39
+  },
+  {
+   "case": "scalene|l=0|bump=8",
+   "claim": "antipode",
+   "orders": [
+    25,
+    29
+   ],
+   "two": 4.004472199428197e-37,
+   "two_radius": 4.414321284983385e-37,
+   "one": 3.852943768553786e-42,
+   "one_radius": 1.4944842297479787e-39
+  },
+  {
+   "case": "aligned|l=0|bump=8",
+   "claim": "antipode",
+   "orders": [
+    25,
+    29
+   ],
+   "two": 4.415353871701328e-41,
+   "two_radius": 5.455075812296512e-37,
+   "one": 4.708267588235995e-42,
+   "one_radius": 1.925422512415908e-39
+  },
+  {
+   "case": "aligned|l=0|bump=8",
+   "claim": "mirror",
+   "orders": [
+    25,
+    29
+   ],
+   "two": 1.7101876670521338e-42,
+   "two_radius": 4.286964184996962e-37,
+   "one": 1.1380878989498406e-42,
+   "one_radius": 1.4061556119106957e-39
+  },
+  {
+   "case": "scalene|l=0|bump=16",
+   "claim": "conj",
+   "orders": [
+    33,
+    37
+   ],
+   "two": 1.0346049598308206e-41,
+   "two_radius": 5.037878694023398e-37,
+   "one": 3.4182783189708474e-42,
+   "one_radius": 1.4839414220423184e-39
+  },
+  {
+   "case": "scalene|l=0|bump=16",
+   "claim": "plane",
+   "orders": [
+    33,
+    37
+   ],
+   "two": 6.328194411325155e-61,
+   "two_radius": 4.015117557544695e-37,
+   "one": 5.629000305861741e-61,
+   "one_radius": 1.0283796475703877e-39
+  },
+  {
+   "case": "scalene|l=0|bump=16",
+   "claim": "antipode",
+   "orders": [
+    33,
+    37
+   ],
+   "two": 5.248957401426706e-41,
+   "two_radius": 5.048289595506877e-37,
+   "one": 3.852943768553786e-42,
+   "one_radius": 1.4944842297479787e-39
+  },
+  {
+   "case": "aligned|l=0|bump=16",
+   "claim": "antipode",
+   "orders": [
+    33,
+    37
+   ],
+   "two": 7.737639925124995e-41,
+   "two_radius": 6.2401470345328304e-37,
+   "one": 4.708267588235995e-42,
+   "one_radius": 1.925422512415908e-39
+  },
+  {
+   "case": "aligned|l=0|bump=16",
+   "claim": "mirror",
+   "orders": [
+    33,
+    37
+   ],
+   "two": 2.2760750565738418e-42,
+   "two_radius": 5.0813996530192895e-37,
+   "one": 1.1380878989498406e-42,
+   "one_radius": 1.4061556119106957e-39
+  },
+  {
+   "case": "scalene|l=5|bump=0",
+   "claim": "conj",
+   "orders": [
+    18,
+    22
+   ],
+   "two": 2.040626802421741e-33,
+   "two_radius": 3.892782732454312e-26,
+   "one": 1.7138062976367643e-38,
+   "one_radius": 5.39009575934494e-36
+  },
+  {
+   "case": "scalene|l=5|bump=0",
+   "claim": "plane",
+   "orders": [
+    18,
+    22
+   ],
+   "two": 2.1377101137295265e-61,
+   "two_radius": 2.462887749019862e-26,
+   "one": 5.623559831738858e-61,
+   "one_radius": 3.0850942335756667e-36
+  },
+  {
+   "case": "scalene|l=5|bump=0",
+   "claim": "antipode",
+   "orders": [
+    18,
+    22
+   ],
+   "two": 2.2908185760875458e-27,
+   "two_radius": 3.917230745153477e-26,
+   "one": 1.2852854781895037e-38,
+   "one_radius": 5.4592003984657484e-36
+  },
+  {
+   "case": "aligned|l=5|bump=0",
+   "claim": "antipode",
+   "orders": [
+    18,
+    22
+   ],
+   "two": 3.712751868965605e-32,
+   "two_radius": 1.3348680210171817e-25,
+   "one": 1.876381575759639e-38,
+   "one_radius": 6.56398969135362e-36
+  },
+  {
+   "case": "aligned|l=5|bump=0",
+   "claim": "mirror",
+   "orders": [
+    18,
+    22
+   ],
+   "two": 3.280596005024639e-34,
+   "two_radius": 8.584398252479941e-26,
+   "one": 8.658620234121187e-39,
+   "one_radius": 4.046907708511999e-36
+  },
+  {
+   "case": "scalene|l=5|bump=8",
+   "claim": "conj",
+   "orders": [
+    26,
+    30
+   ],
+   "two": 6.122583403364726e-34,
+   "two_radius": 3.8826442874963353e-26,
+   "one": 1.7138062976367643e-38,
+   "one_radius": 5.39009575934494e-36
+  },
+  {
+   "case": "scalene|l=5|bump=8",
+   "claim": "plane",
+   "orders": [
+    26,
+    30
+   ],
+   "two": 2.960271541521477e-61,
+   "two_radius": 2.4565947065986093e-26,
+   "one": 5.623559831738858e-61,
+   "one_radius": 3.0850942335756667e-36
+  },
+  {
+   "case": "scalene|l=5|bump=8",
+   "claim": "antipode",
+   "orders": [
+    26,
+    30
+   ],
+   "two": 2.7444345788413457e-34,
+   "two_radius": 3.9070066789967063e-26,
+   "one": 1.2852854781895037e-38,
+   "one_radius": 5.4592003984657484e-36
+  },
+  {
+   "case": "aligned|l=5|bump=8",
+   "claim": "antipode",
+   "orders": [
+    26,
+    30
+   ],
+   "two": 2.212223778167565e-33,
+   "two_radius": 1.3313299813020947e-25,
+   "one": 1.876381575759639e-38,
+   "one_radius": 6.56398969135362e-36
+  },
+  {
+   "case": "aligned|l=5|bump=8",
+   "claim": "mirror",
+   "orders": [
+    26,
+    30
+   ],
+   "two": 5.501783319221441e-34,
+   "two_radius": 8.569014937866581e-26,
+   "one": 8.658620234121187e-39,
+   "one_radius": 4.046907708511999e-36
+  },
+  {
+   "case": "scalene|l=5|bump=16",
+   "claim": "conj",
+   "orders": [
+    34,
+    38
+   ],
+   "two": 4.747382748512466e-34,
+   "two_radius": 3.8334354675920075e-26,
+   "one": 1.7138062976367643e-38,
+   "one_radius": 5.39009575934494e-36
+  },
+  {
+   "case": "scalene|l=5|bump=16",
+   "claim": "plane",
+   "orders": [
+    34,
+    38
+   ],
+   "two": 3.571147535807738e-61,
+   "two_radius": 2.418255495777729e-26,
+   "one": 5.623559831738858e-61,
+   "one_radius": 3.0850942335756667e-36
+  },
+  {
+   "case": "scalene|l=5|bump=16",
+   "claim": "antipode",
+   "orders": [
+    34,
+    38
+   ],
+   "two": 3.251759316410009e-34,
+   "two_radius": 3.857932359362711e-26,
+   "one": 1.2852854781895037e-38,
+   "one_radius": 5.4592003984657484e-36
+  },
+  {
+   "case": "aligned|l=5|bump=16",
+   "claim": "antipode",
+   "orders": [
+    34,
+    38
+   ],
+   "two": 1.3514242193523328e-33,
+   "two_radius": 1.314536171461939e-25,
+   "one": 1.876381575759639e-38,
+   "one_radius": 6.56398969135362e-36
+  },
+  {
+   "case": "aligned|l=5|bump=16",
+   "claim": "mirror",
+   "orders": [
+    34,
+    38
+   ],
+   "two": 3.020142325837599e-34,
+   "two_radius": 8.432071355161009e-26,
+   "one": 8.658620234121187e-39,
+   "one_radius": 4.046907708511999e-36
+  }
+ ],
+ "timing": {
+  "l=-3": {
+   "centered": {
+    "mean_seconds": 1.3753885666640902,
+    "orders": [
+     11,
+     15
+    ]
+   },
+   "legacy": {
+    "mean_seconds": 2.645716600001227,
+    "orders": [
+     18,
+     23
+    ]
+   },
+   "ratio_legacy_over_centered": 1.9236139256401046
+  },
+  "l=3": {
+   "centered": {
+    "mean_seconds": 0.9663606666654232,
+    "orders": [
+     18,
+     22
+    ]
+   },
+   "legacy": {
+    "mean_seconds": 1.4966577333349658,
+    "orders": [
+     20,
+     30
+    ]
+   },
+   "ratio_legacy_over_centered": 1.548756882354716
+  },
+  "l=7": {
+   "centered": {
+    "mean_seconds": 0.9237825333354218,
+    "orders": [
+     18,
+     22
+    ]
+   },
+   "legacy": {
+    "mean_seconds": 1.5260735333310247,
+    "orders": [
+     21,
+     36
+    ]
+   },
+   "ratio_legacy_over_centered": 1.6519835332033859
+  }
+ }
+}

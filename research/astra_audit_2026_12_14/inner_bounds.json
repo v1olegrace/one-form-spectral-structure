@@ -1,0 +1,69 @@
+{
+  "status": "Conditional bounds in exact arithmetic. Floating-point errors excluded.",
+  "series_switch": "1/20",
+  "series_count": 13,
+  "scalar_tails": [
+    "1/1089536000000000000",
+    "1/77824000000000000",
+    "1/348651520000000000000",
+    "1/326860800000000000000"
+  ],
+  "layers": [
+    {
+      "x": "0.721008272056845",
+      "dalitz_order": 10,
+      "dalitz_count": 100,
+      "degree": 18,
+      "dalitz_error": "[2.503630126e-10 +/- 2.80e-20]",
+      "dalitz_target": "[5.814334271e-9 +/- 1.26e-21]",
+      "delta": "99/500",
+      "denominator_floor": "[0.4452707862 +/- 4.75e-12]",
+      "vertex_order": 35,
+      "triangle_order": 60,
+      "propagated_series": "[1.849326889e-11 +/- 2.24e-21]",
+      "outer_times_dalitz": 253422000
+    },
+    {
+      "x": "1.043799543948948",
+      "dalitz_order": 13,
+      "dalitz_count": 169,
+      "degree": 24,
+      "dalitz_error": "[4.296317663e-7 +/- 2.04e-18]",
+      "dalitz_target": "[2.424367952e-6 +/- 2.93e-16]",
+      "delta": "99/500",
+      "denominator_floor": "[0.1635656870 +/- 1.68e-11]",
+      "vertex_order": 34,
+      "triangle_order": 60,
+      "propagated_series": "[9.418274924e-11 +/- 1.41e-21]",
+      "outer_times_dalitz": 1611742860
+    },
+    {
+      "x": "1.3793584135048667",
+      "dalitz_order": 19,
+      "dalitz_count": 361,
+      "degree": 36,
+      "dalitz_error": "[0.0003979170512 +/- 4.15e-14]",
+      "dalitz_target": "[0.0007047099022 +/- 1.09e-14]",
+      "delta": "16/125",
+      "denominator_floor": "[0.01199461981 +/- 2.92e-12]",
+      "vertex_order": 54,
+      "triangle_order": 94,
+      "propagated_series": "[9.587824211e-10 +/- 4.05e-20]",
+      "outer_times_dalitz": 20282207400
+    },
+    {
+      "x": "1.6643687522054904",
+      "dalitz_order": 31,
+      "dalitz_count": 961,
+      "degree": 60,
+      "dalitz_error": "[0.7656892238 +/- 2.28e-11]",
+      "dalitz_target": "[0.7914384732 +/- 4.82e-11]",
+      "delta": "13/250",
+      "denominator_floor": "[0.009245241856 +/- 3.00e-13]",
+      "vertex_order": 131,
+      "triangle_order": 228,
+      "propagated_series": "[2.495083372e-8 +/- 3.36e-18]",
+      "outer_times_dalitz": 727592320000
+    }
+  ]
+}

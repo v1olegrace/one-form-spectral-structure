@@ -1,0 +1,116 @@
+{
+ "rule": "centre = root of the midpoint of the edition-0.7 partial budget (bisection), rounded to 8 decimals; ends = centre -/+ 0.01; margin = min |d| at the ends, rounded down to two significant digits. Stated on 9 December 2026; no tuned parameter, half-width inherited from edition 0.7.",
+ "supplement": {
+  "url": "https://nsr.jinr.int/en/article/9/22",
+  "sha256": "bb0f513a33d031fc37396bd4802f11ea008d7cc44e1292043b01d2161573573d",
+  "member": "Data/pol3loop-onshell-Thr-extra.res"
+ },
+ "edition07": {
+  "centre": "20.63638512",
+  "margin": "3.8e-26",
+  "smallest_abs_d": "3.8136512e-26"
+ },
+ "regression_largest_deviation": "1.62e-29",
+ "bisection_root": "20.63251671243",
+ "ends": {
+  "u_minus": {
+   "u": "20.62251671",
+   "low": "6.30903975445e-26",
+   "high": "6.48894045485e-26",
+   "components": {
+    "base": "8.87753910321e-26",
+    "box_low": "-1.66906334927e-27",
+    "box_high": "1.29943654715e-28",
+    "reducible_pair_a2": "-1.32614429185e-26",
+    "pair_three_loop": "1.23711200906e-27",
+    "s5_k_EH": "-4.47789042934e-27",
+    "three_photon_reducible": "3.11658457363e-28",
+    "reducible_pair_a3": "-4.96624695781e-28",
+    "s5_k6_rep": "-1.1558226832e-27",
+    "s5_k6_rest": "-4.69809848466e-27",
+    "s6_1pi": "-1.29080378421e-27",
+    "s7_1pi": "-1.84017609076e-28"
+   }
+  },
+  "u_plus": {
+   "u": "20.64251671",
+   "low": "-6.3222700589e-26",
+   "high": "-6.1485326924e-26",
+   "components": {
+    "base": "-3.82460279412e-26",
+    "box_low": "-1.61102060327e-27",
+    "box_high": "1.26353061752e-28",
+    "reducible_pair_a2": "-1.27129459455e-26",
+    "pair_three_loop": "1.18734542485e-27",
+    "s5_k_EH": "-4.42786443616e-27",
+    "three_photon_reducible": "3.08043356818e-28",
+    "reducible_pair_a3": "-4.76372282535e-28",
+    "s5_k6_rep": "-1.14291008996e-27",
+    "s5_k6_rest": "-4.64561237619e-27",
+    "s6_1pi": "-1.2740388315e-27",
+    "s7_1pi": "-1.81296864392e-28"
+   }
+  }
+ },
+ "smallest_abs_d": "6.1485326924e-26",
+ "controls": {
+  "coulomb_u_minus": "[9.09129989698e-31 +/- 4.08e-43]",
+  "coulomb_u_plus": "[8.73071956288e-31 +/- 1.67e-43]",
+  "cauchy_multiplier_from_s8": "[5.401e-27 +/- 2.64e-31]",
+  "sufficient_M_R_1pi": "[5.647 +/- 3.79e-4]",
+  "taylor_1pi_on_circle": "[0.0208002457502 +/- 1.14e-14]",
+  "sufficient_M_R_1pi_schwarz": "[7.20234014060 +/- 1.99e-12]",
+  "band_B23_limit_tenth_margin": "[9.36349967778e-5 +/- 3.16e-17]",
+  "far_tail_M_limit_quarter_margin": "[0.000257883050051 +/- 4.38e-16]",
+  "wichmann_kroll_d_per_Z2": "[4.88573454255e-16 +/- 9.38e-29]",
+  "wichmann_kroll_charge_limit": "[1.11737766002e-5 +/- 1.13e-17]",
+  "eta_F_u_minus": "[7.884013e-27 +/- 3.90e-34]",
+  "eta_G_u_minus": "[2.2261210e-26 +/- 8.92e-34]",
+  "approx_budget_u_minus": "[1.23650629020e-27 +/- 4.44e-40]",
+  "ambiguous_leaves_u_minus": 46,
+  "eta_F_u_plus": "[7.898642e-27 +/- 5.48e-34]",
+  "eta_G_u_plus": "[2.2272564e-26 +/- 4.64e-34]",
+  "approx_budget_u_plus": "[1.25931828007e-27 +/- 4.27e-39]",
+  "ambiguous_leaves_u_plus": 46,
+  "witness_monomial_tolerance_20.61": "[2.77776734215e-50 +/- 1.28e-62]",
+  "witness_chebyshev_tolerance_20.61": "[2.34012508274e-26 +/- 2.66e-38]",
+  "witness_monomial_tolerance_20.63": "[2.81596474029e-50 +/- 4.90e-62]",
+  "witness_chebyshev_tolerance_20.63": "[2.33651171833e-26 +/- 4.70e-38]"
+ },
+ "thesis": {
+  "u_c": "20.63251671",
+  "u_minus": "20.62251671",
+  "u_plus": "20.64251671",
+  "interval_u_minus": [
+   "6.309",
+   "6.489"
+  ],
+  "interval_u_plus": [
+   "-6.323",
+   "-6.148"
+  ],
+  "margin": "6.1e-26",
+  "s5_rest_shift_u_c": "-4.6717757e-27",
+  "s6_shift_u_c": "-1.282392e-27",
+  "s7_shift_u_c": "-1.8265186e-28",
+  "s7_shift_u_minus": "-1.8401761e-28",
+  "s7_shift_u_plus": "-1.8129686e-28",
+  "s7_over_s6_u_c": "0.142",
+  "coulomb_u_minus": "9.092e-31",
+  "coulomb_u_plus": "8.731e-31",
+  "wichmann_kroll_d_per_Z2": "4.89e-16",
+  "coulomb_ceiling": "9.1e-31",
+  "cauchy_multiplier_from_s8": "5.401e-27",
+  "sufficient_M_R_1pi": "5.64",
+  "band_B23_limit": "9.36e-5",
+  "far_tail_M_limit": "2.57e-4",
+  "wichmann_kroll_charge_limit": "1.1e-5",
+  "eta_F_u_minus": "7.884e-27",
+  "eta_G_u_minus": "2.226e-26",
+  "eta_F_u_plus": "7.898e-27",
+  "eta_G_u_plus": "2.227e-26",
+  "approx_budget": "1.26e-27",
+  "witness_monomial_tolerance": "2.7e-50",
+  "witness_chebyshev_tolerance": "2.33e-26"
+ }
+}

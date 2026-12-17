@@ -1,0 +1,85 @@
+{
+ "note": "rho/(alpha/pi)^4 of the unexpanded one-loop amplitude, three_photon_amplitude.density_full; computed 9 December 2026 on six processes in the pinned environment",
+ "rules": [
+  [
+   8,
+   6
+  ],
+  [
+   11,
+   8
+  ]
+ ],
+ "rows": [
+  {
+   "s": 2.5,
+   "feyn": 8,
+   "dal": 6,
+   "value": 0.00028530802163134945,
+   "seconds": 228.2
+  },
+  {
+   "s": 2.5,
+   "feyn": 11,
+   "dal": 8,
+   "value": 0.00028532442660593953,
+   "seconds": 1021.0
+  },
+  {
+   "s": 3.0,
+   "feyn": 8,
+   "dal": 6,
+   "value": 0.0010130510311126136,
+   "seconds": 226.0
+  },
+  {
+   "s": 3.0,
+   "feyn": 11,
+   "dal": 8,
+   "value": 0.0010135691016433714,
+   "seconds": 1019.1
+  },
+  {
+   "s": 3.3,
+   "feyn": 8,
+   "dal": 6,
+   "value": 0.0022463912673395103,
+   "seconds": 224.9
+  },
+  {
+   "s": 3.3,
+   "feyn": 11,
+   "dal": 8,
+   "value": 0.002251217899988367,
+   "seconds": 1020.6
+  },
+  {
+   "s": 3.6,
+   "feyn": 8,
+   "dal": 6,
+   "value": 0.005497795053097734,
+   "seconds": 225.5
+  },
+  {
+   "s": 3.6,
+   "feyn": 11,
+   "dal": 8,
+   "value": 0.005562088819787503,
+   "seconds": 976.1
+  },
+  {
+   "s": 3.8,
+   "feyn": 8,
+   "dal": 6,
+   "value": 0.011356542479633934,
+   "seconds": 225.2
+  },
+  {
+   "s": 3.8,
+   "feyn": 11,
+   "dal": 8,
+   "value": 0.011931682036312763,
+   "seconds": 930.3
+  }
+ ]
+}

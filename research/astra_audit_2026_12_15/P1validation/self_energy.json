@@ -1,0 +1,66 @@
+[
+ {
+  "scale": 0.8,
+  "radius": 50.0,
+  "ordinary_error": 1.0048028154589838e-13,
+  "difference_error": 5.738300396466543e-16,
+  "vertex_error": 2.0621106875465544e-15,
+  "ward_residual": 1.776573666601473e-15
+ },
+ {
+  "scale": 0.8,
+  "radius": 1000.0,
+  "ordinary_error": 3.8648363175409306e-12,
+  "difference_error": 2.2616382133424957e-15,
+  "vertex_error": 2.004246389639183e-15,
+  "ward_residual": 3.552760371184885e-15
+ },
+ {
+  "scale": 0.8,
+  "radius": 10000.0,
+  "ordinary_error": 1.1848696122222891e-10,
+  "difference_error": 2.2721387082723786e-15,
+  "vertex_error": 3.198309791012479e-15,
+  "ward_residual": 3.552732267154598e-15
+ },
+ {
+  "scale": 0.8,
+  "radius": 22026.0,
+  "ordinary_error": 2.0889863363401285e-10,
+  "difference_error": 1.9697382200680186e-15,
+  "vertex_error": 3.1202534751942715e-15,
+  "ward_residual": 3.552784309215609e-15
+ },
+ {
+  "scale": 1.043799543948948,
+  "radius": 50.0,
+  "ordinary_error": 1.4357603650594248e-13,
+  "difference_error": 8.781766447307547e-16,
+  "vertex_error": 1.993807193601389e-15,
+  "ward_residual": 1.7772239894833365e-15
+ },
+ {
+  "scale": 1.043799543948948,
+  "radius": 1000.0,
+  "ordinary_error": 4.1544173345193985e-12,
+  "difference_error": 1.9085113270009805e-15,
+  "vertex_error": 2.931515511391353e-15,
+  "ward_residual": 3.5527153728659915e-15
+ },
+ {
+  "scale": 1.043799543948948,
+  "radius": 10000.0,
+  "ordinary_error": 8.398052207759652e-11,
+  "difference_error": 5.654902678564174e-15,
+  "vertex_error": 3.545564609658833e-15,
+  "ward_residual": 7.105428313821725e-15
+ },
+ {
+  "scale": 1.043799543948948,
+  "radius": 22026.0,
+  "ordinary_error": 1.5111309756334064e-10,
+  "difference_error": 2.3028093321664276e-15,
+  "vertex_error": 4.19204764457647e-15,
+  "ward_residual": 5.3297209998044185e-15
+ }
+]

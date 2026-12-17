@@ -1,0 +1,217 @@
+{
+ "scope": "Independent Arb recomputation of research/astra_audit_2026_12_17/inner_orders.json.",
+ "inputs": {
+  "schedule.json": "5a62248d11e047ed4194812620ec478b1f1e7be86f8a9a656c78a65868b714b4",
+  "simplex.json": "9294fd70b1d2075411121e99a619eb381604ee400638127117149a31c4eb1653",
+  "inner_orders.json": "35ddce38f4bddca1b8d1099a07bc83ba25bd4194ff1759f451121163a2eea58a"
+ },
+ "panels": [
+  {
+   "lower": -3,
+   "schedule": [
+    11,
+    15
+   ],
+   "proposal": [
+    5,
+    7
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    10,
+    12
+   ],
+   "vertex": "0.00419088",
+   "triangle": "0.00207996"
+  },
+  {
+   "lower": -2,
+   "schedule": [
+    14,
+    18
+   ],
+   "proposal": [
+    7,
+    8
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    12,
+    15
+   ],
+   "vertex": "0.00155010",
+   "triangle": "0.00837514"
+  },
+  {
+   "lower": -1,
+   "schedule": [
+    16,
+    20
+   ],
+   "proposal": [
+    8,
+    9
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    14,
+    16
+   ],
+   "vertex": "0.00251054",
+   "triangle": "0.0135083"
+  },
+  {
+   "lower": 0,
+   "schedule": [
+    17,
+    21
+   ],
+   "proposal": [
+    8,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    15,
+    17
+   ],
+   "vertex": "0.00784058",
+   "triangle": "0.00384285"
+  },
+  {
+   "lower": 1,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    16,
+    18
+   ],
+   "vertex": "0.000900364",
+   "triangle": "0.00477680"
+  },
+  {
+   "lower": 2,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    16,
+    18
+   ],
+   "vertex": "0.000936716",
+   "triangle": "0.00492892"
+  },
+  {
+   "lower": 3,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    16,
+    18
+   ],
+   "vertex": "0.000948662",
+   "triangle": "0.00495006"
+  },
+  {
+   "lower": 4,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    16,
+    18
+   ],
+   "vertex": "0.000957224",
+   "triangle": "0.00495293"
+  },
+  {
+   "lower": 5,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    16,
+    18
+   ],
+   "vertex": "0.000965341",
+   "triangle": "0.00495332"
+  },
+  {
+   "lower": 6,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    17,
+    18
+   ],
+   "vertex": "0.000973404",
+   "triangle": "0.00495337"
+  },
+  {
+   "lower": 7,
+   "schedule": [
+    18,
+    22
+   ],
+   "proposal": [
+    9,
+    10
+   ],
+   "matches_inner_orders_json": true,
+   "proved_floor_at_schedule_step": [
+    17,
+    18
+   ],
+   "vertex": "0.000981462",
+   "triangle": "0.00495338"
+  }
+ ],
+ "e2": "0.516506624329",
+ "e2_matches": true,
+ "density_error": "5.77075064151e-5",
+ "density_matches": true,
+ "acceptable_centre": [
+  "-9.22925e-5",
+  "0.000142292"
+ ],
+ "all_panels_match": true
+}

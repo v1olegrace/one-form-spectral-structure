@@ -1,0 +1,30 @@
+{
+  "status": "Exact exclusion of two isolated uniform truncations in the f24 sector",
+  "archive": "https://arxiv.org/src/2312.16966v2",
+  "sha256": "6024a277a0b70072a3c0a035c96edff1241ad7da4b7a75f18aaa8e09a8dbaa09",
+  "word_products": 80,
+  "sixth": "479/1814400",
+  "seventh": "59/1108800",
+  "printed_defect": [
+    "-16733/72037350",
+    "-475021/1440747000"
+  ],
+  "trials": [
+    {
+      "cutoff": 6,
+      "missing": [
+        "59/4950",
+        "-59/9900"
+      ],
+      "determinant": "12632903/2377232550000"
+    },
+    {
+      "cutoff": 5,
+      "missing": [
+        "7747/207900",
+        "-119309/4989600"
+      ],
+      "determinant": "32061913607/1797187807800000"
+    }
+  ]
+}

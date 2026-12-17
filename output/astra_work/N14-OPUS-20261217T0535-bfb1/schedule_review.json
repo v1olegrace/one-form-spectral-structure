@@ -1,0 +1,240 @@
+{
+ "scope": "Review of saved design files only. No amplitude evaluation.",
+ "composition": {
+  "n_per_dalitz_point": 141172,
+  "total_orbits": 1411720,
+  "e2": "0.6063377867",
+  "e2_target": "1.20",
+  "density_error": "6.637317707e-5",
+  "density_shares": {
+   "A1*e2": "0.8812",
+   "high_degree": "0.1188",
+   "box_error": "3.578e-8",
+   "120/2^52": "4.014e-10",
+   "degree14_rounding": "1.123e-58"
+  },
+  "e2_parts": {
+   "low (r<e^-3)": "0.0615850",
+   "high (r>e^8)": "0.0801635",
+   "radial": "0.0574855",
+   "polar (2x)": "0.146526",
+   "periodic": "0.0857159",
+   "vertex": "0.0843961",
+   "triangle": "0.0904653",
+   "rounding n/2^52": "3.13465e-11"
+  },
+  "verdict": "e2 and the density error reproduce the saved values term by term."
+ },
+ "representatives": {
+  "count": 10,
+  "orbit_sizes": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   6,
+   6,
+   6,
+   6
+  ],
+  "points_represented": 42,
+  "weight_sum": "0.50000000000000000000",
+  "A1_recomputed": "9.64661975791e-5",
+  "verdict": "Ten Bose-orbit representatives, weights sum to 1/2, A1 reproduced."
+ },
+ "j1_quantization": {
+  "bound": "1.963e-15",
+  "relative_to_density": "2.96e-11",
+  "verdict": "Omitted from schedule.py; negligible. Add it to the final budget."
+ },
+ "gates": {
+  "implied_by_N13": [
+   "-0.00015210",
+   "0.00020536"
+  ],
+  "hard_coded": [
+   "-1.5e-4",
+   "2.0e-4"
+  ],
+  "acceptable_centre": [
+   "-8.36268e-5",
+   "0.000133627"
+  ],
+  "verdict": "The hard-coded gates lie inside the N13 gates: conservative."
+ },
+ "legacy_inner": {
+  "panels": [
+   {
+    "lower": -3,
+    "centered": [
+     11,
+     15
+    ],
+    "legacy": [
+     18,
+     23
+    ],
+    "legacy_step": 157,
+    "legacy_inner_error": "0.02268"
+   },
+   {
+    "lower": -2,
+    "centered": [
+     14,
+     18
+    ],
+    "legacy": [
+     19,
+     23
+    ],
+    "legacy_step": 156,
+    "legacy_inner_error": "0.01344"
+   },
+   {
+    "lower": -1,
+    "centered": [
+     16,
+     20
+    ],
+    "legacy": [
+     19,
+     23
+    ],
+    "legacy_step": 156,
+    "legacy_inner_error": "0.02231"
+   },
+   {
+    "lower": 0,
+    "centered": [
+     17,
+     21
+    ],
+    "legacy": [
+     19,
+     25
+    ],
+    "legacy_step": 158,
+    "legacy_inner_error": "0.01996"
+   },
+   {
+    "lower": 1,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     20,
+     26
+    ],
+    "legacy_step": 157,
+    "legacy_inner_error": "0.01883"
+   },
+   {
+    "lower": 2,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     20,
+     28
+    ],
+    "legacy_step": 158,
+    "legacy_inner_error": "0.01771"
+   },
+   {
+    "lower": 3,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     20,
+     30
+    ],
+    "legacy_step": 158,
+    "legacy_inner_error": "0.01770"
+   },
+   {
+    "lower": 4,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     20,
+     31
+    ],
+    "legacy_step": 158,
+    "legacy_inner_error": "0.02742"
+   },
+   {
+    "lower": 5,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     21,
+     33
+    ],
+    "legacy_step": 158,
+    "legacy_inner_error": "0.01394"
+   },
+   {
+    "lower": 6,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     21,
+     35
+    ],
+    "legacy_step": 159,
+    "legacy_inner_error": "0.01191"
+   },
+   {
+    "lower": 7,
+    "centered": [
+     18,
+     22
+    ],
+    "legacy": [
+     21,
+     36
+    ],
+    "legacy_step": 159,
+    "legacy_inner_error": "0.02002"
+   }
+  ],
+  "e2": "0.6373930214",
+  "density_error": "6.936895748e-5",
+  "acceptable_centre": [
+   "-8.06310e-5",
+   "0.000130631"
+  ],
+  "passes": true,
+  "note": "Orbit counts do not depend on nv, nt; only the cost per orbit changes."
+ },
+ "headroom_144_bits": {
+  "worst_radius_per_panel": {
+   "-3": "9.606e-44",
+   "-2": "4.322e-42",
+   "-1": "1.823e-41",
+   "0": "1.772e-40",
+   "1": "3.384e-39",
+   "2": "5.189e-37",
+   "3": "1.949e-35",
+   "4": "1.319e-33",
+   "5": "7.461e-32",
+   "6": "1.146e-30",
+   "7": "4.534e-29"
+  },
+  "worst_over_2_to_minus_54": "8.168e-13",
+  "high_precision_matches": 22,
+  "verdict": "Sampled radii are at least 1e11 below the gate; 144 bits suffice on the sample."
+ }
+}

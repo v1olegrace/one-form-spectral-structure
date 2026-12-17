@@ -1,0 +1,82 @@
+{
+ "status": "Same conditional bounds as inner_bounds.py (exact arithmetic, floating-point errors excluded); only the delta range is extended.",
+ "delta_grid": "step/500, step = 1, 2, ... until the margin is lost (max 2000)",
+ "layers": [
+  {
+   "x": "0.721008272056845",
+   "log_limits": [
+    -5,
+    10
+   ],
+   "margin_lost_at_step": 326,
+   "best_delta": "299/500",
+   "vertex_order": 14,
+   "triangle_order": 25,
+   "cost_key": 639,
+   "astra_range_best": {
+    "delta": "99/500",
+    "vertex_order": 35,
+    "triangle_order": 60,
+    "cost_key": 3635
+   },
+   "gain": 5.688575899843506
+  },
+  {
+   "x": "1.043799543948948",
+   "log_limits": [
+    -4,
+    10
+   ],
+   "margin_lost_at_step": 151,
+   "best_delta": "141/500",
+   "vertex_order": 26,
+   "triangle_order": 46,
+   "cost_key": 2142,
+   "astra_range_best": {
+    "delta": "99/500",
+    "vertex_order": 34,
+    "triangle_order": 60,
+    "cost_key": 3634
+   },
+   "gain": 1.6965452847805789
+  },
+  {
+   "x": "1.3793584135048667",
+   "log_limits": [
+    -4,
+    9
+   ],
+   "margin_lost_at_step": 67,
+   "best_delta": "16/125",
+   "vertex_order": 54,
+   "triangle_order": 94,
+   "cost_key": 8890,
+   "astra_range_best": {
+    "delta": "16/125",
+    "vertex_order": 54,
+    "triangle_order": 94,
+    "cost_key": 8890
+   },
+   "gain": 1.0
+  },
+  {
+   "x": "1.6643687522054904",
+   "log_limits": [
+    -4,
+    9
+   ],
+   "margin_lost_at_step": 28,
+   "best_delta": "13/250",
+   "vertex_order": 131,
+   "triangle_order": 228,
+   "cost_key": 52115,
+   "astra_range_best": {
+    "delta": "13/250",
+    "vertex_order": 131,
+    "triangle_order": 228,
+    "cost_key": 52115
+   },
+   "gain": 1.0
+  }
+ ]
+}

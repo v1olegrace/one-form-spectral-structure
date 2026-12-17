@@ -1,0 +1,231 @@
+% ======================================================================
+%  Viole LaPlace (西门凛司) · shared preamble for updates and reports
+%
+%  The typography of the thesis (viole_laplace_thesis/main.tex, edition
+%  0.10): TeX Gyre Termes and SimSun under XeLaTeX, newtxmath, the ink,
+%  cinnabar and academy palette, bilingual front headings, the seal and
+%  the evidence tags of research/TRUTH_LEDGER.md. Standing rule of
+%  12 December 2026: every PDF of the project uses this look.
+%
+%  Usage, after \documentclass[11pt,a4paper,twoside]{article}:
+%    \input{vl_preamble}
+%    \renewcommand{\vlshorttitle}{...}   % running head, even pages
+%    \begin{document}
+%    \vlreportfront{series EN}{series ZH}{title}{subtitle}{title ZH}
+%                  {date EN}{date ZH}
+%  Requires \PassOptionsToPackage{no-math}{fontspec} before \documentclass.
+% ======================================================================
+
+\usepackage[a4paper,top=2.8cm,bottom=2.8cm,left=2.6cm,right=2.6cm,
+            headheight=15pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+\usepackage{xeCJK}
+\setmainfont{texgyretermes}[
+  Extension      = .otf,
+  UprightFont    = *-regular,
+  BoldFont       = *-bold,
+  ItalicFont     = *-italic,
+  BoldItalicFont = *-bolditalic]
+\setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular]
+\setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.18]{SimSun}
+\setCJKfamilyfont{zhsong}[AutoFakeBold=2.5]{SimSun}
+\setCJKfamilyfont{zhseal}[FakeBold=3]{SimSun}
+\setCJKmonofont{SimSun}
+
+\let\vlrmdefault\rmdefault
+\let\vlsfdefault\sfdefault
+\renewcommand{\rmdefault}{ntxtlf}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{newtxmath}
+\let\rmdefault\vlrmdefault
+\let\sfdefault\vlsfdefault
+\usepackage{bm}
+\usepackage[notrig]{physics}
+\numberwithin{equation}{section}
+
+\usepackage{microtype}
+\linespread{1.28}
+\setlength{\emergencystretch}{2em}
+\tracinglostchars=3
+
+% Colour: ink text, cinnabar and academy-blue accents
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{111111}
+\definecolor{cinnabar}{HTML}{8B1E1E}
+\definecolor{academy}{HTML}{162A45}
+\colorlet{blue}{academy}
+\colorlet{red}{cinnabar}
+\makeatletter
+\AtBeginDocument{\color{ink}%
+  \let\default@color\current@color
+  \let\XC@default@color\XC@current@color}
+\makeatother
+
+% Figures, tables, captions, lists
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[font=small,labelfont={sc,color=academy},labelsep=period]{caption}
+\renewcommand{\labelitemi}{\textcolor{cinnabar}{\textbullet}}
+\usepackage{enumitem}
+\setlist[enumerate,1]{label=\textcolor{cinnabar}{\arabic*.}}
+
+% Section headings: English on the left, an optional Chinese gloss on the
+% right. \vlsection{English}{中文} numbers the section; the contents and
+% the PDF outline show the English only.
+\usepackage{titlesec}
+\titleformat{\section}[block]
+  {\normalfont\Large\bfseries\color{academy}}
+  {\textcolor{cinnabar}{\thesection}}{0.9em}{}
+  [\vspace{3pt}{\color{cinnabar}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{3.6ex plus 1ex minus .2ex}{2ex plus .2ex}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{academy}}
+  {\textcolor{cinnabar}{\thesubsection}}{0.8em}{}
+\titleformat{\paragraph}[runin]
+  {\normalfont\normalsize\bfseries\color{academy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{2.4ex plus .8ex minus .3ex}{0.7em}
+\newcommand{\vlsection}[2]{%
+  \section[#1]{#1\hfill{\normalfont\normalsize\color{cinnabar}\CJKfamily{zhsong}#2}}}
+
+\usepackage{titletoc}
+\titlecontents{section}[2.4em]{\addvspace{4pt}}
+  {\contentslabel[\textcolor{cinnabar}{\thecontentslabel}]{2.4em}}
+  {\hspace*{-2.4em}}
+  {\titlerule*[0.75pc]{.}\contentspage}
+\setcounter{tocdepth}{1}
+
+\newcommand{\vlfrontheading}[2]{%
+  \begin{center}
+    {\Large\bfseries\color{academy}#1\par}
+    \vspace{0.4em}
+    {\color{cinnabar}\CJKfamily{zhsong}#2\par}
+    \vspace{0.5em}
+    {\color{cinnabar}\rule{2.4cm}{0.4pt}\par}
+  \end{center}
+  \vspace{1.2em}}
+
+\renewenvironment{abstract}
+  {\thispagestyle{plain}%
+   \vlfrontheading{Abstract}{摘\hspace{1em}要}}
+  {\par}
+
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \thispagestyle{plain}%
+  \vlfrontheading{Contents}{目\hspace{1em}录}%
+  \@starttoc{toc}}
+\makeatother
+
+% Evidence tags, as in research/TRUTH_LEDGER.md
+\newcommand{\status}[1]{%
+  {\normalfont\footnotesize\color{cinnabar}\textsc{[#1]}}}
+
+% Running heads (mirrored) and folios
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\usepackage{needspace}
+\newcommand{\vlshorttitle}{Viole LaPlace}
+\renewcommand{\headrule}{{\color{cinnabar}%
+  \hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\fancypagestyle{vlbody}{%
+  \fancyhf{}%
+  \fancyhead[LE]{\small\scshape\vlshorttitle}%
+  \fancyhead[RO]{\small\textsc{Viole LaPlace}\enspace\textperiodcentered\enspace
+    {\CJKfamily{zhsong}西门凛司}}%
+  \fancyfoot[C]{\small---\ \thepage\ ---}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small---\ \thepage\ ---}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = academy,
+  citecolor  = academy,
+  urlcolor   = academy,
+  pdfauthor  = {Viole LaPlace},
+  pdflang    = {en}}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Theorem-like environments, as in the thesis
+\newtheoremstyle{vlboxed}{0pt}{0pt}{\itshape}{}
+  {\scshape\bfseries\color{cinnabar}}{.}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\color{ink}\ (#3)}}
+\newtheoremstyle{vlplain}{\topsep}{\topsep}{\itshape}{}
+  {\scshape\bfseries\color{academy}}{.}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\color{ink}\ (#3)}}
+\newtheoremstyle{vlremark}{\topsep}{\topsep}{\normalfont}{}
+  {\scshape\color{academy}}{.}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\color{ink}\ (#3)}}
+\theoremstyle{vlboxed}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{vlplain}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{vlremark}
+\newtheorem{remark}[theorem]{Remark}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\tcbset{vlbox/.style={breakable, enhanced, frame hidden,
+    borderline west={1.5pt}{0pt}{cinnabar}, colback=gray!3, sharp corners,
+    coltext=ink, boxsep=0pt, left=10pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=11pt plus 3pt, after skip=11pt plus 3pt}}
+\tcolorboxenvironment{theorem}{vlbox}
+\tcolorboxenvironment{proposition}{vlbox}
+% A ruled note in the same frame, for findings and problem statements.
+\newtcolorbox{vlnote}{vlbox}
+
+% Seal (印章), baiwen style: white characters on a cinnabar field.
+\newcommand{\vlsealglyph}[1]{%
+  \resizebox*{0.43cm}{0.43cm}{\CJKfamily{zhseal}#1}}
+\newcommand{\vlseal}{%
+  \begin{tikzpicture}
+    \fill[cinnabar] (0,0) rectangle (1.1cm,1.1cm);
+    \node[inner sep=0pt,text=white] at (0.785cm,0.785cm) {\vlsealglyph{西}};
+    \node[inner sep=0pt,text=white] at (0.785cm,0.315cm) {\vlsealglyph{門}};
+    \node[inner sep=0pt,text=white] at (0.315cm,0.785cm) {\vlsealglyph{凛}};
+    \node[inner sep=0pt,text=white] at (0.315cm,0.315cm) {\vlsealglyph{司}};
+  \end{tikzpicture}}
+
+% Title page of an update or report.
+%  #1 series (English)  #2 series (Chinese)  #3 title  #4 subtitle
+%  #5 title (Chinese)   #6 date (English)    #7 date (Chinese)
+\newcommand{\vlreportfront}[7]{%
+  \begin{titlepage}
+    \centering\color{ink}
+    \vspace*{0.4cm}
+    {\small\color{academy}\textsc{Theoretical Physics}\enspace
+      \textperiodcentered\enspace{\CJKfamily{zhsong}理论物理}\par}
+    \vspace{0.5em}
+    {\small\color{cinnabar}\textsc{#1}\enspace\textperiodcentered\enspace
+      {\CJKfamily{zhsong}#2}\par}
+    \vspace{2.4cm}
+    {\color{cinnabar}\rule{\linewidth}{0.4pt}\par}
+    \vspace{1.1cm}
+    {\LARGE\bfseries\color{academy}#3\par}
+    \vspace{0.7cm}
+    {\large\itshape #4\par}
+    \vspace{0.6cm}
+    {\large\color{cinnabar}\CJKfamily{zhsong}#5\par}
+    \vspace{0.9cm}
+    {\color{cinnabar}\rule{\linewidth}{0.4pt}\par}
+    \vfill
+    {\scshape\Large Viole LaPlace\par}
+    \vspace{0.55em}
+    {\CJKfamily{zhsong}\large 西\hspace{0.35em}门\hspace{0.35em}凛\hspace{0.35em}司}%
+      \rlap{\hspace{1.1em}\smash{\raisebox{-0.37cm}{\vlseal}}}\par
+    \vspace{1.6em}
+    {\small Independent researcher\par}
+    \vfill
+    {\small #6\par}
+    \vspace{0.3em}
+    {\small\CJKfamily{zhsong}#7\par}
+  \end{titlepage}}

@@ -1,0 +1,476 @@
+{
+ "scope": "j1_check.json (medium rule, all rows) and j1_prod_check.json (production rule, rows 5 and 9) show no sign flip, but differences from the stored one_loop.py values that do not shrink with the outer rule, e.g. -3.93e-5 in tuple (2,0,0,0) on every row.  The outer rule covers 1/e^3 < r < e^8 only.  For the two-loop amplitude the omitted ranges are charged in the budget as `low` and `high`; for the one-loop amplitude the stored values are exact, so the omitted ranges belong in the comparison.",
+ "lowers": [
+  -12,
+  -11,
+  -10,
+  -9,
+  -8,
+  -7,
+  -6,
+  -5,
+  -4,
+  8,
+  9
+ ],
+ "outer_rule_source": {
+  "0": "medium rule (runs_j1)",
+  "5": "production rule (runs_j1prod)",
+  "9": "production rule (runs_j1prod)"
+ },
+ "rows": {
+  "0": {
+   "scale": 0.09813373731232515,
+   "tuples": [
+    {
+     "tuple": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "stored_minus_rule": 6.240333315173857e-06,
+     "low_tail": 6.707552090645663e-06,
+     "high_tail": -4.1877097567422084e-08,
+     "residual": -4.2534167790438414e-07
+    },
+    {
+     "tuple": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "stored_minus_rule": -9.586677232500264e-06,
+     "low_tail": -9.503722267156789e-06,
+     "high_tail": 3.210107224482783e-08,
+     "residual": -1.1505603758830297e-07
+    },
+    {
+     "tuple": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "stored_minus_rule": 4.132500483598951e-06,
+     "low_tail": 4.56699242201708e-06,
+     "high_tail": -2.8483631231424056e-08,
+     "residual": -4.0600830718670445e-07
+    },
+    {
+     "tuple": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "stored_minus_rule": -8.812820519927826e-06,
+     "low_tail": 1.0297514269286268e-05,
+     "high_tail": -3.825966965465e-08,
+     "residual": -1.9072075119559444e-05
+    },
+    {
+     "tuple": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "stored_minus_rule": -2.0851571252598767e-05,
+     "low_tail": -2.2075891615180865e-05,
+     "high_tail": 1.3782587715560624e-07,
+     "residual": 1.086494485426492e-06
+    },
+    {
+     "tuple": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "stored_minus_rule": 6.7826789633647564e-06,
+     "low_tail": 5.986254033141236e-06,
+     "high_tail": 3.2511946468360975e-09,
+     "residual": 7.931737355766842e-07
+    },
+    {
+     "tuple": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "stored_minus_rule": 1.091851656741676e-05,
+     "low_tail": 1.0261508391673502e-05,
+     "high_tail": -1.5156900845525456e-08,
+     "residual": 6.721650765887845e-07
+    },
+    {
+     "tuple": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "stored_minus_rule": 1.3090071300012874e-05,
+     "low_tail": -3.389117304530842e-05,
+     "high_tail": 1.2592021358948102e-07,
+     "residual": 4.6855324131731815e-05
+    },
+    {
+     "tuple": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "stored_minus_rule": 3.932476252109531e-05,
+     "low_tail": 3.949300660632815e-05,
+     "high_tail": -1.4729866482099396e-07,
+     "residual": -2.0945420411848696e-08
+    },
+    {
+     "tuple": [
+      2,
+      0,
+      1,
+      1
+     ],
+     "stored_minus_rule": -5.380723505530412e-06,
+     "low_tail": -6.656580005870438e-06,
+     "high_tail": -6.221545501006176e-09,
+     "residual": 1.2820780458410324e-06
+    },
+    {
+     "tuple": [
+      2,
+      1,
+      0,
+      1
+     ],
+     "stored_minus_rule": -5.356752508343206e-06,
+     "low_tail": -6.656580004538171e-06,
+     "high_tail": -6.221546611229201e-09,
+     "residual": 1.3060490428061938e-06
+    },
+    {
+     "tuple": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "stored_minus_rule": 1.851306775583637e-05,
+     "low_tail": 2.151783690140796e-05,
+     "high_tail": -1.3485552119441024e-07,
+     "residual": -2.869913624377181e-06
+    }
+   ],
+   "max_relative_before": 0.0004007262293082595,
+   "max_relative_after": 0.0004774639732980698
+  },
+  "5": {
+   "scale": 0.009324928548219247,
+   "tuples": [
+    {
+     "tuple": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "stored_minus_rule": 1.858603983652281e-05,
+     "low_tail": 1.8730053933602164e-05,
+     "high_tail": -1.4172455409244833e-07,
+     "residual": -2.289542986904698e-09
+    },
+    {
+     "tuple": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "stored_minus_rule": -1.858603983652281e-05,
+     "low_tail": -1.8730053933602164e-05,
+     "high_tail": 1.4172455409244833e-07,
+     "residual": 2.289542986904698e-09
+    },
+    {
+     "tuple": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "stored_minus_rule": 0.0,
+     "low_tail": 0.0,
+     "high_tail": 0.0,
+     "residual": 0.0
+    },
+    {
+     "tuple": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "stored_minus_rule": 0.0,
+     "low_tail": 0.0,
+     "high_tail": 0.0,
+     "residual": 0.0
+    },
+    {
+     "tuple": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "stored_minus_rule": -1.1072001176371446e-06,
+     "low_tail": -1.1128829531248385e-06,
+     "high_tail": 5.599561703206746e-09,
+     "residual": 8.327378448718656e-11
+    },
+    {
+     "tuple": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "stored_minus_rule": -1.1072001176371446e-06,
+     "low_tail": -1.1128829531248385e-06,
+     "high_tail": 5.599561703206746e-09,
+     "residual": 8.327378448718656e-11
+    },
+    {
+     "tuple": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "stored_minus_rule": 1.8906115547716403e-05,
+     "low_tail": 1.891158070277399e-05,
+     "high_tail": -5.712555761760996e-09,
+     "residual": 2.474007041744985e-10
+    },
+    {
+     "tuple": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "stored_minus_rule": -1.8847586682320513e-05,
+     "low_tail": -1.885282281022249e-05,
+     "high_tail": 5.486629373052665e-09,
+     "residual": -2.505014710745511e-10
+    },
+    {
+     "tuple": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "stored_minus_rule": 3.9264459742622514e-05,
+     "low_tail": 3.94137716479559e-05,
+     "high_tail": -1.4729866371077094e-07,
+     "residual": -2.0132416226126336e-09
+    },
+    {
+     "tuple": [
+      2,
+      0,
+      1,
+      1
+     ],
+     "stored_minus_rule": -2.083512877642818e-06,
+     "low_tail": -1.944848617263517e-06,
+     "high_tail": -1.360994890120537e-07,
+     "residual": -2.5647713672472146e-09
+    },
+    {
+     "tuple": [
+      2,
+      1,
+      0,
+      1
+     ],
+     "stored_minus_rule": 1.0354588341656145e-06,
+     "low_tail": 1.0411429207657363e-06,
+     "high_tail": -5.599563035474375e-09,
+     "residual": -8.452356464749584e-11
+    },
+    {
+     "tuple": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "stored_minus_rule": 1.0354588341656145e-06,
+     "low_tail": 1.0411429207657363e-06,
+     "high_tail": -5.599563035474375e-09,
+     "residual": -8.452356464749584e-11
+    }
+   ],
+   "max_relative_before": 0.004210698188150806,
+   "max_relative_after": 2.7504461336993313e-07
+  },
+  "9": {
+   "scale": 0.04249460326461408,
+   "tuples": [
+    {
+     "tuple": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "stored_minus_rule": 3.6202197208882903e-06,
+     "low_tail": 3.64758918602881e-06,
+     "high_tail": -2.6936104235986136e-08,
+     "residual": -4.333609045336964e-10
+    },
+    {
+     "tuple": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "stored_minus_rule": -3.895865598012943e-06,
+     "low_tail": -3.922823026858424e-06,
+     "high_tail": 2.653664177287851e-08,
+     "residual": 4.2078707260273675e-10
+    },
+    {
+     "tuple": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "stored_minus_rule": 3.1971077628735293e-06,
+     "low_tail": 3.223501899851655e-06,
+     "high_tail": -2.597203474508092e-08,
+     "residual": -4.2210223304497036e-10
+    },
+    {
+     "tuple": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "stored_minus_rule": 4.1609931073329205e-06,
+     "low_tail": 4.187778599451519e-06,
+     "high_tail": -2.6371492767296445e-08,
+     "residual": -4.1399935130235143e-10
+    },
+    {
+     "tuple": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "stored_minus_rule": -2.0307301810289834e-05,
+     "low_tail": -2.0454130254865532e-05,
+     "high_tail": 1.4452033791911845e-07,
+     "residual": 2.3081066565796378e-09
+    },
+    {
+     "tuple": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "stored_minus_rule": 1.5176681819314288e-05,
+     "low_tail": 1.5287622044946048e-05,
+     "high_tail": -1.0919210091664411e-07,
+     "residual": -1.7481247151151857e-09
+    },
+    {
+     "tuple": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "stored_minus_rule": 3.6801789279927915e-06,
+     "low_tail": 3.5716688857601042e-06,
+     "high_tail": 1.0646550263615495e-07,
+     "residual": 2.0445395965323083e-09
+    },
+    {
+     "tuple": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "stored_minus_rule": -3.839463851256768e-05,
+     "low_tail": -3.853835693456986e-05,
+     "high_tail": 1.4179379248524526e-07,
+     "residual": 1.9246295169359656e-09
+    },
+    {
+     "tuple": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "stored_minus_rule": 3.926969684286976e-05,
+     "low_tail": 3.9419006436336446e-05,
+     "high_tail": -1.4729866415486015e-07,
+     "residual": -2.0109293118287055e-09
+    },
+    {
+     "tuple": [
+      2,
+      0,
+      1,
+      1
+     ],
+     "stored_minus_rule": -2.9945082410722413e-06,
+     "low_tail": -2.880404017746585e-06,
+     "high_tail": -1.119703774143943e-07,
+     "residual": -2.133845911261978e-09
+    },
+    {
+     "tuple": [
+      2,
+      1,
+      0,
+      1
+     ],
+     "stored_minus_rule": -1.5191607517235197e-05,
+     "low_tail": -1.5302541393369395e-05,
+     "high_tail": 1.0918615167554435e-07,
+     "residual": 1.7477244586541811e-09
+    },
+    {
+     "tuple": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "stored_minus_rule": 2.029792381753346e-05,
+     "low_tail": 2.044474636719862e-05,
+     "high_tail": -1.4451439489526763e-07,
+     "residual": -2.3081547698907974e-09
+    }
+   ],
+   "max_relative_before": 0.0009241102122624179,
+   "max_relative_after": 5.431642120572129e-08
+  }
+ }
+}

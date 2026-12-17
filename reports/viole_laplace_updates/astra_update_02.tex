@@ -1,0 +1,518 @@
+% !TeX program = xelatex
+% Research update 2. Review copy. Compile twice alongside vl_preamble.tex.
+\PassOptionsToPackage{no-math}{fontspec}
+\documentclass[11pt,a4paper,twoside]{article}
+\input{vl_preamble}
+\renewcommand{\vlshorttitle}{The paired outer integral}
+\hypersetup{pdftitle={The paired outer integral},pdfsubject={Research update No. 2, review copy}}
+\newcommand{\review}{\status{derivation for review}}
+\newcommand{\conditional}{\status{conditional}}
+\newcommand{\evidence}{\status{numerical evidence}}
+\begin{document}
+\pagenumbering{roman}
+\pagestyle{plain}
+\vlreportfront{Research update No.\ 2}{研究进展\enspace 第二号}
+  {The paired outer integral}
+  {A conditional bound for the four-point calculation in QED}
+  {成对外层积分与低能余项的条件界}
+  {14 December 2026\enspace\textperiodcentered\enspace Review copy}
+  {二〇二六年十二月十四日}
+\thispagestyle{empty}\null\vfill
+\begingroup
+\footnotesize\setlength{\parindent}{0pt}\setlength{\parskip}{0.6em}
+{\color{cinnabar}\rule{2.6cm}{0.4pt}}\par
+{\color{academy}Companion to Part II, edition 0.11, and Research update No.~1.
+The argument in Sections 2--5 is submitted for independent review.
+The four physical intervals and the complete QED sign remain open.
+The original thesis and the first report retain their evidence labels.
+Set in TeX Gyre Termes and SimSun with XeLaTeX.}\par
+{\color{academy}\CJKfamily{zhsong}研究进展第二号，论文第〇·一一版第二部分的审阅附录。四个物理区间与完整的量子电动力学符号问题仍待解决。}\par
+\endgroup
+\clearpage
+\begin{abstract}
+\noindent
+\review\ The outer momentum integral can be paired at opposite directions
+before an absolute value is taken. A simultaneous transformation of the
+two loop momenta then gives a candidate complex bound proportional to
+$(1+\log h)/h^6$, where $h^2=1+r^2$. The only exceptional term has three
+unshifted long propagators. We separate its even and odd photon kernels.
+\par\medskip\noindent
+\conditional\ At the first abscissa the proposed upper cutoff is $e^{10}$
+in electron masses. Exact angular averages and the polynomial form of the
+Ward sum remove two apparent endpoint singularities. The fourth point
+still costs over $7\times10^{11}$ outer samples across the Dalitz rule.
+\evidence\ An independent scalar trace at one physical polarization
+isolates the effects of the two radial cutoffs.
+\end{abstract}
+\vspace{1.3em}
+\tableofcontents
+\vfill
+\begin{vlnote}
+\status{unknown} No enclosure of the physical two-loop density is supplied.
+The calculation tests the error budget and identifies where it can fail.
+\end{vlnote}
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{vlbody}
+\raggedbottom
+
+\vlsection{What the four values must achieve}{四个取值的精度}
+\status{convention} Use $\hbar=c=1$ and the electron pole mass $m_e$.
+Write $x=\sqrt{q_{\rm ext}^2}/m_e$, $s=x^2$, $u=m_e r_{\rm phys}$,
+$a=\alpha/\pi$. All loop momenta below are divided by $m_e$.
+The Mandelstam invariants of the real photon pairs divided by $s$ in
+these units are $y_1,y_2,y_3\ge0$ with $\sum y_i=1$.
+Set $F=F_5^{\rm 1PI}$, the irreducible order-$a^5$ density with $a^5$ stripped.
+Let $P_7$ denote its Taylor polynomial through $s^7$. For
+$u_-=20.62251671$ and $u_+=20.64251671$ the signed contribution is
+\[
+ -a^5\int_0^{7/4}2x(2-x)e^{-ux}\,[F(x^2)-P_7(x^2)]\,dx .
+\]
+\conditional\ In the existing four-point rule, let $b_u$ denote the
+signed estimate at the proposed centres, $D_u$ the absolute moment
+defect including the series tail, and $w_{ui}$ its positive weights.
+The common normalization is $I=\int_0^{7/4}2x^{17}(2-x)e^{-u_-x}dx$.
+For centre $f_i$ and relative radius $r_i$, the two tests are
+\begin{equation}
+ a^5 I\sum_{i=1}^4 w_{ui}|f_i|r_i/x_i^{16}
+ < 3.05\,10^{-26}-D_u-|b_u|.
+\end{equation}
+\status{computed} Using the stored medium centres as decimal inputs gives
+the following individual limiting radii, rounded for display. Each
+column assumes zero width at the other three nodes.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $0.721008$ & $1.043800$ & $1.379358$ & $1.664369$ & Joint use\\
+\midrule
+$u_-$ &0.47168&11.761&796.29&61\,666&82.30\%\\
+$u_+$ &0.50836&12.760&869.44&67\,766&75.98\%\\
+Proposed $r_i$&0.2&3&50&5000&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\status{correction} For absolute amplitude errors $\epsilon_1,\epsilon_2$
+let $A_j$ be $2/4608$ times the positive weighted sum of the absolute
+approximate $j$-loop amplitudes over the twelve even polarizations.
+The triangle has area $1/2$. Expansion of the interference gives
+\begin{equation}
+ |\delta F| \le A_1\epsilon_2+A_2\epsilon_1+
+ \frac{1}{384}\epsilon_1\epsilon_2 .
+\end{equation}
+The factor is $2\cdot12/(4608\cdot2)$. The rounded $0.0026$ in
+Update~1, Section~5, is too small for an upper
+bound. \evidence\ With the old coarse $A_j$ the corrected fractions are
+90.19, 96.34, 95.00 and 68.80 percent. Recompute $A_j$ on the actual
+rule, add its Dalitz error and repeat both endpoint tests at the new centres.
+\clearpage
+
+\vlsection{A common change of variables}{共同变量变换}
+\status{assumption} Take the Euclidean forest representation of Part~II in
+Feynman gauge, with zero-momentum subtractions and the on-shell mass
+conversion. Use Hermitian Euclidean Dirac matrices $\gamma_\mu$,
+$\{\gamma_\mu,\gamma_\nu\}=2\delta_{\mu\nu}$.
+Write $P=r\omega$, $\omega\in S^3$, $h(v)=\sqrt{1+|v|^2}$ and
+$h=h(P)$. Each real loop measure is $d^4P/\pi^2=2r^3dr\,d\Omega$
+with normalized sphere measure. The second momentum is $q$.
+A centred shift is $b=\xi(iT,\mathbf X)$ with $\xi^2=s$.
+For a subset of energy $E$ the real spatial sum has length at most
+$\min(E,1-E)$ and $|T|=|E-1/2|$. Thus
+$\|\gamma\cdot b\|\le|\xi|/2=\lambda$ in operator norm.
+
+\paragraph{Continuation from real transformations.}
+\review\ Start with a real dilation $z>0$ and a real proper rotation
+$R$. In the exact inner integral at $zRP$, substitute $q_{\rm old}=zRq$.
+The photon and measure give $z^2/|q|^2$ up to the Wick sign.
+Move $R$ through the trace by spin conjugation. The contracted internal
+indices are invariant. The external shifts and four polarization
+matrices acquire $R^{-1}$. For a single complex rotation angle with
+imaginary part bounded by $\eta$, the two spin norms cost at most
+$e^{\eta/2}$ each, by the eigenvalues of the plane generator.
+This applies to a polar or azimuthal rotation with all other angles real.
+
+\review\ Absorb $|z|$ in the radial scale and the real integration
+variable. For $z=e^{i\theta}$, $|\theta|\le\theta_0<\pi/2$, put
+\[
+ S_z(v)=(1+iz\gamma\cdot v)^{-1},\qquad
+ D=(1-\sin\theta_0)^{-1/2},\qquad Q=\lambda D e^\eta .
+\]
+The squared singular values of the inverse propagator are
+$1+|v|^2\pm2|v|\sin\theta$. Hence $\|S_z(v)\|\le D/h(v)$.
+Expanding in the transformed shifts gives a geometric series if $Q<1$.
+Taylor subtraction is performed on the complete short arc before the
+inner integral. Its remainder has at least three short propagators,
+so the inner integral converges at infinity and the photon pole at
+$q=0$ is locally integrable. Compact subsets with $Q<1$ have slack
+for the series and local dilation. The pulled-back integral is holomorphic
+there by domination and agrees with the real integral on real parameters.
+Uniqueness of analytic continuation gives the desired extension.
+This argument uses no evaluation of a fixed real $q$ contour at complex $P$.
+
+\begin{vlnote}
+\review\ Simultaneous reversal of $P,q,\xi$ conjugates every propagator
+by $\gamma_5$. The number of vector vertices is even and the forest
+commutes with reversal. Pairing $P$ and $-P$ therefore selects the
+even powers of $\xi$ in each ordering. Zero subtraction leaves $d\ge2$.
+The Ward cancellation at $d=2$ is only used after integration.
+\end{vlnote}
+\clearpage
+
+\vlsection{The exceptional short arc}{短弧的特殊项}
+\review\ Put $G=(1+\log h)/h^6$. A short arc carries $n=1,2,3$
+propagators, with $\ell=6-n$ on the long arc. For $k$ short insertions
+out of $d$, write $m=3-n$ and
+$W=\binom{n+k-1}{k}\binom{\ell+d-k-1}{d-k}$.
+The spherical mean of the photon kernel is $1/\max(|v|,r)^2$ by the
+four-dimensional harmonic mean property. Radial integration gives
+\[
+ K_j(r)=\int\frac{d^4v}{\pi^2|v-P|^2h(v)^j},\qquad
+ K_3=\frac4{h+1},\quad K_4=\frac{2\log h}{r^2},\quad
+ K_j\le\frac{2}{(j-4)h^2}\quad(j>4).
+\]
+At zero use the continuous limit. The last inequality uses
+$h^2/\max(v^2,r^2)\le(1+v^2)/v^2$ for radial $v$.
+Also $K_4\le(1+2\log h)/h^2$.
+
+\paragraph{Subtracted classes.}
+\review\ For $k<m$ the remaining common-$P$ Taylor remainder has
+order $m-k$. It inserts $m-k$ powers of $P$, leaving three short
+propagators. The multiplicity with the kernel weight is
+$\binom{2}{m}\binom{m}{k}(m-k)(1-t)^{m-k-1}$.
+Its prefactor is two in each of $(n,k)=(1,0),(1,1),(2,0)$.
+These count the second derivative of one line, the two orders of the
+mixed insertion, and the two choices of vertex line, respectively.
+Since $\int_0^1 K_3(tr)dt\le4\,\mathrm{arsinh}(r)/r\le4(1+\log h)/h$,
+the result is bounded by $8W D^8 Q^d G$ before external spin factors,
+trace and index sums. The last inequality follows by differentiating
+$\tanh t(1+\log\cosh t)-t$ for $t=\mathrm{arsinh}(r)$.
+
+\review\ For $k=m,m+1$ use $K_3,K_4$ and $h^{-\ell-d+k}$.
+For $k\ge m+2$ the power is $h^{-\ell-d+k-2}$, sufficient except at
+$n=3,\ k=d$. Here $v=q+P$ makes the short chain independent of $P$.
+Write $F_\pm=|v\mp P|^{-2}$ and $L_\pm$ for the long products at
+$\pm P$. Subscripts $e,o$ denote the half-sum and half-difference.
+The paired product is $F_eL_e+F_oL_o$. Telescoping the three factors
+with $S_z(P)+S_z(-P)=2/(1+z^2r^2)$ gives
+\[
+ \|L_e\|\le3D^4/h^4,\quad \|L_o\|\le D^3/h^3,\quad
+ |F_o|/F_e\le 2r|v|/(r^2+|v|^2)\le2h(v)/h .
+\]
+\review\ With $j=3+d\ge5$, the two terms cost at most $6$ and $4$
+in units of $W D^8 Q^d G$, by $K_j$ and $K_{j-1}$.
+The short-chain matrices may be interleaved in the trace. The telescoping
+bound uses submultiplicativity and keeps their order fixed.
+\clearpage
+
+\vlsection{Constants and quadrature}{常数与求积}
+\begin{proposition}[Paired bound, submitted for review]
+\conditional\ Under the representation of Section~2, let $f_j^+$ be the
+paired zero-subtracted $j$-loop trace per polarization, summed over
+orderings, after exact inner integration. With
+$S_b(Q)=\tfrac12[(1-Q)^{-b}+(1+Q)^{-b}]-1$ and $Q<1$,
+\begin{align}
+ |f_1^+|&\le C_1G,\qquad C_1=24e^{4\eta}D^4 S_4(Q),\\
+ |f_2^+|&\le C_2G,\qquad C_2=e^{4\eta}
+ [2400D^8 S_6(Q)+15D^4 Q S'_4(Q)] .
+\end{align}
+\end{proposition}
+\review\ Sum $W$ over $k$ to obtain $\binom{d+5}5$. Six orderings
+and trace dimension four give 24 at one loop. At two loops the counts
+are $24+24+12=60$. The internal four-index sum cancels $1/4$ in
+the bound, giving $60\cdot4\cdot10$. The on-shell term is
+$(5/8)\xi\partial_\xi f_1^+$, hence the derivative of $S_4$.
+In the older $H=1+r$ bound, one derivative inserts at most $2L^2/H^2$
+if $\|S\|\le L/H$. Thus $(6\cdot4\cdot4\cdot2)L^5/H^5$ integrates
+to $96L^5$ before the $5/8$. Use $\sqrt{1+t^2}-\lambda\ge
+(1-\lambda)\sqrt{1+t^2}$ in that argument.
+
+\review\ At $\eta=\theta_0=0$ domination on compact $|\xi|<2$
+allows Morera's theorem for each integrated amplitude. Continue
+conjugated factors as $\overline{J(\bar\xi)}$. Evenness and the uniform
+real Dalitz bound give holomorphy in $|s|<4$ for this representation.
+No continuation across the threshold is inferred.
+
+\paragraph{Positive quadrature.}
+\review\ The two tails for $-L_0\le\log r\le U$ are at most
+$Ce^{-4L_0}/2$ and $C(3/2+U)e^{-2U}$ by integrating $2r^3G$.
+On log panels of length $\Delta$, $2r^4G\le2$ and
+$\log\rho=\mathrm{arsinh}(2\theta_0/\Delta)$.
+For a normalized positive order-$n$ Gauss rule the Chebyshev tail
+and exactness through $2n-1$ give $4M\rho^{-2n}/(1-\rho^{-1})$
+for ellipse supremum $M$. Multiply by length for each panel.
+For angles $M=7C/8$ since $\int_0^\infty2r^3G\,dr=7/8$.
+
+\review\ Replace the outermost polar integral first, keeping the
+inner angles and radius exact. Reflection of the inner sphere makes
+the average even in the polar sine, so the cosine ellipse has no
+square-root endpoints. Repeat with exact azimuthal average for the
+second cosine. Use Chebyshev of the second kind and Legendre,
+respectively, with $\rho=e^\eta$. The periodic rule with $N$ points
+costs $2M/(\rho^N-1)$ by Fourier aliasing. Replace radius last.
+Only one variable is complex at each step.
+\clearpage
+
+\vlsection{Inner parameters and the Ward sum}{内层参数与沃德恒等式}
+\review\ Return to real $P,\xi$ at the discrete outer nodes. Use
+Euclidean $p_i=P+b_i$, simplex coordinates $u_i$, and $0\le t\le1$.
+After the loop shift the denominator is
+\[
+ D_t=(1-t)A+tD_1,\quad A=1+\sum u_i p_i^2,\quad
+ D_1=1-\sum_{i<j}u_i u_j s_{ij},\qquad s_{ij}=-(b_i-b_j)^2.
+\]
+The squares are bilinear. With $X=|\Re b_i|$ and
+$|\Im b_i|\le\lambda-X$, the real part of $1+p_i^2$ is at least
+$h^2-\lambda^2+2(\lambda-r)X\ge(1-\lambda)h^2$.
+For three consecutive masks one gap is a real photon. The remaining
+two invariants lie in $[0,4\lambda^2]$. Their sum with weights has
+the form $4\lambda^2 v w$ for nonnegative affine simplex functions
+$v,w$ with $v+w\le1$. Thus $D_1\ge1-\lambda^2$.
+
+\review\ In a collapsed coordinate the simplex point interpolates
+between two real simplex points. Move one coordinate by at most
+$\delta=\sinh(\log\rho)/2$ from $[0,1]$. The derivative of $vw$ on
+that segment has magnitude at most one and its quadratic coefficient
+at most one. For $A$ the difference of two shift squares costs at
+most $4r\lambda+2\lambda^2$. Consequently
+\[
+ c=\min\{1-\lambda-(2\lambda+2\lambda^2)\delta,\,
+ 1-\lambda^2-4\lambda^2\delta(1+\delta)\}>0
+ \ \Longrightarrow\ \Re D_t\ge c[(1-t)h^2+t].
+\]
+\review\ Integrating $|D_t|^{-1}$ and $|D_t|^{-2}$ in $t$ costs
+at most $(1+\log h^2)/(ch^2)$ and $1/(c^2h^2)$, respectively.
+These bounds retain radial decay inside the tensor estimates.
+The exact logarithm is continued in the right half-plane.
+The thirteen-term switch in the engine is $|B/A|<1/20$, $B=A-D_1$.
+For example the omitted normalized $J_k=\int_0^1 t^k(1-tB/A)^{-2}dt$
+tail is at most $(1/20)^{13}/(1-1/20)$.
+\status{computed} The corresponding combined scalar truncations
+cost less than $2.50\,10^{-8}$ in the two-loop amplitude at every
+node under the stated bounds. Floating-point roundoff is separate.
+
+\paragraph{Avoiding a complex helicity frame.}
+\conditional\ Require transversality, Bose symmetry and local Taylor
+coefficients after the full polarization sum. At $s^p$ contractions
+then give a polynomial of degree at most $p$ in $y_i$ since each
+scalar product uses two momenta. The collapsed order-$n$ rule on a
+sixth of the triangle integrates these through $2n-2$ including its
+Jacobian. If $H_p$ is the thesis forest bound after the area factor,
+the uniform density bound is $2H_p$. Each positive functional has
+mass $1/2$. The error is at most $2\sum_{p\ge2n-1}H_p x^{2p}$.
+This step fails for an unsummed gauge-dependent component.
+\clearpage
+
+\vlsection{Where the computation gets expensive}{计算成本}
+\status{computed}\ \conditional\ Rows follow the abscissas of Section~1.
+Each log panel uses $n_r$ points. The angular grid is $n_a^2 N$.
+The last columns bound the two outer errors per polarization, rounded
+up. Only the exact inner integrals enter this table.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$i$ & log range & panels $\times n_r$ & $\theta_0$ & $\eta$ & $n_a^2\times N$ & one loop & two loops\\
+\midrule
+1 &$[-5,10]$ &$15\times13$&0.70&0.83&$19^2\times36$ &$1.520\,10^{-6}$&0.001401\\
+2 &$[-4,10]$ &$14\times15$&0.60&0.49&$29^2\times54$ &$1.942\,10^{-5}$&0.02321\\
+3 &$[-4,9]$ &$13\times20$&0.40&0.30&$49^2\times90$ &$2.951\,10^{-4}$&0.7066\\
+4 &$[-4,9]$ &$13\times32$&0.25&0.15&$100^2\times182$ &0.003484&32.85\\
+\bottomrule
+\end{tabular}
+\end{center}
+\conditional\ The proposed $(\epsilon_1,\epsilon_2)$ are
+$(0.001,0.0055)$, $(0.11,0.11)$, $(3,3)$ and $(100,100)$.
+The outer rule uses at most half. Each of the vertex, triangle and
+series charges uses at most one eighth of $\epsilon_2$.
+Reserve the remaining eighth for arithmetic. The separate Dalitz
+target is $0.02|f_i|r_i$.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$i$ & $\delta$ & vertex & triangle & Dalitz & Dalitz error & outer samples with Dalitz\\
+\midrule
+1&0.198&35&$60^2$&$10^2$&$2.504\,10^{-10}$&253\,422\,000\\
+2&0.198&34&$60^2$&$13^2$&$4.297\,10^{-7}$&1\,611\,742\,860\\
+3&0.128&54&$94^2$&$19^2$&$3.980\,10^{-4}$&20\,282\,207\,400\\
+4&0.052&131&$228^2$&$31^2$&0.7657&727\,592\,320\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\status{computed} These are sufficient orders in the proposed inequalities.
+The fourth row, before reuse or symmetry reductions, would require
+more than $3.78\,10^{16}$ triangle samples for even one triangle per
+outer point. The small value of $c$ is decisive. A time estimate for
+the older real grid cannot be transferred to this grid.
+
+\begin{vlnote}
+\status{recommendation} First bound each radial panel with its own
+denominator and propagator estimates. Exploit the three-line tensor
+near $t=1$ before estimating its norm. Then compare cost at fixed
+error against direct analytic integration of one simplex coordinate.
+Stop before production unless independent bounds for cancellation,
+branch choice and arithmetic survive the one-loop tests.
+\end{vlnote}
+
+\status{unknown} The order search uses exact rationals and Arb balls.
+The sampled traces use double precision. No inequality here turns
+those traces into enclosures. In particular, small changes under
+refinement alone cannot certify either radial tail.
+\clearpage
+
+\vlsection{Two tests that separate errors}{两项独立检验}
+\evidence\ Take $x=0.721008272056845$ and
+$y=(7/12,1/3,1/12)$. For ordering $(1,2,3)$, use 64 sphere
+directions and their opposites. For each radius let $M(r)$ be
+the maximum magnitude over the directions and physical polarization
+components. Pair before taking that maximum. The last dyadic slope
+is $\log_2[M(160)/M(320)]$.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contribution & Individual directions & Paired directions\\
+\midrule
+One loop &5.00235&5.99984\\
+First self energy &4.80685&5.80351\\
+First vertex &4.82973&5.82488\\
+First triangle &4.84289&5.83738\\
+Two loops, on shell &4.86321&5.88912\\
+\bottomrule
+\end{tabular}
+\end{center}
+\evidence\ The on-shell paired slope changes by less than
+$2\,10^{-7}$ between the inner orders $(16,10)$ and $(24,16)$.
+An odd term is visible at finite radii. The limiting power and any
+logarithm cannot be fitted uniquely by this test.
+
+\paragraph{A separate one-loop trace.}
+\evidence\ Choose all four polarization vectors perpendicular to the
+decay plane, $e=(0,0,0,1)$ in signature $(+,-,-,-)$.
+Since $\not{e}^2=-1$, conjugating alternate propagator numerators
+replaces $k$ by $-k-2(e\cdot k)e$. The resulting scalar trace is
+$4[1+\sum_{i<j}k_i\cdot k_j+(k_1\cdot k_2)(k_3\cdot k_4)
+-(k_1\cdot k_3)(k_2\cdot k_4)+(k_1\cdot k_4)(k_2\cdot k_3)]$
+with these replacements. Sum six orderings and subtract at zero.
+The separate Feynman-parameter box gives $0.0149305928238305$ at
+order 16 and changes by $2.5\,10^{-15}$ or less from order 12.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Log limits & Outer nodes & Scalar trace integral & Difference from box\\
+\midrule
+$[-5,10]$ & 425\,880 &0.01493058880060&$-4.0232\,10^{-9}$\\
+$[-5,10]$ & 2\,534\,220 &0.01493058881010&$-4.0137\,10^{-9}$\\
+$[-5,10]$ & 4\,878\,720 &0.01493058881010&$-4.0137\,10^{-9}$\\
+$[-8,10]$ & 3\,041\,064 &0.01493059425246&$+1.4286\,10^{-9}$\\
+$[-5,13]$ & 3\,041\,064 &0.01493058738498&$-5.4388\,10^{-9}$\\
+$[-8,13]$ & 3\,547\,908 &0.01493059282734&$+3.5096\,10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\evidence\ The two cutoffs have opposite effects. Changing only the
+grid concealed an error six orders larger than the last refinement
+difference. This checks one component, with shared kinematics.
+\clearpage
+
+\vlsection{Which observable is being located?}{物理量与谱尾}
+\status{definition} For the dimensionless response measure $\nu$ set
+$\phi(u)=\int e^{-ux}d\nu(x)$ and
+$d(u)=\int(x-2)e^{-ux}d\nu(x)$. A simple zero locates a logarithmic
+slope of $2m_e$ of the Coulomb-subtracted response. For a positive
+measure with finite tilted moments, $(d/\phi)'=-\mathrm{Var}_u(x)$.
+The truncated response is tested separately.
+
+\evidence\ In the midpoint model with the $s^8$ term included, the
+orders 24, 48 and 96 give $20.6325118293$, $20.6325118341$ and
+$20.6325118351$. At the last zero $d'\simeq-6.31665\,10^{-24}$.
+Replacing the point source by an exterior thin spherical shell of
+radius $R/m_e$ multiplies each Yukawa mode by $\sinh(xR)/(xR)$,
+from the spherical average at $u>R$. A uniform ball instead averages
+this over radii with weight $3r^2/R^3$. For a shell,
+\[
+ \Delta u=-\frac{R^2}{6d'(u)}\int x^2(x-2)e^{-ux}d\nu(x)+O(R^4).
+\]
+\evidence\ The leading coefficients are $0.431613$ for the shell and
+three fifths of this for the ball. At $R=0.1$ the respective shifts
+are $+0.00430925$ and $+0.00258790$. The midpoint shift from adding
+the $s^8$ term alone is $-0.00000488$. The source model must therefore
+be fixed before comparing positions. No measured source is assumed.
+
+\paragraph{A conditional high-mass test.}
+\conditional\ Suppose the dimensionless Euclidean response with
+unit pole has no additional contact polynomial and obeys
+\[
+ \frac{1}{t[1+\Pi(-m_e^2t)]}=
+ \frac1t+\int\frac{d\nu(x)}{x^2(x^2+t)},\qquad t>0,\quad\Pi(0)=0 .
+\]
+Subtract the pole and let $t\downarrow0$.
+For a positive measure, monotone convergence yields
+$M=\int x^{-4}d\nu=-\partial_t\Pi(-m_e^2t)|_{0^+}$ when finite.
+For a signed measure require integrable variation and let
+$N=\int x^{-4}d\nu_-$. Above $b=2.65$ the gain
+$g=(b-2)b^4e^{-ub}$ is maximal at $b$ since
+$1/(b-2)+4/b<u$. Replacing an included tail $T$ changes $d$ by
+an amount in $[-gN-T,g(M+N)-T]$.
+\status{unknown} Neither an independent physical $M$ nor a bound
+on $N$ is available here. Distributions such as plus prescriptions
+require a separate subtraction analysis.
+
+\begin{vlnote}
+\status{reproduction} The companion directory
+\path{research/astra_audit_2026_12_14/} contains the scripts, exact
+node strings, estimates and tests. Its audit links each open item
+to a test. The adjacent reading guide lists the dispersion, forest
+and quadrature references and the limits of their application.
+\end{vlnote}
+\clearpage
+\vlsection{A test of the truncation hypothesis}{截断假设的检验}
+\status{scope} This is a separate on-shell four-photon test, item C18.
+Here $S,T,U$ are the three Mandelstam invariants divided by $m_e^2$,
+$S+T+U=0$ and $p=TU$. Degree five in these variables is degree ten
+in momenta. Assume the stripped local $--++$ form
+$S^2(a_0S^3+b_0Sp)$. The two forbidden coefficients of $Sp^2$ and
+$p^3/S$ in the printed two-loop expression form the vector
+\[
+ v=\left(-\frac{16733}{72037350},-\frac{475021}{1440747000}\right)
+ \qquad\text{\status{computed}} .
+\]
+\status{source check} The versioned reference is
+\href{https://arxiv.org/pdf/2604.00099v2\#page=11}{arXiv:2604.00099v2,
+Eq.~(2.23)}, with the opposite one-loop phase in Eq.~(2.22).
+The earlier \href{https://arxiv.org/src/2312.16966v2}{massive amplitude supplement}
+allows one narrow error hypothesis to be tested directly.
+
+\paragraph{Exact reduction of one master.}
+\review\ Write $L(z)=\log[(1+z)/(1-z)]$.
+The signed sum of iterated integrals of length $k$ over the letters
+$-1,+1$ is $L(z)^k/k!$ by the shuffle product. The archive's 80 word
+products for $f_{24}^{(2,4)}$ give $[L(w)-L(z)]^4/4$.
+On the Euclidean branch the first argument is
+$X=-4(w-z)^2/[(1-w^2)(1-z^2)]$ by
+\href{https://arxiv.org/pdf/2312.16966v2}{Eq.~(3.4) of the earlier paper}.
+Thus $\sinh^2[(L(w)-L(z))/2]=-X/4$. Continuing from zero yields
+\[
+ f(X)=\frac14\left[2\arcsin(\sqrt X/2)\right]^4
+ =\sum_{n\ge2}c_n X^n,\quad
+ c_n=\sum_{j=1}^{n-1}\frac{1}{j^2(n-j)^2\binom{2j}j\binom{2n-2j}{n-j}} .
+\]
+\status{computed} $c_6=479/1814400$ and $c_7=59/1108800$.
+The three occurrences have prefactors $16/S^2$ on $f(S)$ and
+$2+4(1+T)/S+4(T^2+3T-4)/S^2$ on $f(U)$, plus its exchange.
+For $P_j=T^j+U^j=-SP_{j-1}-pP_{j-2}$ the missing homogeneous
+terms at order five for cuts after six and five respectively are
+\[
+ E_6=16c_7(S^7-P_7)/S^2,\qquad
+ E_5=E_6+c_6(4SP_6+12pP_5)/S^2.
+\]
+\begin{vlnote}
+\status{computed} Projecting $E_6$ and $E_5$ onto the two forbidden terms gives
+\[
+ \left(\frac{59}{4950},-\frac{59}{9900}\right)
+ \quad\text{and}\quad
+ \left(\frac{7747}{207900},-\frac{119309}{4989600}\right).
+\]
+In both pairs the signs are opposite, whereas $v$ has equal signs.
+No common multiplier or phase can make either pair cancel $v$.
+This excludes only those two uniform truncations of this master
+acting alone. The remaining masters, the reduction used for the
+later expansion and the physical origin of the discrepancy remain open.
+\end{vlnote}
+\end{document}

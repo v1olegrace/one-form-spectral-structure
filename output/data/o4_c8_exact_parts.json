@@ -1,0 +1,179 @@
+{
+  "one_loop_c8": "1249649333/74145136665600000",
+  "parts": {
+    "12,4": "3162661/100877736960000",
+    "10,6": "9416437/203695430400000",
+    "8,8": "61132849387/1088844664320000000",
+    "6,10": "3086872561/48393096192000000"
+  },
+  "partial_sum": "61507003247317/311409573995520000000",
+  "missing": "4,12",
+  "projectors": {
+    "10,6": [
+      {
+        "label": "oblique-NNNN",
+        "kind": "onshell",
+        "weight": "979/17557585920000000"
+      },
+      {
+        "label": "oblique-NPNP",
+        "kind": "onshell",
+        "weight": "-2467/60085960704000000"
+      },
+      {
+        "label": "oblique-NNPP",
+        "kind": "onshell",
+        "weight": "59659/2703868231680000000"
+      },
+      {
+        "label": "boundary-112-8",
+        "kind": "virtual",
+        "weight": "13639/30177100800"
+      },
+      {
+        "label": "boundary-112-11",
+        "kind": "virtual",
+        "weight": "8753/15088550400"
+      }
+    ],
+    "8,8": [
+      {
+        "label": "oblique-NNNN",
+        "kind": "onshell",
+        "weight": "3931121/6445960412774400000000"
+      },
+      {
+        "label": "oblique-NPNP",
+        "kind": "onshell",
+        "weight": "292429/920851487539200000000"
+      },
+      {
+        "label": "oblique-NNPP",
+        "kind": "onshell",
+        "weight": "1451/1798538061600000000"
+      },
+      {
+        "label": "boundary-112-8",
+        "kind": "virtual",
+        "weight": "403/195955200"
+      },
+      {
+        "label": "boundary-112-11",
+        "kind": "virtual",
+        "weight": "1321/685843200"
+      },
+      {
+        "label": "interior-345-3",
+        "kind": "virtual",
+        "weight": "13/76204800"
+      },
+      {
+        "label": "interior-345-5",
+        "kind": "virtual",
+        "weight": "-173/101606400"
+      },
+      {
+        "label": "interior-345-8",
+        "kind": "virtual",
+        "weight": "-139/190512000"
+      },
+      {
+        "label": "interior-345-11",
+        "kind": "virtual",
+        "weight": "-517/152409600"
+      },
+      {
+        "label": "interior-345-17",
+        "kind": "virtual",
+        "weight": "17/50803200"
+      }
+    ],
+    "6,10": [
+      {
+        "label": "oblique-NNNN",
+        "kind": "onshell",
+        "weight": "27649/3097158156288000000000"
+      },
+      {
+        "label": "oblique-NPNP",
+        "kind": "onshell",
+        "weight": "48815693/1170725783076864000000000"
+      },
+      {
+        "label": "oblique-NNPP",
+        "kind": "onshell",
+        "weight": "83545349/3512177349230592000000000"
+      },
+      {
+        "label": "oblique-NPPN",
+        "kind": "onshell",
+        "weight": "-57716573/1756088674615296000000000"
+      },
+      {
+        "label": "boundary-112-8",
+        "kind": "virtual",
+        "weight": "13609/1066867200"
+      },
+      {
+        "label": "boundary-112-11",
+        "kind": "virtual",
+        "weight": "17/2032128"
+      },
+      {
+        "label": "interior-345-0",
+        "kind": "virtual",
+        "weight": "2671/145152000"
+      },
+      {
+        "label": "interior-345-3",
+        "kind": "virtual",
+        "weight": "2431/40642560"
+      },
+      {
+        "label": "interior-345-5",
+        "kind": "virtual",
+        "weight": "1/30720"
+      },
+      {
+        "label": "interior-345-6",
+        "kind": "virtual",
+        "weight": "-143/16128000"
+      },
+      {
+        "label": "interior-345-8",
+        "kind": "virtual",
+        "weight": "-9451/3556224000"
+      },
+      {
+        "label": "interior-345-11",
+        "kind": "virtual",
+        "weight": "2209/101606400"
+      },
+      {
+        "label": "interior-345-13",
+        "kind": "virtual",
+        "weight": "1859/25401600"
+      },
+      {
+        "label": "interior-345-14",
+        "kind": "virtual",
+        "weight": "-1747/127008000"
+      },
+      {
+        "label": "interior-345-17",
+        "kind": "virtual",
+        "weight": "799/101606400"
+      },
+      {
+        "label": "interior-345-18",
+        "kind": "virtual",
+        "weight": "-121/101606400"
+      },
+      {
+        "label": "dalitz-1-8",
+        "kind": "virtual",
+        "weight": "566/156279375"
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "status": "NUMERICAL EVIDENCE",
+  "inverse_alpha": 137.035999084,
+  "comparison_inverse_alpha": 137.035999177,
+  "runs": [
+    {
+      "order": 24,
+      "ends": {
+        "u_minus": {
+          "u": 20.62251671,
+          "p7_reference_difference": -3.63342700302853e-32,
+          "pair": 3.938832453376312e-24,
+          "photons": -3.8748736561659084e-24,
+          "signed_total": 6.395879721040374e-26,
+          "pair_tail_2_65_to_12": 2.2534872825670862e-28,
+          "pair_band_2_to_2_plus_alpha2": 2.0186419528395258e-31,
+          "irr3_degree_sensitivity": 2.7665634617230147e-44,
+          "irr3_cut_sensitivity": 4.668276446838243e-33
+        },
+        "u_plus": {
+          "u": 20.64251671,
+          "p7_reference_difference": -3.5187623826117877e-32,
+          "pair": 3.775364240249616e-24,
+          "photons": -3.837748842230165e-24,
+          "signed_total": -6.238460198054862e-26,
+          "pair_tail_2_65_to_12": 2.134875771805447e-28,
+          "pair_band_2_to_2_plus_alpha2": 1.9394885141322078e-31,
+          "irr3_degree_sensitivity": 2.6036041330117167e-44,
+          "irr3_cut_sensitivity": 4.422513147338998e-33
+        }
+      },
+      "root_p7": 20.632516706764825,
+      "root_p8": 20.632511829281285,
+      "radius_pm": 7.967435653442395,
+      "phi_at_root": 5.710091243858766e-23,
+      "d_derivative": -6.316645117228477e-24,
+      "gamma_derivative": -0.11062249003502463,
+      "shell_shift_per_radius_squared": 0.4316128276673926,
+      "root_shift_inverse_alpha": 1.2407745941800385e-09,
+      "root_shift_one_standard_uncertainty": 2.801741061375651e-10,
+      "probes": {
+        "shell": {
+          "radius": 0.15253246244089202,
+          "radius_pm": 0.05890182395699418,
+          "shift_at_0_1": 0.0043092504069406345
+        },
+        "ball": {
+          "radius": 0.19681496842652635,
+          "radius_pm": 0.07600192402881414,
+          "shift_at_0_1": 0.0025879022897505877
+        }
+      }
+    },
+    {
+      "order": 48,
+      "ends": {
+        "u_minus": {
+          "u": 20.62251671,
+          "p7_reference_difference": -5.31356479799642e-33,
+          "pair": 3.9388324533763114e-24,
+          "photons": -3.8748736251452025e-24,
+          "signed_total": 6.395882823110897e-26,
+          "pair_tail_2_65_to_12": 2.253487282567142e-28,
+          "pair_band_2_to_2_plus_alpha2": 2.018641952839532e-31,
+          "irr3_degree_sensitivity": 2.7668031283934425e-44,
+          "irr3_cut_sensitivity": 4.668276446838356e-33
+        },
+        "u_plus": {
+          "u": 20.64251671,
+          "p7_reference_difference": -5.161488935696381e-33,
+          "pair": 3.775364240249614e-24,
+          "photons": -3.8377488122040285e-24,
+          "signed_total": -6.238457195441446e-26,
+          "pair_tail_2_65_to_12": 2.1348757718055003e-28,
+          "pair_band_2_to_2_plus_alpha2": 1.9394885141322107e-31,
+          "irr3_degree_sensitivity": 2.603830102896929e-44,
+          "irr3_cut_sensitivity": 4.4225131473391045e-33
+        }
+      },
+      "root_p7": 20.63251671159643,
+      "root_p8": 20.632511834112886,
+      "radius_pm": 7.967435655308163,
+      "phi_at_root": 5.710091577293784e-23,
+      "d_derivative": -6.316645087919255e-24,
+      "gamma_derivative": -0.11062248306204817,
+      "shell_shift_per_radius_squared": 0.43161282723648053,
+      "root_shift_inverse_alpha": 1.2407745941800385e-09,
+      "root_shift_one_standard_uncertainty": 2.801741061375651e-10,
+      "probes": {
+        "shell": {
+          "radius": 0.15253242554986501,
+          "radius_pm": 0.05890180971118222,
+          "shift_at_0_1": 0.004309250402652509
+        },
+        "ball": {
+          "radius": 0.19681492087562583,
+          "radius_pm": 0.07600190566659323,
+          "shift_at_0_1": 0.002587902287178423
+        }
+      }
+    },
+    {
+      "order": 96,
+      "ends": {
+        "u_minus": {
+          "u": 20.62251671,
+          "p7_reference_difference": 8.702863343454002e-34,
+          "pair": 3.9388324533763114e-24,
+          "photons": -3.874873618961353e-24,
+          "signed_total": 6.395883441495863e-26,
+          "pair_tail_2_65_to_12": 2.253487282567012e-28,
+          "pair_band_2_to_2_plus_alpha2": 2.018641952839519e-31,
+          "irr3_degree_sensitivity": 2.768978424193287e-44,
+          "irr3_cut_sensitivity": 4.668276446838091e-33
+        },
+        "u_plus": {
+          "u": 20.64251671,
+          "p7_reference_difference": 8.454760107856092e-34,
+          "pair": 3.775364240249615e-24,
+          "photons": -3.837748806197064e-24,
+          "signed_total": -6.238456594744952e-26,
+          "pair_tail_2_65_to_12": 2.134875771805381e-28,
+          "pair_band_2_to_2_plus_alpha2": 1.9394885141321988e-31,
+          "irr3_degree_sensitivity": 2.6058985726124436e-44,
+          "irr3_cut_sensitivity": 4.422513147338864e-33
+        }
+      },
+      "root_p7": 20.632516712561312,
+      "root_p8": 20.632511835077768,
+      "radius_pm": 7.967435655680761,
+      "phi_at_root": 5.710091565165034e-23,
+      "d_derivative": -6.316645080979731e-24,
+      "gamma_derivative": -0.11062248317548944,
+      "shell_shift_per_radius_squared": 0.43161282712561705,
+      "root_shift_inverse_alpha": 1.2407710414663597e-09,
+      "root_shift_one_standard_uncertainty": 2.801776588512439e-10,
+      "probes": {
+        "shell": {
+          "radius": 0.1525324181870212,
+          "radius_pm": 0.05890180686795184,
+          "shift_at_0_1": 0.004309250401547615
+        },
+        "ball": {
+          "radius": 0.19681491138515064,
+          "radius_pm": 0.07600190200175828,
+          "shift_at_0_1": 0.0025879022865176182
+        }
+      }
+    }
+  ]
+}
