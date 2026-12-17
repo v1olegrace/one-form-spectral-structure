@@ -50,7 +50,7 @@ The thesis PDF is the reading copy. Build the shorter paper and discussion brief
 
 | If you want | Read | Build it |
 |---|---|---|
-| The physics, 15 pages | [`paper/paper.tex`](paper/paper.tex) | `python make.py pdf` |
+| The paper, 17 pages | [`paper/paper.tex`](paper/paper.tex) | `python make.py pdf` |
 | How ⟨FF⟩ reaches the static kernel | [`notes/E2c_transport_linear_probe.md`](notes/E2c_transport_linear_probe.md) | `python -m pytest tests/test_e2c_transport.py` |
 | The probe at O(q⁴), Euler–Heisenberg | [`notes/E3_nonlinear_probe_EH.md`](notes/E3_nonlinear_probe_EH.md) | `python -m pytest tests/test_e3_nonlinear_probe.py` |
 | A six-page discussion brief (pt-BR) | [`paper/professor_brief.tex`](paper/professor_brief.tex) | `tectonic paper/professor_brief.tex` |
@@ -62,7 +62,7 @@ The thesis PDF is the reading copy. Build the shorter paper and discussion brief
 
 ```bash
 pip install -r requirements.txt -c constraints.txt   # exact versions the guards were checked with
-python make.py test        # full suite, 570 tests
+python make.py test        # full test suite
 python make.py numerics    # regenerate every numerical result
 ```
 
@@ -297,7 +297,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt -c constraints.txt
 
 python make.py check       # report available toolchain
-python make.py test        # full suite, 570 tests
+python make.py test        # full test suite
 python make.py numerics    # regenerate every numerical result
 python make.py audit       # rebuild audit ledgers
 python make.py pdf         # build paper/paper.pdf (needs a LaTeX engine)
@@ -341,7 +341,7 @@ reports/
   H3_GHOST_ANALYSIS_*.md      the spacelike obstruction, in full
   professor_2026-09-28/       meeting material and its number-checking script
 notes/                    proof notes and working records
-tests/                    570 tests; every one is meant to be able to fail
+tests/                    core regression and scientific verification tests
 data/                     literature harvest with provenance, audit ledgers
                           (literature.db, literature_master.csv, citation_edges.csv,
                           the parquet file and ../knowledge_graph.graphml are frozen

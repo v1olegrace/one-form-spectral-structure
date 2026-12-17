@@ -4,7 +4,7 @@
   "execution_continued": "2026-10-23",
   "baseline_head": "78b637cb6a2cf4d92691a3eb7e31312baf23ef32",
   "canonical_source_sha256": {
-    "paper/paper.tex": "6ff25a22a25cabe5d33d645f1eec9da76e98dee29849e85d154e8ee635308dd6",
+    "paper/paper.tex": "77ab8c5112e45c2134cb5dce78c0b79d5df6220fe0ccf931a4cd74d9c42c962c",
     "paper/appendix.tex": "b60b561aa217c43958e12cb884bdca2171cd9f9f9934ada73d16ae081d22ffb0"
   },
   "dependency_semantics": {
@@ -54,7 +54,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 234,
+        "line": 231,
         "anchor": "\\label{hyp:qft}"
       }
     },
@@ -83,7 +83,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 241,
+        "line": 238,
         "anchor": "\\label{hyp:gap}"
       }
     },
@@ -112,7 +112,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 247,
+        "line": 244,
         "anchor": "\\label{hyp:stieltjes}"
       }
     },
@@ -141,7 +141,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 259,
+        "line": 256,
         "anchor": "\\label{hyp:growth}"
       }
     },
@@ -170,7 +170,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 264,
+        "line": 261,
         "anchor": "\\label{hyp:probe}"
       }
     },
@@ -199,7 +199,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 212,
+        "line": 209,
         "anchor": "\\begin{definition}[Breaking profile]"
       }
     },
@@ -239,7 +239,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 296,
+        "line": 293,
         "anchor": "\\label{thm:A}"
       }
     },
@@ -274,7 +274,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 335,
+        "line": 332,
         "anchor": "\\begin{remark}"
       }
     },
@@ -317,7 +317,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 353,
+        "line": 350,
         "anchor": "\\label{thm:C}"
       }
     },
@@ -363,7 +363,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 371,
+        "line": 368,
         "anchor": "\\label{thm:E}"
       }
     },
@@ -396,7 +396,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 506,
+        "line": 503,
         "anchor": "\\label{thm:H}"
       }
     },
@@ -475,7 +475,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 108,
+        "line": 105,
         "anchor": "\\paragraph{What is and is not claimed.}"
       }
     },
@@ -502,7 +502,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 194,
+        "line": 191,
         "anchor": "\\paragraph{Static potential, not a ``gauge-invariant propagator''.}"
       }
     },
@@ -529,7 +529,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 393,
+        "line": 390,
         "anchor": "\\paragraph{Edge law.}"
       }
     },
@@ -556,7 +556,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 407,
+        "line": 404,
         "anchor": "\\paragraph{Complete monotonicity is not equivalent to\nHypothesis~\\ref{hyp:stieltjes}.}"
       }
     },
@@ -583,7 +583,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 443,
+        "line": 440,
         "anchor": "\\paragraph{The first threshold need not be charged.}"
       }
     },
@@ -625,7 +625,7 @@
       "proof_location": "notes/E3_nonlinear_probe_EH.md Section 11.1 (Newton's shell theorem for each Yukawa component)",
       "location": {
         "file": "paper/paper.tex",
-        "line": 482,
+        "line": 479,
         "anchor": "\\paragraph{Finite probes.}"
       }
     },
@@ -662,7 +662,7 @@
       "proof_location": "notes/E3_nonlinear_probe_EH.md Section 11.2",
       "location": {
         "file": "paper/paper.tex",
-        "line": 496,
+        "line": 493,
         "anchor": "Without compact support the\nrepresentation, and with it the bound, can fail."
       }
     },
@@ -689,7 +689,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 522,
+        "line": 519,
         "anchor": "\\paragraph{Other excluded regimes.}"
       }
     },
@@ -716,7 +716,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 547,
+        "line": 544,
         "anchor": "\\paragraph{Signed measure.}"
       }
     },
@@ -743,7 +743,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 565,
+        "line": 562,
         "anchor": "\\paragraph{Vanishing weight at the true edge.}"
       }
     },
@@ -770,7 +770,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 695,
+        "line": 692,
         "anchor": "\\paragraph{Data and code availability.}"
       }
     },
@@ -1305,7 +1305,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 534,
+        "line": 531,
         "anchor": "A separate optional benchmark uses"
       }
     },
@@ -1337,7 +1337,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 532,
+        "line": 529,
         "anchor": "The moment calculations below use"
       }
     },
@@ -1364,7 +1364,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 624,
+        "line": 621,
         "anchor": "The estimator and every hierarchy bound are invariant"
       }
     },
@@ -1396,7 +1396,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 630,
+        "line": 627,
         "anchor": "For a precise conditional implication"
       }
     },
@@ -1425,7 +1425,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 58,
+        "line": 55,
         "anchor": "The electric one-form symmetry of Maxwell theory is broken by charged matter,"
       }
     },
@@ -1454,7 +1454,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 61,
+        "line": 58,
         "anchor": "We observe that, \\emph{conditional on a positive"
       }
     },
@@ -1483,7 +1483,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 66,
+        "line": 63,
         "anchor": "Identifying it with a charged-matter threshold requires additional"
       }
     },
@@ -1512,7 +1512,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 69,
+        "line": 66,
         "anchor": "we do \\emph{not} prove that the hypothesis holds nonperturbatively"
       }
     },
@@ -1541,7 +1541,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 70,
+        "line": 67,
         "anchor": "massless multi-photon cuts obstruct the positive-gap"
       }
     },
@@ -1577,7 +1577,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 72,
+        "line": 69,
         "anchor": "standard inverse-spectral technology applies"
       }
     },
@@ -1606,7 +1606,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 80,
+        "line": 77,
         "anchor": "a no-go showing that no uniform lower bound"
       }
     },
@@ -1635,7 +1635,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 660,
+        "line": 657,
         "anchor": "The analytic ingredients used here are classical"
       }
     },
@@ -1664,7 +1664,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 664,
+        "line": 661,
         "anchor": "A violation of complete"
       }
     },
@@ -1693,7 +1693,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 670,
+        "line": 667,
         "anchor": "The open questions are physical rather than mathematical"
       }
     },
@@ -1724,7 +1724,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 674,
+        "line": 671,
         "anchor": "A separate Euler--Heisenberg calculation"
       }
     },
@@ -1753,7 +1753,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 687,
+        "line": 684,
         "anchor": "constructing a positive label separating charged channels"
       }
     },
@@ -1782,7 +1782,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 690,
+        "line": 687,
         "anchor": "Whether\nreflection positivity alone constrains higher derivatives"
       }
     },
@@ -1816,7 +1816,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 407,
+        "line": 404,
         "anchor": "\\paragraph{Complete monotonicity is not equivalent to"
       }
     },
@@ -1858,7 +1858,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 450,
+        "line": 447,
         "anchor": "The three-photon cut enters at $O(\\alpha^{4})$"
       }
     },
@@ -1911,7 +1911,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 455,
+        "line": 452,
         "anchor": "The full one-loop\namplitude adds a series in"
       }
     },
@@ -1950,7 +1950,7 @@
       "historical_inspiration": [],
       "location": {
         "file": "paper/paper.tex",
-        "line": 477,
+        "line": 474,
         "anchor": "The window is not universal."
       }
     }

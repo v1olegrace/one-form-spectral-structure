@@ -3,17 +3,16 @@
   "draft": "v0.5.8",
   "pages": 17,
   "pdf": "paper/paper.pdf",
-  "pdf_sha256": "c98fa2280c94273e3bf00988f9bb19835c329a291f49a2010af2391573031849",
+  "pdf_sha256": "3b19902310eccb87121d066cfc81445d66d3d70980304e7e9add27c2b5ddc9bc",
   "log": "paper/paper.log",
-  "log_sha256": "3e57c89bb4760a97c9029f403c9819aa8cc6017fad0177ef66ef927e5d5fda18",
+  "log_sha256": "0d6ba1d162fdc32580ac62c7f0058fbf895c510146571eff69d20a5133197a20",
   "font_types": [
-    "Type0",
     "Type1"
   ],
   "issues": [],
   "source_hash_normalization": "CRLF to LF; all other bytes preserved",
   "source_sha256": {
-    "paper/paper.tex": "6ff25a22a25cabe5d33d645f1eec9da76e98dee29849e85d154e8ee635308dd6",
+    "paper/paper.tex": "77ab8c5112e45c2134cb5dce78c0b79d5df6220fe0ccf931a4cd74d9c42c962c",
     "paper/appendix.tex": "b60b561aa217c43958e12cb884bdca2171cd9f9f9934ada73d16ae081d22ffb0",
     "paper/references.bib": "4de898cd26e73961f1a3af3b3a739006eb881779adfb615c49987a65f3f44418",
     "paper/physofall.bst": "3675d82b98c4ed948c87e3db375872a0735a309c7d03b85bf8b874bf35f4ba92",
