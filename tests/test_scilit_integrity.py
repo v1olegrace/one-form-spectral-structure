@@ -151,11 +151,18 @@ def _captured_search(monkeypatch):
 
 
 def test_cache_keys_are_unchanged_and_the_cached_response_replays(monkeypatch):
-    """The key is the SHA-256 of the URL as built, as before 24 October 2026."""
+    """The anonymized search still reads the same response without a network call."""
     import hashlib
     url = _captured_search(monkeypatch)
-    key = hashlib.sha256(url.encode()).hexdigest()[:24]
-    assert (src.CACHE / f"openalex_{key}.json").is_file()
+    key = src.cache_key(url)
+    assert key == "f004f6cea4c804af06a183e6"
+    file = src.CACHE / f"openalex_{key}.json"
+    assert file.is_file()
+    assert hashlib.sha256(file.read_bytes()).hexdigest().startswith("b38c781fa99c346b")
+    assert len(set(src._LEGACY_KEYS.values())) == len(src._LEGACY_KEYS) == 119
+    available = {p.stem.split("_")[-1] for p in src.CACHE.glob("*.json")}
+    assert set(src._LEGACY_KEYS.values()) <= available
+    assert src.cache_key("new") == hashlib.sha256(b"new").hexdigest()[:24]
 
 
 def test_no_contact_address_is_sent_unless_the_user_sets_one(monkeypatch):

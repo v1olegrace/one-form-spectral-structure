@@ -8,10 +8,9 @@ abstract: >-
   threshold coupled to the observable. Includes an adversarial priority audit, a per-claim
   novelty matrix, and an adversarial falsification suite.
 authors:
-  - family-names: "de Oliveira Cardoso"
-    given-names: "Mauro"
-    alias: "Viole"
-    affiliation: "Independent researcher, Botucatu, SP, Brazil"
+  - family-names: "LaPlace"
+    given-names: "Viole"
+repository-code: "https://github.com/v1olegrace/one-form-spectral-structure"
 version: "0.5.8"
 date-released: "2026-10-24"
 license: MIT

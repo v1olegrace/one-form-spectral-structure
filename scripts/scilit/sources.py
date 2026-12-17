@@ -38,10 +38,17 @@ CACHE = ROOT / "data" / "api_responses"
 # sets SCILIT_CONTACT; by default no personal address leaves the machine.
 CONTACT = os.environ.get("SCILIT_CONTACT", "").strip()
 REPO = "https://github.com/v1olegrace/one-form-spectral-structure"
-# Cache keys are SHA-256 of the request URL as built below. Every URL recorded
-# before 24 October 2026 carried this address, so it stays in the key and the
-# cache replays offline. _outgoing() replaces or drops it before any request.
-_KEY_CONTACT = "mauro.lycanwp@gmail.com"
+# The placeholder is stripped before requests. Legacy digests allow
+# offline replay of the existing responses without a personal address.
+_KEY_CONTACT = "cache.invalid"
+_LEGACY_KEYS = json.loads(Path(__file__).with_name("legacy_cache_keys.json").read_bytes())
+
+
+def cache_key(url):
+    digest = hashlib.sha256(url.encode()).hexdigest()[:24]
+    return _LEGACY_KEYS.get(digest, digest)
+
+
 MAX_RETRY_AFTER = 120.0          # seconds; a server cannot stall the harvest longer
 
 
@@ -111,7 +118,7 @@ def fetch(url, con=None, source="", query="", round_no=None, parse="json",
     ``parse`` is "json", "xml" or "text".  Returns the parsed payload.
     A cached response is returned without any network call.
     """
-    key = hashlib.sha256(url.encode()).hexdigest()[:24]
+    key = cache_key(url)
     path = CACHE / f"{source or 'http'}_{key}.{'xml' if parse == 'xml' else 'json'}"
     CACHE.mkdir(parents=True, exist_ok=True)
 

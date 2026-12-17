@@ -429,8 +429,7 @@ recompilado. Mudaram o código de suporte, o verificador e as evidências.
 
 Conteúdo científico (teoremas, hipóteses e conclusões) **inalterado**. Mudanças:
 
-- **Autoria:** Mauro de Oliveira Cardoso (research name: Viole). Afiliação:
-  pesquisador independente, Botucatu, SP.
+- **Author.** Viole LaPlace.
 - **Seção 7, medida com sinal:** os valores brutos a₃(1) = −0.1735 e
   det H₀(1) = −0.0249 agora aparecem, e a normalização eʳaₙ dos valores
   anteriores (−0.4715 e −0.1839) está declarada.
