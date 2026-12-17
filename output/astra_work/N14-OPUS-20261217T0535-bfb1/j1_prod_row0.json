@@ -1,0 +1,40 @@
+{
+ "scope": "Production outer rule, inner orders 2, aligned fold, rows 0, 5, 9: stored one-loop values against the rule alone and against rule + tails (TAIL_LOWERS of x1_driver.py).",
+ "tolerance": 1e-05,
+ "tolerance_note": "set after the tail diagnosis of j1_tail_check.py",
+ "terms": {
+  "0": 70586,
+  "5": 36984,
+  "9": 70586
+ },
+ "max_bits": 144,
+ "rule_only": {
+  "0": {
+   "max_relative_difference": 0.00040091923472030544,
+   "sign_flips": 0
+  },
+  "5": {
+   "max_relative_difference": 0.004210698188150933,
+   "sign_flips": 0
+  },
+  "9": {
+   "max_relative_difference": 0.0009241102122624179,
+   "sign_flips": 0
+  }
+ },
+ "rule_plus_tails": {
+  "0": {
+   "max_relative_difference": 2.1914019144207792e-08,
+   "sign_flips": 0
+  },
+  "5": {
+   "max_relative_difference": 2.750446133700239e-07,
+   "sign_flips": 0
+  },
+  "9": {
+   "max_relative_difference": 5.431642128058858e-08,
+   "sign_flips": 0
+  }
+ },
+ "passes": true
+}

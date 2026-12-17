@@ -1,0 +1,29 @@
+{
+ "scope": "Production outer rule, inner orders 2, aligned fold, rows 5 (aligned) and 9 (scalene): outer-rule J1 against the stored one_loop.py values.",
+ "terms": {
+  "5": 36984,
+  "9": 70586
+ },
+ "max_bits": 144,
+ "comparison": {
+  "5": {
+   "max_relative_difference": 0.004210698188150933,
+   "sign_flips": 0
+  },
+  "9": {
+   "max_relative_difference": 0.0009241102122624179,
+   "sign_flips": 0
+  }
+ },
+ "medium_rule": {
+  "5": {
+   "max_relative_difference": 0.009120313698020193,
+   "sign_flips": 0
+  },
+  "9": {
+   "max_relative_difference": 0.0021522960637252076,
+   "sign_flips": 0
+  }
+ },
+ "passes": false
+}

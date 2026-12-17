@@ -1,6 +1,6 @@
 # Roadmap científico — Physics of All
 
-**Autor:** Mauro de Oliveira Cardoso (nome de pesquisador: Viole)
+**Author:** Viole LaPlace
 **Versão do plano:** 1.0 — 21/09/2026
 **Manuscrito de trabalho:** `paper/paper.tex` → PDF v0.2 (etapa E0 concluída)
 
@@ -66,9 +66,7 @@ não copiado de relatório.
 - [x] **Build limpo.** Zero warnings, zero overfull e zero fontes Type 3 (os
   marcadores TS1 foram trocados por versões em modo matemático). Coberto por
   `tests/test_paper_build.py`.
-- [x] **Autoria:** Mauro de Oliveira Cardoso, com nota "Research name: Viole".
-  Os metadados ficam em macros (`\authorname`, `\researchname`,
-  `\authoremail`).
+- [x] **Authorship.** Viole LaPlace is the public byline.
 - [x] **Normalização declarada.** Para ν = δ₁ − ½δ₂, os valores brutos são
   a₃(1) = −0.1735 e det H₀ = −0.0249; os reescalados (eʳaₙ) são −0.4715 e
   −0.1839.

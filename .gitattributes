@@ -2,3 +2,20 @@
 # Normalizing an archived source would invalidate its recorded SHA-256.
 study/releases/** -text
 study/assets/** -text
+
+# Preserve numerical evidence and checksums on Windows and Unix.
+reports/viole_laplace_updates/astra_update_02.tex -text
+research/astra_audit_2026_12_14/outer_bounds.py -text
+reproducibility/o4_two_loop_numeric.py -text
+research/o4_handoff_2026-12-11/opus/rot_design.py -text whitespace=cr-at-eol
+research/astra_audit_2026_12_15/P0b/inputs.md -text
+research/astra_audit_2026_12_15/R_d/derivation.md -text
+research/astra_audit_2026_12_16/schedule.json -text whitespace=cr-at-eol
+research/astra_audit_2026_12_16/simplex.json -text whitespace=cr-at-eol
+research/astra_audit_2026_12_16/timing.json -text whitespace=cr-at-eol
+viole_laplace_thesis/main.pdf -text
+
+# Keep generated numerical records available without obscuring the review.
+output/data/o4_*.json linguist-generated=true
+output/astra_work/**/*.json linguist-generated=true
+research/**/*.json linguist-generated=true

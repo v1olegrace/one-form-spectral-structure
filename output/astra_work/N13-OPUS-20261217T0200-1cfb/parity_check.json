@@ -1,0 +1,214 @@
+{
+ "points": [
+  {
+   "y": [
+    0.21,
+    0.33,
+    0.46
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.1,
+    0.45,
+    0.45
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 10
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 10
+    }
+   }
+  },
+  {
+   "y": [
+    0.02,
+    0.49,
+    0.49
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 10
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 10
+    }
+   }
+  },
+  {
+   "y": [
+    0.05,
+    0.05,
+    0.9
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.001,
+    0.3,
+    0.699
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 10
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 10
+    }
+   }
+  },
+  {
+   "y": [
+    0.15,
+    0.25,
+    0.6
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.4,
+    0.45,
+    0.15
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.33,
+    0.33,
+    0.34
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  },
+  {
+   "y": [
+    0.01,
+    0.01,
+    0.98
+   ],
+   "odd_tuples": 12,
+   "pure_basis": true,
+   "xi": {
+    "0.5": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    },
+    "1.4": {
+     "odd_over_max": 0.0,
+     "even_nonzero": 12
+    }
+   }
+  }
+ ],
+ "worst_odd_over_max": 0.0
+}

@@ -1,0 +1,39 @@
+{
+ "note": "rho/(alpha/pi)^4 of the unexpanded one-loop amplitude, three_photon_amplitude.density_full",
+ "rules": [
+  [
+   8,
+   6
+  ],
+  [
+   11,
+   8
+  ]
+ ],
+ "rows": [
+  {
+   "s": 1.5,
+   "feyn": 8,
+   "dal": 6,
+   "value": 1.690192956158628e-05
+  },
+  {
+   "s": 1.5,
+   "feyn": 11,
+   "dal": 8,
+   "value": 1.6901939190690313e-05
+  },
+  {
+   "s": 2.0,
+   "feyn": 8,
+   "dal": 6,
+   "value": 7.63202441018673e-05
+  },
+  {
+   "s": 2.0,
+   "feyn": 11,
+   "dal": 8,
+   "value": 7.632073704411536e-05
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "u_minus": {
+  "box_exact": true,
+  "node_equations_exact": true,
+  "objective_mpmath": "1.04571751765e-23",
+  "arb_lower_bound": "[1.045717518e-23 +/- 3.48e-33]",
+  "over_allocation": "342.8582"
+ },
+ "u_plus": {
+  "box_exact": true,
+  "node_equations_exact": true,
+  "objective_mpmath": "1.01591533497e-23",
+  "arb_lower_bound": "[1.015915335e-23 +/- 3.25e-34]",
+  "over_allocation": "333.087"
+ }
+}

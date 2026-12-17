@@ -1,0 +1,408 @@
+[
+  {
+    "vertex_order": 16,
+    "triangle_order": 10,
+    "directions": 128,
+    "dalitz": [
+      0.5833333333333333,
+      0.3333333333333333,
+      0.08333333333333333
+    ],
+    "xi": 0.721008272056845,
+    "rows": [
+      {
+        "radius": 20,
+        "values": {
+          "one": {
+            "raw": 5.877096353245588e-07,
+            "paired": 2.3166478277967537e-08,
+            "inversion_relative": 1.207982539459597e-14
+          },
+          "self_energy": {
+            "raw": 8.034425503800979e-07,
+            "paired": 3.13902842083417e-08,
+            "inversion_relative": 1.7162020334640096e-14
+          },
+          "vertex": {
+            "raw": 9.950223958984646e-07,
+            "paired": 3.8257004042557216e-08,
+            "inversion_relative": 1.4148766876164567e-14
+          },
+          "triangle": {
+            "raw": 7.938795484144674e-07,
+            "paired": 2.3968026399231094e-08,
+            "inversion_relative": 8.639198292137157e-15
+          },
+          "on_shell": {
+            "raw": 1.834662723873852e-06,
+            "paired": 9.40407471916445e-08,
+            "inversion_relative": 2.1426112721229938e-14
+          }
+        }
+      },
+      {
+        "radius": 40,
+        "values": {
+          "one": {
+            "raw": 1.8256636868467542e-08,
+            "paired": 3.645015254092924e-10,
+            "inversion_relative": 2.4775417036994656e-14,
+            "raw_exponent": 5.008610621060955,
+            "paired_exponent": 5.989970082883515
+          },
+          "self_energy": {
+            "raw": 3.100420049979203e-08,
+            "paired": 6.14976260575701e-10,
+            "inversion_relative": 4.101546982628956e-14,
+            "raw_exponent": 4.695659276110902,
+            "paired_exponent": 5.6736435605942335
+          },
+          "vertex": {
+            "raw": 3.7134904253820904e-08,
+            "paired": 7.270659712614692e-10,
+            "inversion_relative": 2.8654226858620783e-14,
+            "raw_exponent": 4.743881234428249,
+            "paired_exponent": 5.71749381362804
+          },
+          "triangle": {
+            "raw": 2.889763176782559e-08,
+            "paired": 4.454884684042035e-10,
+            "inversion_relative": 3.160146144831498e-14,
+            "raw_exponent": 4.779896960416477,
+            "paired_exponent": 5.749579220061409
+          },
+          "on_shell": {
+            "raw": 6.530288951586237e-08,
+            "paired": 1.5883471163677988e-09,
+            "inversion_relative": 4.481493015900352e-14,
+            "raw_exponent": 4.81222422925158,
+            "paired_exponent": 5.887687864124501
+          }
+        }
+      },
+      {
+        "radius": 80,
+        "values": {
+          "one": {
+            "raw": 5.67671015137744e-10,
+            "paired": 5.705252781611316e-12,
+            "inversion_relative": 4.6991606934025226e-14,
+            "raw_exponent": 5.0072221341261445,
+            "paired_exponent": 5.997490232740804
+          },
+          "self_energy": {
+            "raw": 1.157896233835841e-09,
+            "paired": 1.1576140315992214e-11,
+            "inversion_relative": 7.14382332700721e-14,
+            "raw_exponent": 4.742885811919656,
+            "paired_exponent": 5.731304501046793
+          },
+          "vertex": {
+            "raw": 1.350513179194804e-09,
+            "paired": 1.335179082726284e-11,
+            "inversion_relative": 4.996986508122185e-14,
+            "raw_exponent": 4.781196234771498,
+            "paired_exponent": 5.7669811114099
+          },
+          "triangle": {
+            "raw": 1.033481804400927e-09,
+            "paired": 8.057254923142586e-12,
+            "inversion_relative": 9.781917103665165e-14,
+            "raw_exponent": 4.805366371309257,
+            "paired_exponent": 5.788955875817201
+          },
+          "on_shell": {
+            "raw": 2.291524285122646e-09,
+            "paired": 2.6659452277813037e-11,
+            "inversion_relative": 9.394308558608012e-14,
+            "raw_exponent": 4.832767349109465,
+            "paired_exponent": 5.896735282008351
+          }
+        }
+      },
+      {
+        "radius": 160,
+        "values": {
+          "one": {
+            "raw": 1.768645749580139e-11,
+            "paired": 8.918336181498804e-14,
+            "inversion_relative": 9.989895168923546e-14,
+            "raw_exponent": 5.004338062686436,
+            "paired_exponent": 5.999372415089561
+          },
+          "self_energy": {
+            "raw": 4.217690450259786e-11,
+            "paired": 2.1173245954931522e-13,
+            "inversion_relative": 1.0000283649108786e-13,
+            "raw_exponent": 4.778908945136037,
+            "paired_exponent": 5.77276804595462
+          },
+          "vertex": {
+            "raw": 4.8197412995880865e-11,
+            "paired": 2.395882908852643e-13,
+            "inversion_relative": 1.379008008362716e-13,
+            "raw_exponent": 4.80840819681797,
+            "paired_exponent": 5.800332045393591
+          },
+          "triangle": {
+            "raw": 3.6442060036577163e-11,
+            "paired": 1.4296987636409767e-13,
+            "inversion_relative": 4.985940314026969e-13,
+            "raw_exponent": 4.825764662821136,
+            "paired_exponent": 5.816505292144895
+          },
+          "on_shell": {
+            "raw": 7.949127483781446e-11,
+            "paired": 4.4539161765011127e-13,
+            "inversion_relative": 2.36998147821063e-13,
+            "raw_exponent": 4.849367249713553,
+            "paired_exponent": 5.903428923531537
+          }
+        }
+      },
+      {
+        "radius": 320,
+        "values": {
+          "one": {
+            "raw": 5.518020775717782e-13,
+            "paired": 1.3936415902493096e-15,
+            "inversion_relative": 1.906470031844634e-13,
+            "raw_exponent": 5.002350413982147,
+            "paired_exponent": 5.999843094896544
+          },
+          "self_energy": {
+            "raw": 1.5068468032002131e-12,
+            "paired": 3.7910331718676824e-15,
+            "inversion_relative": 2.778043334044226e-13,
+            "raw_exponent": 4.806848560201283,
+            "paired_exponent": 5.803507567518514
+          },
+          "vertex": {
+            "raw": 1.6948410400948965e-12,
+            "paired": 4.226719299262361e-15,
+            "inversion_relative": 1.5251810364961879e-13,
+            "raw_exponent": 4.82973383783718,
+            "paired_exponent": 5.82487528779691
+          },
+          "triangle": {
+            "raw": 1.2698395624011603e-12,
+            "paired": 2.5004573238740514e-15,
+            "inversion_relative": 9.932105156368406e-13,
+            "raw_exponent": 4.842886379048422,
+            "paired_exponent": 5.837375411827734
+          },
+          "on_shell": {
+            "raw": 2.731157036856287e-12,
+            "paired": 7.515173493192797e-15,
+            "inversion_relative": 6.298840690022829e-13,
+            "raw_exponent": 4.863212341155089,
+            "paired_exponent": 5.889124186197084
+          }
+        }
+      }
+    ]
+  },
+  {
+    "vertex_order": 24,
+    "triangle_order": 16,
+    "directions": 128,
+    "dalitz": [
+      0.5833333333333333,
+      0.3333333333333333,
+      0.08333333333333333
+    ],
+    "xi": 0.721008272056845,
+    "rows": [
+      {
+        "radius": 20,
+        "values": {
+          "one": {
+            "raw": 5.877096353245588e-07,
+            "paired": 2.3166478277967537e-08,
+            "inversion_relative": 1.207982539459597e-14
+          },
+          "self_energy": {
+            "raw": 8.034425503800979e-07,
+            "paired": 3.13902842083417e-08,
+            "inversion_relative": 1.7162020334640096e-14
+          },
+          "vertex": {
+            "raw": 9.950223958984934e-07,
+            "paired": 3.825700404256068e-08,
+            "inversion_relative": 1.426988941496466e-14
+          },
+          "triangle": {
+            "raw": 7.938795484129744e-07,
+            "paired": 2.3968026396672135e-08,
+            "inversion_relative": 8.866798460971676e-15
+          },
+          "on_shell": {
+            "raw": 1.8346627238757448e-06,
+            "paired": 9.404074718431876e-08,
+            "inversion_relative": 2.3163092533048688e-14
+          }
+        }
+      },
+      {
+        "radius": 40,
+        "values": {
+          "one": {
+            "raw": 1.8256636868467542e-08,
+            "paired": 3.645015254092924e-10,
+            "inversion_relative": 2.4775417036994656e-14,
+            "raw_exponent": 5.008610621060955,
+            "paired_exponent": 5.989970082883515
+          },
+          "self_energy": {
+            "raw": 3.100420049979203e-08,
+            "paired": 6.14976260575701e-10,
+            "inversion_relative": 4.101546982628956e-14,
+            "raw_exponent": 4.695659276110902,
+            "paired_exponent": 5.6736435605942335
+          },
+          "vertex": {
+            "raw": 3.713490425382162e-08,
+            "paired": 7.270659712621033e-10,
+            "inversion_relative": 3.606517130380376e-14,
+            "raw_exponent": 4.7438812344282635,
+            "paired_exponent": 5.717493813626912
+          },
+          "triangle": {
+            "raw": 2.88976317679377e-08,
+            "paired": 4.454884688267407e-10,
+            "inversion_relative": 3.7342703060863296e-14,
+            "raw_exponent": 4.779896960408167,
+            "paired_exponent": 5.74957921853901
+          },
+          "on_shell": {
+            "raw": 6.530288951721386e-08,
+            "paired": 1.5883471188586365e-09,
+            "inversion_relative": 4.667733628635386e-14,
+            "raw_exponent": 4.812224229223211,
+            "paired_exponent": 5.887687861749689
+          }
+        }
+      },
+      {
+        "radius": 80,
+        "values": {
+          "one": {
+            "raw": 5.67671015137744e-10,
+            "paired": 5.705252781611316e-12,
+            "inversion_relative": 4.6991606934025226e-14,
+            "raw_exponent": 5.0072221341261445,
+            "paired_exponent": 5.997490232740804
+          },
+          "self_energy": {
+            "raw": 1.157896233835841e-09,
+            "paired": 1.1576140315992214e-11,
+            "inversion_relative": 7.14382332700721e-14,
+            "raw_exponent": 4.742885811919656,
+            "paired_exponent": 5.731304501046793
+          },
+          "vertex": {
+            "raw": 1.3505131791947926e-09,
+            "paired": 1.3351790827263943e-11,
+            "inversion_relative": 6.279776630617602e-14,
+            "raw_exponent": 4.781196234771538,
+            "paired_exponent": 5.766981111411039
+          },
+          "triangle": {
+            "raw": 1.0334818041581617e-09,
+            "paired": 8.057254598077032e-12,
+            "inversion_relative": 9.38633896562353e-14,
+            "raw_exponent": 4.805366371653744,
+            "paired_exponent": 5.788955935390314
+          },
+          "on_shell": {
+            "raw": 2.291524284984199e-09,
+            "paired": 2.6659451893571474e-11,
+            "inversion_relative": 1.0047056128490444e-13,
+            "raw_exponent": 4.832767349226486,
+            "paired_exponent": 5.896735305064281
+          }
+        }
+      },
+      {
+        "radius": 160,
+        "values": {
+          "one": {
+            "raw": 1.768645749580139e-11,
+            "paired": 8.918336181498804e-14,
+            "inversion_relative": 9.989895168923546e-14,
+            "raw_exponent": 5.004338062686436,
+            "paired_exponent": 5.999372415089561
+          },
+          "self_energy": {
+            "raw": 4.217690450259786e-11,
+            "paired": 2.1173245954931522e-13,
+            "inversion_relative": 1.0000283649108786e-13,
+            "raw_exponent": 4.778908945136037,
+            "paired_exponent": 5.77276804595462
+          },
+          "vertex": {
+            "raw": 4.8197412995882604e-11,
+            "paired": 2.395882908925992e-13,
+            "inversion_relative": 1.383672460463324e-13,
+            "raw_exponent": 4.808408196817905,
+            "paired_exponent": 5.800332045349543
+          },
+          "triangle": {
+            "raw": 3.644206016021739e-11,
+            "paired": 1.4296998508912461e-13,
+            "inversion_relative": 3.1405522097758193e-13,
+            "raw_exponent": 4.825764657587486,
+            "paired_exponent": 5.8165041368069526
+          },
+          "on_shell": {
+            "raw": 7.949127486507396e-11,
+            "paired": 4.453916630371484e-13,
+            "inversion_relative": 2.3631043878310165e-13,
+            "raw_exponent": 4.849367249131655,
+            "paired_exponent": 5.903428755722133
+          }
+        }
+      },
+      {
+        "radius": 320,
+        "values": {
+          "one": {
+            "raw": 5.518020775717782e-13,
+            "paired": 1.3936415902493096e-15,
+            "inversion_relative": 1.906470031844634e-13,
+            "raw_exponent": 5.002350413982147,
+            "paired_exponent": 5.999843094896544
+          },
+          "self_energy": {
+            "raw": 1.5068468032002131e-12,
+            "paired": 3.7910331718676824e-15,
+            "inversion_relative": 2.778043334044226e-13,
+            "raw_exponent": 4.806848560201283,
+            "paired_exponent": 5.803507567518514
+          },
+          "vertex": {
+            "raw": 1.6948410400946795e-12,
+            "paired": 4.2267192986638955e-15,
+            "inversion_relative": 2.442150741975227e-13,
+            "raw_exponent": 4.829733837837417,
+            "paired_exponent": 5.824875288045351
+          },
+          "triangle": {
+            "raw": 1.2698395702745007e-12,
+            "paired": 2.5004534950934907e-15,
+            "inversion_relative": 1.102854085365229e-12,
+            "raw_exponent": 4.842886374998092,
+            "paired_exponent": 5.837378718063604
+          },
+          "on_shell": {
+            "raw": 2.731157034544952e-12,
+            "paired": 7.515173330017603e-15,
+            "inversion_relative": 6.586162238513984e-13,
+            "raw_exponent": 4.863212342870754,
+            "paired_exponent": 5.889124364537883
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "status": "NUMERICAL EVIDENCE",
+  "C8_source": "o4_c8_exact.json",
+  "orders": [
+    24,
+    48
+  ],
+  "max_change": 4.831601785326711e-09,
+  "rows": [
+    {
+      "divisor": 1,
+      "one_loop": 20.629473332278273,
+      "through_C7": 20.63251671159663,
+      "including_C8": 20.63251183411309,
+      "shift_C8": -4.877483540610683e-06,
+      "asymptotic_offset": 7.277058524079417,
+      "delta_u_minus": -5.313563558217222e-33,
+      "delta_u_plus": -5.161491954788317e-33
+    },
+    {
+      "divisor": 4,
+      "one_loop": 23.135335606613523,
+      "through_C7": 23.136428949398915,
+      "including_C8": 23.136428428944907,
+      "shift_C8": -5.2045400877887e-07,
+      "asymptotic_offset": 6.77067113466165
+    },
+    {
+      "divisor": 16,
+      "one_loop": 25.589443014616617,
+      "through_C7": 25.58978766264291,
+      "including_C8": 25.589787602365334,
+      "shift_C8": -6.027757493143326e-08,
+      "asymptotic_offset": 6.399455207974388
+    },
+    {
+      "divisor": 64,
+      "one_loop": 28.003793697478734,
+      "through_C7": 28.003896103211424,
+      "including_C8": 28.0038960957039,
+      "shift_C8": -7.507523491767643e-09,
+      "asymptotic_offset": 6.1127884375230614
+    },
+    {
+      "divisor": 256,
+      "one_loop": 30.386515449844996,
+      "through_C7": 30.386544815719866,
+      "including_C8": 30.38654481472575,
+      "shift_C8": -9.941167888882774e-10,
+      "asymptotic_offset": 5.883125933041647
+    },
+    {
+      "divisor": 1024,
+      "one_loop": 32.74339886792739,
+      "through_C7": 32.74340708818079,
+      "including_C8": 32.7434070880422,
+      "shift_C8": -1.3859136061000754e-10,
+      "asymptotic_offset": 5.694061559783947
+    },
+    {
+      "divisor": 4096,
+      "one_loop": 35.07873115272645,
+      "through_C7": 35.078733412929395,
+      "including_C8": 35.078733412909216,
+      "shift_C8": -2.0179413695586845e-11,
+      "asymptotic_offset": 5.535122835767652
+    }
+  ]
+}

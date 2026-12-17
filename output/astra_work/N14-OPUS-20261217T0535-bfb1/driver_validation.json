@@ -1,0 +1,51 @@
+{
+ "scope": "Small rule (nr=2, p=4, m=8/6) through the production code path; not a physical value.",
+ "rows": {
+  "2": "aligned isosceles y1 = y2",
+  "6": "scalene"
+ },
+ "comparison": {
+  "2": {
+   "scale_units": 1814995152709966,
+   "terms": {
+    "four": 608,
+    "eight": 304,
+    "aligned": 176
+   },
+   "eight": {
+    "max_abs_diff_units": 17,
+    "allowed_units": 912,
+    "relative": 9.366416199303525e-15
+   },
+   "aligned": {
+    "max_abs_diff_units": 15,
+    "allowed_units": 784,
+    "relative": 8.264484881738405e-15
+   }
+  },
+  "6": {
+   "scale_units": 1562399101328546,
+   "terms": {
+    "four": 608,
+    "eight": 304,
+    "aligned": 304
+   },
+   "eight": {
+    "max_abs_diff_units": 24,
+    "allowed_units": 912,
+    "relative": 1.5360991938354428e-14
+   },
+   "aligned": {
+    "max_abs_diff_units": 24,
+    "allowed_units": 912,
+    "relative": 1.5360991938354428e-14
+   }
+  }
+ },
+ "passes": true,
+ "max_bits": {
+  "four": 144,
+  "eight": 144,
+  "aligned": 144
+ }
+}

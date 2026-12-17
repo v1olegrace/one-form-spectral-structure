@@ -1,6 +1,6 @@
 {
   "generated": "2026-09-11T16:22:50+00:00",
-  "database": "C:\\Users\\meyy\\Downloads\\physics of all\\data\\literature.db",
+  "database": "data/literature.db",
   "api_calls_by_source": {
     "openalex": 116,
     "arxiv": 89,

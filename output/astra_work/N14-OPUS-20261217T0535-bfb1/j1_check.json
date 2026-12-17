@@ -1,0 +1,59 @@
+{
+ "scope": "Medium outer rule (nr=6, p=8, m=12/10), inner orders 2 (the one-loop part does not use them), aligned fold, all ten rows: outer-rule J1 against the stored one_loop.py values.",
+ "terms": {
+  "0": 5760,
+  "1": 5760,
+  "2": 3168,
+  "3": 3168,
+  "4": 3168,
+  "5": 3168,
+  "6": 5760,
+  "7": 5760,
+  "8": 5760,
+  "9": 5760
+ },
+ "max_bits": 144,
+ "comparison": {
+  "0": {
+   "max_relative_difference": 0.0004007262293082595,
+   "sign_flips": 0
+  },
+  "1": {
+   "max_relative_difference": 0.00048760349467242355,
+   "sign_flips": 0
+  },
+  "2": {
+   "max_relative_difference": 0.0005236029290860991,
+   "sign_flips": 0
+  },
+  "3": {
+   "max_relative_difference": 0.0006467060764689659,
+   "sign_flips": 0
+  },
+  "4": {
+   "max_relative_difference": 0.002557438304603251,
+   "sign_flips": 0
+  },
+  "5": {
+   "max_relative_difference": 0.009120313698020193,
+   "sign_flips": 0
+  },
+  "6": {
+   "max_relative_difference": 0.0006762427034455826,
+   "sign_flips": 0
+  },
+  "7": {
+   "max_relative_difference": 0.00046908558041482807,
+   "sign_flips": 0
+  },
+  "8": {
+   "max_relative_difference": 0.0004684099547014741,
+   "sign_flips": 0
+  },
+  "9": {
+   "max_relative_difference": 0.0021522960637252076,
+   "sign_flips": 0
+  }
+ },
+ "passes": false
+}

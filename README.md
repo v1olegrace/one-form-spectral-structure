@@ -1,14 +1,26 @@
 # Spectral structure of approximate one-form symmetry breaking
 
-**Mauro de Oliveira Cardoso** (research name: *Viole*) · independent researcher, Botucatu, SP, Brazil
+**Viole LaPlace** · Independent researcher
 
-A one-form symmetry observable, a positivity hypothesis, and an honest account
-of exactly where the argument holds and where it stops.
+What can the distance dependence of a static field tell us about the lightest states that couple to it?
 
-Manuscript: [`paper/paper.tex`](paper/paper.tex) — draft **v0.5.8** ·
-Research plan: [`ROADMAP_CIENTIFICO.md`](ROADMAP_CIENTIFICO.md) (pt-BR)
+[Read the thesis · edition 0.17](viole_laplace_thesis/main.pdf) · [Thesis source](viole_laplace_thesis/main.tex) · [Paper · draft 0.5.8](paper/paper.tex) · [Reproduce the calculations](research/REPRODUCING.md) · [Citation](CITATION.cff)
 
----
+Under a positive spectral representation, the logarithmic slope of the reduced profile is a weighted mean mass. Its derivative is minus the mass variance. This gives a decreasing upper bound on the edge of the observable's spectral support. **The representation is an assumption.** A massless continuum can put the edge at zero even when the lightest charged particle is massive.
+
+Part II examines a separate sign question in static quantum electrodynamics (QED). It traces the low-energy error to a single real density value under stated bounds. **The endpoint signs remain open.**
+
+| Result | Evidence | Where to check |
+|---|---|---|
+| Bounds on the coupled spectral threshold | Theorem conditional on H3 | [Paper](paper/paper.tex) and [appendix](paper/appendix.tex) |
+| Static QED coefficients and Ward contractions | Exact arithmetic and numerical controls, distinguished in Part II | [Tests](tests/test_o4_engine.py) and [coefficient record](output/data/o4_c8_exact.json) |
+| Inner denominator bound | Analytic proof for real outer momenta and one continued inner coordinate | [Part II](viole_laplace_thesis/part2_static_qed.tex) and [scope](research/REPRODUCING.md#inner-denominator) |
+| One real value suffices for the low-energy allocation | Conditional inequality | [Derivation](research/astra_audit_2026_12_16/REPORT.md) and [hypothetical interval test](research/astra_audit_2026_12_16/certificate.json) |
+| Density at unit scale | Floating-point evidence, certified enclosure pending | [Pilot](research/astra_audit_2026_12_16/pilot.json) and [validation limits](research/REPRODUCING.md#what-remains-open) |
+
+### Authorship and computational methods
+
+Viole LaPlace is the author of this research. AI tools assisted with numerical computation, programming, mathematical derivations and technical review. The [research guide](research/REPRODUCING.md) distinguishes checks that share inputs from independent calculations. Historical tool labels in paths identify computational provenance.
 
 ## What this is, in one paragraph
 
@@ -34,12 +46,11 @@ of finding out precisely what each of those words costs.
 
 ## Start here
 
-Compiled PDFs are **not** tracked — they are build products, rebuilt from the
-sources below in one command.
+The thesis PDF is the reading copy. Build the shorter paper and discussion brief from the sources below.
 
 | If you want | Read | Build it |
 |---|---|---|
-| The physics, 15 pages | [`paper/paper.tex`](paper/paper.tex) | `python make.py pdf` |
+| The paper, 17 pages | [`paper/paper.tex`](paper/paper.tex) | `python make.py pdf` |
 | How ⟨FF⟩ reaches the static kernel | [`notes/E2c_transport_linear_probe.md`](notes/E2c_transport_linear_probe.md) | `python -m pytest tests/test_e2c_transport.py` |
 | The probe at O(q⁴), Euler–Heisenberg | [`notes/E3_nonlinear_probe_EH.md`](notes/E3_nonlinear_probe_EH.md) | `python -m pytest tests/test_e3_nonlinear_probe.py` |
 | A six-page discussion brief (pt-BR) | [`paper/professor_brief.tex`](paper/professor_brief.tex) | `tectonic paper/professor_brief.tex` |
@@ -51,7 +62,7 @@ sources below in one command.
 
 ```bash
 pip install -r requirements.txt -c constraints.txt   # exact versions the guards were checked with
-python make.py test        # full suite, 570 tests
+python make.py test        # full test suite
 python make.py numerics    # regenerate every numerical result
 ```
 
@@ -286,7 +297,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt -c constraints.txt
 
 python make.py check       # report available toolchain
-python make.py test        # full suite, 570 tests
+python make.py test        # full test suite
 python make.py numerics    # regenerate every numerical result
 python make.py audit       # rebuild audit ledgers
 python make.py pdf         # build paper/paper.pdf (needs a LaTeX engine)
@@ -330,7 +341,7 @@ reports/
   H3_GHOST_ANALYSIS_*.md      the spacelike obstruction, in full
   professor_2026-09-28/       meeting material and its number-checking script
 notes/                    proof notes and working records
-tests/                    570 tests; every one is meant to be able to fail
+tests/                    core regression and scientific verification tests
 data/                     literature harvest with provenance, audit ledgers
                           (literature.db, literature_master.csv, citation_edges.csv,
                           the parquet file and ../knowledge_graph.graphml are frozen
